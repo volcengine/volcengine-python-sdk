@@ -399,7 +399,7 @@ volcenginesdkcore.Configuration.set_default(configuration)
 
 - `AK` / 空值
 - `StsToken`
-- `RamRoleArn`（委托给 `StsCredentialProvider`）
+- `iamrole`（委托给 `StsCredentialProvider`）
 - `OIDC`（委托给 `StsOidcCredentialProvider`）
 - `EcsRole`（委托给 `EcsRoleCredentialProvider`）
 - `SSO` 从 CLI sso 缓存读取 STS 凭证（SDK 默认在内存中刷新 access token；`refresh_cli_credentials` 可刷新并写回缓存）
