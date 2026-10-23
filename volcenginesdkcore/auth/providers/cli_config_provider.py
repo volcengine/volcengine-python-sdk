@@ -1,6 +1,8 @@
 # coding=utf-8
 import calendar
+import errno
 import hashlib
+import io
 import json
 import os
 import threading
@@ -10,6 +12,12 @@ import dateutil.parser
 import six
 
 from .provider import Provider, CredentialValue
+from .token_cache_store import (  # noqa: F401 (login / logout writers are re-exported)
+    _persist_refreshed_token,
+    _split_json_object,
+    remove_token_cache_file,
+    save_token_cache_file,
+)
 
 _DEFAULT_REGION = "cn-beijing"
 _OAUTH_BASE_URL_TEMPLATE = "https://cloudidentity-oauth.{}.volces.com"
@@ -21,6 +29,16 @@ _HTTP_RETRY_INTERVAL = 1
 _LOGIN_CACHE_DIRECTORY_ENV = "VOLCENGINE_LOGIN_CACHE_DIRECTORY"
 _DEFAULT_CONSOLE_LOGIN_ENDPOINT = "https://signin.volcengine.com"
 _CONSOLE_LOGIN_TOKEN_PATH = "/authorize/oauth/token"
+# Fields compared before writing back to detect that another process has
+# already refreshed or re-logged in (shared token cache protocol).
+_CONSOLE_LOGIN_BASELINE_KEYS = (
+    "login_session", "client_id", "endpoint_url",
+    "access_token", "refresh_token", "issued_at", "expires_in",
+)
+_SSO_BASELINE_KEYS = (
+    "start_url", "session_name", "client_id", "client_secret",
+    "access_token", "refresh_token", "expires_at",
+)
 
 
 class CLIConfigCredentialProvider(Provider):
@@ -37,14 +55,20 @@ class CLIConfigCredentialProvider(Provider):
       - "RamRoleArn": delegate to StsCredentialProvider
       - "OIDC": delegate to StsOidcCredentialProvider
       - "EcsRole": delegate to EcsRoleCredentialProvider
-      - "sso": delegate to SsoCredentialProvider (SDK manages OAuth refresh in-memory,
-        never writes the cache file; ve sso login is the sole writer)
-      - "console-login": read CLI console-login cache; the SDK manages OAuth refresh
-        in-memory (never writes the cache file). ve login is the sole writer.
+      - "sso": delegate to SsoCredentialProvider (OAuth refresh in memory only;
+        the cache file is never written)
+      - "console-login": read CLI console-login cache; OAuth refresh in memory
+        only (the cache file is never written)
       - Other modes: raise RuntimeError (unsupported)
+
+    Use PersistentCLIConfigCredentialProvider or refresh_cli_credentials to
+    write refreshed sso / console-login tokens back to the CLI token cache.
     """
 
     PROVIDER_NAME = "CLIConfigCredentialProvider"
+    # _persist makes sso / console-login delegates write refreshed tokens back
+    # to the shared token cache (PersistentCLIConfigCredentialProvider).
+    _persist = False
 
     def __init__(self, profile_name=None, config_path=None):
         self._profile_name = profile_name
@@ -304,6 +328,7 @@ class CLIConfigCredentialProvider(Provider):
             account_id=account_id,
             role_name=role_name,
             cache_dir=cache_dir,
+            persist=self._persist,
         )
 
     def _create_console_login_delegate(self, profile, profile_name):
@@ -327,7 +352,104 @@ class CLIConfigCredentialProvider(Provider):
         return ConsoleLoginCredentialProvider(
             login_session=login_session,
             cache_dir=cache_dir,
+            persist=self._persist,
         )
+
+    def _last_refresh_outcome(self):
+        delegate = self._delegate
+        if isinstance(delegate, (ConsoleLoginCredentialProvider, SsoCredentialProvider)):
+            with delegate._lock:
+                return delegate._last_outcome
+        return _RefreshOutcome()
+
+
+class PersistentCLIConfigCredentialProvider(CLIConfigCredentialProvider):
+    """Same as CLIConfigCredentialProvider, but sso / console-login token
+    renewals are written back to the CLI token cache per the shared token
+    cache protocol (see token_cache_store.py).
+
+    Intended for callers that reuse one credential object for a long time
+    (e.g. long-running command-line tools): the first retrieval and every
+    later renewal are written back, so ve and other processes reuse them.
+    """
+
+    _persist = True
+
+    def last_persist_error(self):
+        """Return why the latest renewal could not be written back, or None.
+
+        None also when nothing was written because another process held the
+        lock, the cache was deleted or already updated by another process, or
+        the profile mode does not use a token cache.
+        """
+        return self._last_refresh_outcome().persist_error
+
+
+class CLIRefreshResult(object):
+    """Result of refresh_cli_credentials.
+
+    Attributes:
+      credentials: usable CredentialValue.
+      refreshed: True if the OAuth refresh was called (False when the cached
+        token was still valid or the mode does not use a token cache).
+      persisted: True if the refreshed token was written back to the cache.
+      persist_error: why writing back failed (e.g. read-only directory, disk
+        full). The credentials are still usable. None when another process
+        held the lock, the cache was deleted (logged out) or already updated
+        by another process.
+    """
+
+    def __init__(self, credentials, refreshed=False, persisted=False, persist_error=None):
+        self.credentials = credentials
+        self.refreshed = refreshed
+        self.persisted = persisted
+        self.persist_error = persist_error
+
+
+class _RefreshOutcome(object):
+    """Refresh / write-back result of the latest delegate refresh."""
+
+    def __init__(self):
+        self.refreshed = False
+        self.persisted = False
+        self.persist_error = None
+
+
+def refresh_cli_credentials(profile_name=None, config_path=None):
+    """Resolve the CLI profile credentials, refreshing and writing back.
+
+    For console-login and sso modes an expired token is refreshed with the
+    cached refresh_token and written back to the token cache per the shared
+    token cache protocol, so ve and other processes reuse it. Other modes do
+    not use a token cache and just return the credentials.
+
+    profile_name / config_path have the same meaning as in
+    CLIConfigCredentialProvider, whose default behavior only refreshes in
+    memory. Returns CLIRefreshResult; raises RuntimeError if no credentials
+    can be obtained.
+    """
+    provider = PersistentCLIConfigCredentialProvider(
+        profile_name=profile_name, config_path=config_path
+    )
+    credentials = provider.get_credentials()
+    outcome = provider._last_refresh_outcome()
+    return CLIRefreshResult(
+        credentials=credentials,
+        refreshed=outcome.refreshed,
+        persisted=outcome.persisted,
+        persist_error=outcome.persist_error,
+    )
+
+
+def login_token_cache_path(cache_dir, login_session):
+    """Return the console-login cache path for login_session, matching ve:
+    <cache_dir>/sha1(login_session).json."""
+    return os.path.join(cache_dir, _login_cache_filename(login_session))
+
+
+def sso_token_cache_path(cache_dir, start_url, session_name):
+    """Return the SSO token cache path for (start_url, session_name), matching ve."""
+    return os.path.join(cache_dir, _token_cache_filename(start_url, session_name))
 
 
 def _unix_timestamp_to_epoch(ts):
@@ -456,36 +578,59 @@ def _parse_console_login_access_token(access_token, cache_path, provider_name):
     }
 
 
+def _read_token_cache(path):
+    """Read a token cache file; returns (dict, raw) where raw maps each key to
+    its verbatim JSON value text (used for write-back). Raises IOError/OSError
+    on read errors and ValueError if the content is not a JSON object."""
+    with io.open(path, "r", encoding="utf-8") as f:
+        text = f.read()
+    cache = json.loads(text)
+    if not isinstance(cache, dict):
+        raise ValueError("content is not a JSON object")
+    return cache, _split_json_object(text)
+
+
+def _console_login_access_token_json(access_token):
+    """Store access_token like ve cli: verbatim if it is JSON, else as a JSON string."""
+    try:
+        json.loads(access_token)
+        return access_token
+    except ValueError:
+        return json.dumps(access_token)
+
+
+def _set_if_not_empty(patch, key, value):
+    if isinstance(value, six.string_types) and value.strip():
+        patch[key] = json.dumps(value)
+
 
 class ConsoleLoginCredentialProvider(Provider):
     """Reads and refreshes STS credentials for the CLI 've login' flow.
 
     Contract:
-      - Disk reads happen on bootstrap and on the invalid_grant fallback only;
-        the provider never writes the cache file. ve cli remains the sole
-        writer.
-      - When the in-memory access_token expires, the provider exchanges the
-        cached refresh_token at signin.volcengine.com/authorize/oauth/token and
-        updates the in-memory cache only.
-      - If the signin service rejects the refresh_token with invalid_grant,
-        the provider re-reads the disk cache once. If the disk holds a newer
-        refresh_token (i.e. ve cli refreshed it under us), it retries; if the
-        disk RT is the same, the user must run `ve login` again.
+      - The login cache is re-read from disk on every refresh and the
+        refresh_token is never kept in memory; once the cache is deleted
+        (ve logout) refreshing fails instead of reusing an old refresh_token.
+      - A cached access_token that is still valid (e.g. written back by another
+        process) is used directly.
+      - Otherwise the cached refresh_token is exchanged at
+        signin.volcengine.com/authorize/oauth/token. By default the result is
+        kept in memory only; with persist=True it is also written back per the
+        shared token cache protocol (token_cache_store.py). A failed write-back
+        never affects the returned credentials.
     """
 
     PROVIDER_NAME = "ConsoleLoginCredentialProvider"
 
-    def __init__(self, login_session, cache_dir):
+    def __init__(self, login_session, cache_dir, persist=False):
         self._login_session = login_session
         self._cache_dir = cache_dir
+        self._persist = persist
+        # _last_outcome records the result of the latest refresh / write-back.
+        self._last_outcome = _RefreshOutcome()
 
         self._credentials = None
         self._expiration = None  # epoch seconds
-        # _cache holds the most recently observed login cache dict, including
-        # refresh_token / client_id / scope / endpoint_url, so that the SDK can
-        # silently refresh access_token without re-reading the file on every
-        # call.
-        self._cache = None
         self._lock = threading.Lock()
 
     def retrieve(self):
@@ -508,97 +653,81 @@ class ConsoleLoginCredentialProvider(Provider):
         return self._credentials
 
     def _do_refresh(self):
-        # Bootstrap from disk only when the in-memory cache is empty; on every
-        # subsequent expiry we try the in-memory refresh_token first and only
-        # re-read the disk file as a fallback when the server rejects the RT.
-        if self._cache is None:
-            self._cache = self._load_cache_from_disk()
-
-        cache_path = os.path.join(
-            self._cache_dir, _login_cache_filename(self._login_session)
-        )
+        self._last_outcome = _RefreshOutcome()
+        cache_path = login_token_cache_path(self._cache_dir, self._login_session)
+        cache, raw = self._load_cache_from_disk(cache_path)
 
         # Fast path: the cached access_token is still within its TTL.
-        applied = self._try_apply_from_cache(self._cache, cache_path)
-        if applied:
+        if self._try_apply_from_cache(cache, cache_path):
             return
 
-        # Slow path: refresh in-memory using the cached refresh_token.
+        # Slow path: exchange the cached refresh_token.
+        issued_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        payload = self._request_refresh(cache)
+
+        _raw_access = payload.get("access_token")
+        new_access = _raw_access.strip() if isinstance(_raw_access, six.string_types) else ""
         try:
-            self._refresh_with_oauth(self._cache, cache_path)
-            return
-        except _ConsoleLoginInvalidGrantError as exc:
-            invalid_grant_exc = exc
-        # Fallback: re-read the disk cache once. If ve login ran concurrently
-        # and wrote a new refresh_token, retrying with the disk RT may succeed.
-        # Any I/O or parse error surfaces with the actionable ve login hint.
-        try:
-            disk_cache = self._load_cache_from_disk()
-        except (RuntimeError, IOError, OSError) as e:
+            new_expires = int(payload.get("expires_in", 0))
+        except (TypeError, ValueError) as e:
             raise RuntimeError(
-                "{}: failed to reload console-login cache from disk; "
-                "please run 've login' to re-authenticate. "
-                "underlying error: {}".format(self.PROVIDER_NAME, e)
+                "{}: console-login refresh response has invalid expires_in: {}".format(
+                    self.PROVIDER_NAME, e
+                )
             )
-        _disk_rt = disk_cache.get("refresh_token")
-        if not (isinstance(_disk_rt, six.string_types) and _disk_rt.strip()):
+        if not new_access or new_expires <= 0:
             raise RuntimeError(
-                "{}: console-login refresh token rejected and disk cache lacks "
-                "refresh_token; please run 've login' to re-authenticate.".format(
+                "{}: console-login refresh response missing access_token or expires_in".format(
                     self.PROVIDER_NAME
                 )
             )
-        if disk_cache.get("refresh_token") == self._cache.get("refresh_token"):
+
+        refreshed = dict(cache)
+        refreshed["access_token"] = new_access
+        refreshed["issued_at"] = issued_at
+        refreshed["expires_in"] = new_expires
+        if not self._try_apply_from_cache(refreshed, cache_path):
             raise RuntimeError(
-                "{}: console-login refresh token rejected by signin service "
-                "(disk cache has the same RT); please run 've login' to "
-                "re-authenticate. underlying error: {}".format(
-                    self.PROVIDER_NAME, invalid_grant_exc
-                )
+                "{}: console-login refresh succeeded but the new access_token "
+                "could not be parsed into STS credentials".format(self.PROVIDER_NAME)
             )
-        self._cache = disk_cache
-        # If the disk cache holds a fresh access_token (e.g. ve login ran
-        # concurrently), apply it directly without another OAuth round-trip.
-        # Otherwise exchange the disk refresh_token via OAuth once.
-        if self._try_apply_from_cache(self._cache, cache_path):
+        self._last_outcome.refreshed = True
+        if not self._persist:
             return
-        try:
-            self._refresh_with_oauth(self._cache, cache_path)
-        except _ConsoleLoginInvalidGrantError as exc2:
-            raise RuntimeError(
-                "{}: console-login refresh token rejected; reloaded disk cache "
-                "but new RT also failed; please run 've login'. underlying error: {}".format(
-                    self.PROVIDER_NAME, exc2
-                )
-            )
 
-
-
-    def _load_cache_from_disk(self):
-        cache_path = os.path.join(
-            self._cache_dir, _login_cache_filename(self._login_session)
+        patch = {
+            "access_token": _console_login_access_token_json(new_access),
+            "issued_at": json.dumps(issued_at),
+            "expires_in": json.dumps(new_expires),
+        }
+        # refresh_token etc. are only updated when the server returns a value
+        # (aligned with ve cli).
+        for key in ("refresh_token", "token_type", "id_token", "scope"):
+            _set_if_not_empty(patch, key, payload.get(key))
+        self._last_outcome.persisted, self._last_outcome.persist_error = _persist_refreshed_token(
+            cache_path, raw, _CONSOLE_LOGIN_BASELINE_KEYS, patch, self.PROVIDER_NAME
         )
-        if not os.path.isfile(cache_path):
-            raise RuntimeError(
-                "{}: console-login token cache file '{}' does not exist; "
-                "please run 've login' to re-authenticate.".format(
-                    self.PROVIDER_NAME, cache_path
-                )
-            )
+
+    def _load_cache_from_disk(self, cache_path):
         try:
-            with open(cache_path, 'r') as f:
-                try:
-                    return json.load(f)
-                except ValueError as e:
-                    raise RuntimeError(
-                        "{}: failed to parse console-login token cache '{}': {}; "
-                        "please run 've login' to re-authenticate.".format(
-                            self.PROVIDER_NAME, cache_path, e
-                        )
-                    )
+            return _read_token_cache(cache_path)
         except (IOError, OSError) as e:
+            if e.errno == errno.ENOENT:
+                raise RuntimeError(
+                    "{}: console-login token cache file '{}' does not exist; "
+                    "please run 've login' to re-authenticate.".format(
+                        self.PROVIDER_NAME, cache_path
+                    )
+                )
             raise RuntimeError(
                 "{}: failed to read console-login token cache '{}': {}; "
+                "please run 've login' to re-authenticate.".format(
+                    self.PROVIDER_NAME, cache_path, e
+                )
+            )
+        except ValueError as e:
+            raise RuntimeError(
+                "{}: failed to parse console-login token cache '{}': {}; "
                 "please run 've login' to re-authenticate.".format(
                     self.PROVIDER_NAME, cache_path, e
                 )
@@ -633,17 +762,16 @@ class ConsoleLoginCredentialProvider(Provider):
         self._expiration = exp_epoch
         return True
 
-    def _refresh_with_oauth(self, cache, cache_path):
-        """Refresh access_token via OAuth refresh_token grant; in-memory only.
+    def _request_refresh(self, cache):
+        """Call the OAuth refresh_token grant and return the response dict.
 
-        On HTTP 400 invalid_grant the server has declared the refresh_token
-        unusable; raise _ConsoleLoginInvalidGrantError so the caller can run
-        the disk-reload fallback. All other failures raise RuntimeError."""
+        HTTP 400 invalid_grant means the refresh_token is no longer usable and
+        the user must run 've login' again."""
         _raw_rt = cache.get("refresh_token")
         refresh_token = _raw_rt.strip() if isinstance(_raw_rt, six.string_types) else ""
         if not refresh_token:
             raise RuntimeError(
-                "{}: console-login cache lacks refresh_token; please run 've login' first.".format(
+                "{}: console-login cache has expired and lacks refresh_token; please run 've login' first.".format(
                     self.PROVIDER_NAME
                 )
             )
@@ -700,8 +828,10 @@ class ConsoleLoginCredentialProvider(Provider):
             except ValueError:
                 pass
             if e.code == 400 and err_code == "invalid_grant":
-                raise _ConsoleLoginInvalidGrantError(
-                    "console-login refresh_token rejected (invalid_grant): {}".format(err_body)
+                raise RuntimeError(
+                    "{}: console-login refresh token has been rejected by signin service "
+                    "(invalid_grant); please run 've login' to re-authenticate. "
+                    "underlying error: {}".format(self.PROVIDER_NAME, err_body)
                 )
             raise RuntimeError(
                 "{}: console-login refresh failed with HTTP {}: {}".format(
@@ -727,61 +857,28 @@ class ConsoleLoginCredentialProvider(Provider):
                 )
             )
 
-        _raw_access = payload.get("access_token")
-        new_access = _raw_access.strip() if isinstance(_raw_access, six.string_types) else ""
-        try:
-            new_expires = int(payload.get("expires_in", 0))
-        except (TypeError, ValueError) as e:
-            raise RuntimeError(
-                "{}: console-login refresh response has invalid expires_in: {}".format(
-                    self.PROVIDER_NAME, e
-                )
-            )
-        if not new_access or new_expires <= 0:
-            raise RuntimeError(
-                "{}: console-login refresh response missing access_token or expires_in".format(
-                    self.PROVIDER_NAME
-                )
-            )
-        cache["access_token"] = new_access
-        _raw_rt = payload.get("refresh_token")
-        new_rt = _raw_rt.strip() if isinstance(_raw_rt, six.string_types) else ""
-        if new_rt:
-            cache["refresh_token"] = new_rt
-        _raw_id = payload.get("id_token")
-        new_id = _raw_id.strip() if isinstance(_raw_id, six.string_types) else ""
-        if new_id:
-            cache["id_token"] = new_id
-        _raw_tt = payload.get("token_type")
-        if isinstance(_raw_tt, six.string_types) and _raw_tt.strip():
-            cache["token_type"] = _raw_tt
-        cache["issued_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-        cache["expires_in"] = new_expires
-
-        # Now the in-memory cache is fresh; apply it (or surface a malformed-
-        # STS error from _try_apply_from_cache).
-        if not self._try_apply_from_cache(cache, cache_path):
-            raise RuntimeError(
-                "{}: console-login refresh succeeded but the new access_token "
-                "could not be parsed into STS credentials".format(self.PROVIDER_NAME)
-            )
-
-
-class _ConsoleLoginInvalidGrantError(Exception):
-    """Sentinel raised when the signin OAuth endpoint returns invalid_grant."""
+        return payload
 
 
 class SsoCredentialProvider(Provider):
     """Obtains temporary credentials via the Volcengine SSO flow.
 
-    Reads the SSO token cache, refreshes the access token if expired,
-    then exchanges it for role credentials via the Portal API.
+    Contract:
+      - The SSO token cache is re-read from disk on every refresh, so tokens
+        refreshed by ve or other processes are reused; once the cache is
+        deleted (ve sso logout) refreshing fails instead of reusing an old
+        refresh_token.
+      - If the cached access_token is still valid it is used directly;
+        otherwise it is refreshed with the cached refresh_token. With
+        persist=True the new token is written back per the shared token cache
+        protocol (token_cache_store.py) before Portal GetRoleCredentials is
+        called. Role STS credentials are kept in memory only.
     """
 
     PROVIDER_NAME = "SsoCredentialProvider"
 
     def __init__(self, profile, start_url, session_name, region,
-                 account_id, role_name, cache_dir):
+                 account_id, role_name, cache_dir, persist=False):
         self._profile = profile
         self._start_url = start_url
         self._session_name = session_name
@@ -789,13 +886,12 @@ class SsoCredentialProvider(Provider):
         self._account_id = account_id
         self._role_name = role_name
         self._cache_dir = cache_dir
+        self._persist = persist
+        # _last_outcome records the result of the latest refresh / write-back.
+        self._last_outcome = _RefreshOutcome()
 
         self._credentials = None
         self._expiration = None  # epoch seconds
-        # _cache holds the most recently observed SSO token cache dict, including
-        # refresh_token / client_id / client_secret, so that the SDK can silently
-        # refresh the access_token without re-reading the file on every call.
-        self._cache = None
         self._lock = threading.Lock()
 
     def retrieve(self):
@@ -818,47 +914,44 @@ class SsoCredentialProvider(Provider):
         return self._credentials
 
     def _do_refresh(self):
+        self._last_outcome = _RefreshOutcome()
         # Fast path: if profile has cached STS credentials that are still valid
         cred = self._try_cached_sts_credentials()
         if cred is not None:
             self._credentials = cred
             return
 
-        token_path = os.path.join(
-            self._cache_dir,
-            _token_cache_filename(self._start_url, self._session_name),
+        token_path = sso_token_cache_path(
+            self._cache_dir, self._start_url, self._session_name
         )
 
-        # Bootstrap from disk only when the in-memory cache is empty; on every
-        # subsequent expiry we use the in-memory cache (which already has any
-        # rotated refresh_token from a previous cycle).
-        if self._cache is None:
-            if not os.path.isfile(token_path):
+        # Always reload the token cache from disk; a deleted cache (after
+        # 've sso logout') is an error and no in-memory refresh_token is reused.
+        try:
+            token_cache, raw = _read_token_cache(token_path)
+        except (IOError, OSError) as e:
+            if e.errno == errno.ENOENT:
                 raise RuntimeError(
                     "{}: SSO token cache file not found at '{}'; "
                     "please run 've sso login' to re-authenticate.".format(
                         self.PROVIDER_NAME, token_path
                     )
                 )
-            try:
-                with open(token_path, 'r') as f:
-                    self._cache = json.load(f)
-            except ValueError as e:
-                raise RuntimeError(
-                    "{}: failed to parse SSO token cache '{}': {}; "
-                    "please run 've sso login' to re-authenticate.".format(
-                        self.PROVIDER_NAME, token_path, e
-                    )
+            raise RuntimeError(
+                "{}: failed to read SSO token cache '{}': {}; "
+                "please run 've sso login' to re-authenticate.".format(
+                    self.PROVIDER_NAME, token_path, e
                 )
-            except (IOError, OSError) as e:
-                raise RuntimeError(
-                    "{}: failed to read SSO token cache '{}': {}; "
-                    "please run 've sso login' to re-authenticate.".format(
-                        self.PROVIDER_NAME, token_path, e
-                    )
+            )
+        except ValueError as e:
+            raise RuntimeError(
+                "{}: failed to parse SSO token cache '{}': {}; "
+                "please run 've sso login' to re-authenticate.".format(
+                    self.PROVIDER_NAME, token_path, e
                 )
+            )
 
-        _raw_at = self._cache.get("access_token")
+        _raw_at = token_cache.get("access_token")
         access_token = _raw_at.strip() if isinstance(_raw_at, six.string_types) else ""
         if not access_token:
             raise RuntimeError(
@@ -868,14 +961,14 @@ class SsoCredentialProvider(Provider):
                 )
             )
 
-        # Check if access token is expired
-        _raw_ea = self._cache.get("expires_at")
+        # Check if access token is expired (60 second expiry buffer)
+        _raw_ea = token_cache.get("expires_at")
         expires_at = _raw_ea.strip() if isinstance(_raw_ea, six.string_types) else ""
         token_expired = False
         if expires_at:
             try:
                 exp_epoch = _rfc3339_to_epoch(expires_at)
-                token_expired = time.time() > exp_epoch
+                token_expired = time.time() >= exp_epoch - 60
             except ValueError as e:
                 raise RuntimeError(
                     "{}: failed to parse expires_at in '{}': {}; "
@@ -885,7 +978,12 @@ class SsoCredentialProvider(Provider):
                 )
 
         if token_expired:
-            access_token = self._refresh_access_token(token_path)
+            access_token, patch = self._refresh_access_token(token_cache, token_path)
+            self._last_outcome.refreshed = True
+            if self._persist:
+                self._last_outcome.persisted, self._last_outcome.persist_error = _persist_refreshed_token(
+                    token_path, raw, _SSO_BASELINE_KEYS, patch, self.PROVIDER_NAME
+                )
 
         # Get role credentials from portal
         self._fetch_role_credentials(access_token)
@@ -915,15 +1013,14 @@ class SsoCredentialProvider(Provider):
             provider_name=self.PROVIDER_NAME,
         )
 
-    def _refresh_access_token(self, token_path):
+    def _refresh_access_token(self, token_cache, token_path):
         """Refresh the SSO access token using the OAuth token endpoint.
 
-        Operates on self._cache so that any rotated refresh_token is preserved
-        across subsequent expiry cycles (in-memory refresh, never writes disk).
+        Returns (new_access_token, patch) where patch maps the refreshed cache
+        fields to raw JSON values for an optional write-back.
         """
         from volcenginesdkcore.endpoint.validation import validate_region
         validate_region(self._region)
-        token_cache = self._cache
         _raw_sso_rt = token_cache.get("refresh_token")
         refresh_token = _raw_sso_rt.strip() if isinstance(_raw_sso_rt, six.string_types) else ""
         if not refresh_token:
@@ -1041,21 +1138,16 @@ class SsoCredentialProvider(Provider):
                 )
             )
 
-        # Write back into self._cache so any rotated refresh_token survives
-        # the next expiry cycle (in-memory only; disk is never written).
-        token_cache["access_token"] = new_access_token
-        _raw_refresh = resp_data.get("refresh_token")
-        new_refresh = _raw_refresh.strip() if isinstance(_raw_refresh, six.string_types) else ""
-        if new_refresh:
-            token_cache["refresh_token"] = new_refresh
-        token_cache["expires_at"] = time.strftime(
-            "%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() + expires_in)
-        )
-
-        # SDK never writes the sso cache file: ve cli is the single writer; the
-        # SDK only refreshes the in-memory self._cache to avoid concurrent
-        # write races with cli.
-        return new_access_token
+        # The cache is only patched when written back; refresh_token is kept
+        # unless the server returns a new one.
+        patch = {
+            "access_token": json.dumps(new_access_token),
+            "expires_at": json.dumps(time.strftime(
+                "%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() + expires_in)
+            )),
+        }
+        _set_if_not_empty(patch, "refresh_token", resp_data.get("refresh_token"))
+        return new_access_token, patch
 
     def _fetch_role_credentials(self, access_token):
         """Exchange an SSO access token for temporary role credentials."""

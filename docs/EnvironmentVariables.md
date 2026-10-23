@@ -72,6 +72,7 @@ Verify: open a new command prompt and run `echo %VOLCENGINE_ACCESS_KEY%`.
 | `VOLCENGINE_CLI_CONFIG_FILE` | Config file path; defaults to `~/.volcengine/config.json` |
 | `VOLCENGINE_PROFILE` | Profile name to use |
 | `VOLCENGINE_LOGIN_CACHE_DIRECTORY` | Optional console-login cache directory; defaults to `<config dir>/login/cache` |
+| `VOLCENGINE_DISABLE_DEFAULT_CREDENTIALS` | Set to `true` to make `CLIOrDefaultCredentialProvider` raise instead of falling back to the default credential chain when no CLI profile is selected |
 
 #### Legacy Compatibility Variables (`VOLCSTACK_*`)
 
@@ -82,7 +83,9 @@ Early SDKs used the `VOLCSTACK_*` prefix. When the corresponding `VOLCENGINE_*` 
 | `VOLCSTACK_ACCESS_KEY_ID` / `VOLCSTACK_ACCESS_KEY` | `VOLCENGINE_ACCESS_KEY` | ✅ | ❌ | ✅ | ❌ |
 | `VOLCSTACK_SECRET_ACCESS_KEY` / `VOLCSTACK_SECRET_KEY` | `VOLCENGINE_SECRET_KEY` | ✅ | ❌ | ✅ | ❌ |
 | `VOLCSTACK_SESSION_TOKEN` | `VOLCENGINE_SESSION_TOKEN` | ✅ | ❌ | ✅ | ❌ |
-| `VOLCSTACK_PROFILE` | `VOLCENGINE_PROFILE` | ✅ | ❌ | ✅ | ❌ |
+| `VOLCSTACK_PROFILE` | `VOLCENGINE_PROFILE` | ✅ | ❌ | ✅ | ✅¹ |
+
+¹ Python reads `VOLCSTACK_PROFILE` only in `CLIOrDefaultCredentialProvider` (after `VOLCENGINE_PROFILE`).
 
 > The Go SDK has a few additional legacy `VOLCSTACK_*` variables (shared-credentials file path, legacy AssumeRole settings, etc.) that are not listed here. Please migrate to the `VOLCENGINE_*` interfaces documented on this page.
 
@@ -101,6 +104,7 @@ When no credentials are explicitly configured, all four SDKs try the following p
 |---|---|
 | CLI config file path | constructor arg > `VOLCENGINE_CLI_CONFIG_FILE` > `~/.volcengine/config.json` |
 | Profile | constructor arg > `VOLCENGINE_PROFILE` > `VOLCSTACK_PROFILE` (Go/PHP only) > `current` field in config > `default` |
+| Profile (`CLIOrDefaultCredentialProvider`, same as the `ve` CLI) | constructor arg > `current` field in config > `VOLCENGINE_PROFILE` > `VOLCSTACK_PROFILE` > default credential chain (unless `VOLCENGINE_DISABLE_DEFAULT_CREDENTIALS=true`) |
 | ECS role name | constructor arg > `VOLCENGINE_ECS_METADATA` > IMDS auto-discovery |
 
 ### See Also
