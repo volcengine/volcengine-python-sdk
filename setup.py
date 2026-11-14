@@ -78,7 +78,11 @@ setup(
     version=VERSION,
     install_requires=[meta_requirement(module) for module in discover_modules()],
     packages=[],
-    description="Volcengine SDK for Python (all services)",
+    description=(
+        "Volcengine unified Python SDK covering all current cloud services. "
+        "New projects should use this package; the legacy 'volcengine' package "
+        "(volc-sdk-python) remains supported for existing integrations."
+    ),
     long_description=open(os.path.join(ROOT, "README.md"), encoding="utf-8").read(),
     long_description_content_type="text/markdown",
     author="volc-engine",
@@ -86,6 +90,11 @@ setup(
     license="Apache License 2.0",
     platforms="any",
     url="https://github.com/volcengine/volcengine-python-sdk",
+    project_urls={
+        "Homepage": "https://github.com/volcengine/volcengine-python-sdk",
+        "Repository": "https://github.com/volcengine/volcengine-python-sdk",
+        "Documentation": "https://github.com/volcengine/volcengine-python-sdk/tree/main/docs",
+    },
     python_requires=MANIFEST["default_python_requires"],
     options={"bdist_wheel": {"universal": True}},
 )

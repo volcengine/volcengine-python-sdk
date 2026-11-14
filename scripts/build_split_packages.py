@@ -292,6 +292,11 @@ setup(
     author="volc-engine",
     author_email="volc-sdk-team@bytedance.com",
     url="https://github.com/volcengine/volcengine-python-sdk",
+    project_urls={{
+        "Homepage": "https://github.com/volcengine/volcengine-python-sdk",
+        "Repository": "https://github.com/volcengine/volcengine-python-sdk",
+        "Documentation": "https://github.com/volcengine/volcengine-python-sdk/tree/main/docs",
+    }},
     license="Apache License 2.0",
     license_files=("LICENSE.txt",),
     platforms="any",
@@ -304,7 +309,10 @@ setup(
 """.format(
         distribution=distribution,
         version=version,
-        description="Volcengine {} SDK for Python".format(module[len(MODULE_PREFIX):]),
+        description=(
+            "Volcengine {} SDK for Python — part of the unified Volcengine "
+            "Python SDK (volcengine-python-sdk)."
+        ).format(module[len(MODULE_PREFIX):]),
         module=module,
         module_prefix=module + ".*",
         requirements=requirements_for(module, version, manifest, graph),
