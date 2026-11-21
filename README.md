@@ -2,9 +2,8 @@
 
 # Volcengine SDK for Python
 
-> 火山引擎统一 Python SDK，基于 OpenAPI 生成、覆盖当前全部云服务（141 个服务模块）。**Python 新项目请优先使用本包（`volcengine-python-sdk` 或 `volcenginesdk-*` 分包）**；旧体系 `volcengine` 包（volc-sdk-python，服务专属模块）继续维护，供存量集成沿用。
+> 火山引擎统一 Python SDK，基于 OpenAPI 生成、覆盖当前全部云服务。**Python 新项目请优先使用本包（`volcengine-python-sdk` 或 `volcenginesdk-*` 分包）**；旧体系 `volcengine` 包（volc-sdk-python，服务专属模块）继续维护，供存量集成沿用。
 >
-> - 当前版本：v5.0.58（见 [GitHub Releases](https://github.com/volcengine/volcengine-python-sdk/releases)）
 > - 安装：`pip install volcengine-python-sdk`（单服务可 `pip install volcenginesdk-ecs`，详见下文）
 > - 官方文档：[SDK 接入文档（中文）](./docs/0-Overview-zh.md) | [English](./docs/0-Overview.md)
 

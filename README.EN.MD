@@ -2,9 +2,8 @@ English | [中文](README.md)
 
 # Volcengine SDK for Python
 
-> Volcengine unified Python SDK, generated from OpenAPI and covering all current cloud services (141 service modules). **New Python projects should use this package (`volcengine-python-sdk`, or the `volcenginesdk-*` split packages).** The legacy `volcengine` package (volc-sdk-python) remains supported for existing integrations.
+> Volcengine unified Python SDK, generated from OpenAPI and covering all current cloud services. **New Python projects should use this package (`volcengine-python-sdk`, or the `volcenginesdk-*` split packages).** The legacy `volcengine` package (volc-sdk-python) remains supported for existing integrations.
 >
-> - Current version: v5.0.58 (see [GitHub Releases](https://github.com/volcengine/volcengine-python-sdk/releases))
 > - Install: `pip install volcengine-python-sdk` (for a single service: `pip install volcenginesdk-ecs`, see below)
 > - Official docs: [SDK Guide (English)](./docs/0-Overview.md) | [中文](./docs/0-Overview-zh.md)
 
