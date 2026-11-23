@@ -6,7 +6,6 @@ import ast
 import io
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -27,14 +26,6 @@ GITHUB_BLOB = "https://github.com/volcengine/volcengine-python-sdk/blob/master"
 GITHUB_TREE = "https://github.com/volcengine/volcengine-python-sdk/tree/master"
 CORE_MODULE = "volcenginesdkcore"
 ARK_RUNTIME_MODULE = "volcenginesdkarkruntime"
-# 示例接口优先选最短的 Describe*/List*（通常是只读查询），其次 Get*，再次名字中间带
-# 这些动词的；动词后必须紧跟大写字母或数字，避免把 Listener 当成 List。
-EXAMPLE_ACTION_PATTERNS = (
-    re.compile(r"^(Describe|List)[A-Z0-9]"),
-    re.compile(r"^Get[A-Z0-9]"),
-    re.compile(r"(Describe|List|Get|Query|Search)[A-Z0-9]"),
-    re.compile(r"."),
-)
 
 
 def load_manifest():
@@ -262,42 +253,6 @@ def write_text(path, content):
     path.write_text(content, encoding="utf-8")
 
 
-def find_api_example(module):
-    """返回 (Api 类名, 方法名, 请求模型名)；模块没有生成的 *Api 类时返回 None。
-
-    方法与请求模型的对应关系取自生成代码的 docstring（`:param XxxRequest body`），
-    不按命名规则推断，避免缩写词转换出错。
-    """
-    init_source = (ROOT / module / "__init__.py").read_text(encoding="utf-8")
-    imports = re.findall(
-        r"^from {}\.api\.(\w+) import (\w+Api)\s*$".format(re.escape(module)),
-        init_source,
-        re.M,
-    )
-    if not imports:
-        return None
-    if len(imports) != 1:
-        raise ValueError("{}: expected one generated *Api class, found {}".format(module, len(imports)))
-    api_file, api_class = imports[0]
-    api_source = (ROOT / module / "api" / (api_file + ".py")).read_text(encoding="utf-8")
-    operations = {}
-    for method, request in re.findall(
-        r'def (\w+)\(self, body, \*\*kwargs\):[^\n]*\n\s+"""(?:(?!""").)*?:param (\w+Request) body',
-        api_source,
-        re.S,
-    ):
-        if not method.endswith("_with_http_info"):
-            operations[request] = method
-    if not operations:
-        raise ValueError("{}: {} exposes no operations".format(module, api_class))
-    for pattern in EXAMPLE_ACTION_PATTERNS:
-        matched = [request for request in operations if pattern.search(request[: -len("Request")])]
-        if matched:
-            request = sorted(matched, key=lambda name: (len(name), name))[0]
-            return api_class, operations[request], request
-    raise ValueError("{}: no example operation selected".format(module))
-
-
 def readme_links(module):
     return """## Links / 链接
 
@@ -309,7 +264,7 @@ def readme_links(module):
 
 
 def product_readme(module, distribution, python_requires):
-    """生成 PyPI 包页使用的 README：定义、安装、用法示例与文档链接。"""
+    """生成 PyPI 包页使用的 README：定义、安装、用法入口与文档链接。"""
     requirement = "Requires Python {0}. / 需要 Python {0}。".format(python_requires)
     service = module[len(MODULE_PREFIX):]
     if module == CORE_MODULE:
@@ -350,21 +305,13 @@ pip install {distribution}
 
 ## Usage / 用法
 
-```python
-import os
-from volcenginesdkarkruntime import Ark
+Configure `ARK_API_KEY` and call `volcenginesdkarkruntime.Ark`. See the [repository README]({blob}/README.EN.MD#usage) and [SDK guide]({blob}/docs/0-Overview.md) for usage details.
 
-client = Ark(api_key=os.environ.get("ARK_API_KEY"))
-completion = client.chat.completions.create(
-    model="<model or endpoint ID>",
-    messages=[{{"role": "user", "content": "Hello"}}],
-)
-print(completion.choices[0].message.content)
-```
+配置环境变量 `ARK_API_KEY` 后通过 `volcenginesdkarkruntime.Ark` 调用，完整用法见[仓库说明]({blob}/README.md#usage)与[接入文档]({blob}/docs/0-Overview-zh.md)。
 
-{links}""".format(distribution=distribution, module=module, requirement=requirement, links=readme_links(module))
+{links}""".format(distribution=distribution, module=module, requirement=requirement, blob=GITHUB_BLOB, links=readme_links(module))
 
-    header = """# {distribution}
+    return """# {distribution}
 
 Volcengine {service} SDK for Python, a split distribution of the unified Volcengine Python SDK (`volcengine-python-sdk`). Import package: `{module}`.
 
@@ -378,42 +325,13 @@ pip install {distribution}
 
 {requirement} To install every service at once, use `pip install volcengine-python-sdk`. / 一次安装全部服务：`pip install volcengine-python-sdk`。
 
-""".format(distribution=distribution, service=service, module=module, requirement=requirement)
-    example = find_api_example(module)
-    if example is None:
-        return header + readme_links(module)
-    api_class, method, request = example
-    usage = """## Usage / 用法
+## Usage / 用法
 
-```python
-import os
+Credentials can be configured via `volcenginesdkcore.Configuration` or the `VOLCENGINE_ACCESS_KEY` and `VOLCENGINE_SECRET_KEY` environment variables. See the [Usage guide]({blob}/README.EN.MD#usage) for a complete example.
 
-import volcenginesdkcore
-import {module}
-from volcenginesdkcore.rest import ApiException
+通过 `volcenginesdkcore.Configuration` 或环境变量 `VOLCENGINE_ACCESS_KEY`、`VOLCENGINE_SECRET_KEY` 配置凭证，完整示例见[使用说明]({blob}/README.md#usage)。
 
-configuration = volcenginesdkcore.Configuration()
-configuration.ak = os.environ["VOLCENGINE_ACCESS_KEY"]
-configuration.sk = os.environ["VOLCENGINE_SECRET_KEY"]
-configuration.region = "cn-beijing"
-volcenginesdkcore.Configuration.set_default(configuration)
-
-api = {module}.{api_class}()
-try:
-    resp = api.{method}({module}.{request}(
-        # request parameters / 请求参数
-    ))
-    print(resp)
-except ApiException as e:
-    print("Exception when calling {api_class}->{method}: %s" % e)
-```
-
-The example reads credentials from the `VOLCENGINE_ACCESS_KEY` and `VOLCENGINE_SECRET_KEY` environment variables. Each API action is a method of `{api_class}` that takes the matching `<Action>Request` model.
-
-示例从环境变量 `VOLCENGINE_ACCESS_KEY`、`VOLCENGINE_SECRET_KEY` 读取凭证。每个 API 都是 `{api_class}` 的一个方法，参数为对应的 `<Action>Request` 模型。
-
-""".format(module=module, api_class=api_class, method=method, request=request)
-    return header + usage + readme_links(module)
+{links}""".format(distribution=distribution, service=service, module=module, requirement=requirement, blob=GITHUB_BLOB, links=readme_links(module))
 
 
 def stage_product(module, version, manifest, graph, stage_dir):
