@@ -335,15 +335,12 @@ class ModerateV2StreamSession:
         self.stream_send_len: int = 0
         self.enable_advanced_mode: bool = False
         self.send_window_bytes: int = 0
-        self.cache_window_bytes: int = 0
         self.debug: bool = False
         self.CurrentSendWindow = LLM_STREAM_SEND_BASE_WINDOW_V2
         # 存储默认响应体（初始为 None，对应 Go 中的指针）
         self.default_body: Optional[ModerateV2Response] = None
-        self.last_content_info: str = ""
         self.last_replacement_content: str = ""
-        self.pending_content_tail: str = ""
-        self.pending_replacement_tail: str = ""
+        self.delivered_replacement_content: str = ""
 
     def is_advanced_mode_enabled(self) -> bool:
         return self.enable_advanced_mode
@@ -353,9 +350,6 @@ class ModerateV2StreamSession:
 
     def use_incremental_return(self) -> bool:
         return self.is_advanced_mode_enabled()
-
-    def use_response_cache(self) -> bool:
-        return self.is_advanced_mode_enabled() and self.cache_window_bytes > 0
 
     def use_nil_on_not_send(self) -> bool:
         return self.is_advanced_mode_enabled()
@@ -389,90 +383,61 @@ def _get_moderate_replacement_message(response: Optional[ModerateV2Response]) ->
     return response.result.decision.decision_detail.replace_detail.replacement
 
 
-def _incremental_stream_string(previous: str, current: str) -> str:
-    previous = previous or ""
-    current = current or ""
-    if not current:
-        return ""
-    if not previous:
-        return current
-
+def _longest_common_prefix(left: str, right: str) -> str:
     prefix_len = 0
-    for left_char, right_char in zip(previous, current):
+    for left_char, right_char in zip(left or "", right or ""):
         if left_char != right_char:
             break
         prefix_len += 1
-    return current[prefix_len:]
+    return (right or "")[:prefix_len]
 
 
-def _split_moderate_stream_tail(content: str, cache_window_bytes: int) -> (str, str):
-    if not content or cache_window_bytes <= 0:
-        return content, ""
+def _confirm_moderate_stream_replacement(replacement_content: str,
+                                         session: ModerateV2StreamSession,
+                                         flush_tail: bool) -> str:
+    replacement_content = replacement_content or ""
+    delivered_content = session.delivered_replacement_content
 
-    idx = len(content)
-    held_bytes = 0
-    while idx > 0 and held_bytes < cache_window_bytes:
-        idx -= 1
-        held_bytes += len(content[idx].encode("utf-8"))
-    if idx < 0:
-        idx = 0
-    return content[:idx], content[idx:]
+    if flush_tail:
+        if not replacement_content.startswith(delivered_content):
+            raise IOError("replacement content changed after confirmed prefix")
+        confirmed_content = replacement_content
+    elif not session.last_replacement_content:
+        session.last_replacement_content = replacement_content
+        return ""
+    else:
+        confirmed_content = _longest_common_prefix(
+            session.last_replacement_content,
+            replacement_content,
+        )
+        if not confirmed_content.startswith(delivered_content):
+            raise IOError("replacement content changed after confirmed prefix")
 
-
-def _apply_moderate_stream_cache_window(previous_tail: str, delta: str, cache_window_bytes: int,
-                                        flush_tail: bool) -> (str, str):
-    combined = (previous_tail or "") + (delta or "")
-    if not combined:
-        return "", ""
-    if flush_tail or cache_window_bytes <= 0:
-        return combined, ""
-    return _split_moderate_stream_tail(combined, cache_window_bytes)
+    incremental_content = confirmed_content[len(delivered_content):]
+    session.delivered_replacement_content = confirmed_content
+    session.last_replacement_content = replacement_content
+    return incremental_content
 
 
 def _trim_moderate_stream_response_increment(response: Optional[ModerateV2Response],
                                              session: ModerateV2StreamSession,
-                                             cache_window_bytes: int,
                                              flush_tail: bool) -> Optional[ModerateV2Response]:
     if response is None:
         return None
 
     trimmed = response.model_copy(deep=True)
-    content_info = response.result.content_info if response.result and response.result.content_info else ""
-    trimmed_content, session.pending_content_tail = _apply_moderate_stream_cache_window(
-        session.pending_content_tail,
-        _incremental_stream_string(session.last_content_info, content_info),
-        cache_window_bytes,
-        flush_tail,
-    )
-    trimmed.result.content_info = trimmed_content
-    session.last_content_info = content_info
 
     replacement = _get_moderate_replacement_message(trimmed)
     full_replacement = _get_moderate_replacement_message(response)
     if replacement is not None and full_replacement is not None:
         replacement_content = full_replacement.content or ""
-        trimmed_replacement, session.pending_replacement_tail = _apply_moderate_stream_cache_window(
-            session.pending_replacement_tail,
-            _incremental_stream_string(session.last_replacement_content, replacement_content),
-            cache_window_bytes,
+        replacement.content = _confirm_moderate_stream_replacement(
+            replacement_content,
+            session,
             flush_tail,
         )
-        replacement.content = trimmed_replacement
-        session.last_replacement_content = replacement_content
 
     return trimmed
-
-
-def _empty_incremental_moderate_stream_response(base: Optional[ModerateV2Response]) -> Optional[ModerateV2Response]:
-    if base is None:
-        return None
-    empty = base.model_copy(deep=True)
-    if empty.result is not None:
-        empty.result.content_info = ""
-    replacement = _get_moderate_replacement_message(empty)
-    if replacement is not None:
-        replacement.content = ""
-    return empty
 
 
 def _marshal_moderate_stream_debug_message(message: Optional[MessageV2]) -> str:
@@ -1144,8 +1109,6 @@ class ClientV2:
             _debug_log_moderate_stream_result(session.debug, "returned_incremental", None)
             if session.use_nil_on_not_send():
                 return None
-            if session.use_incremental_return():
-                return _empty_incremental_moderate_stream_response(session.default_body)
             return session.default_body
 
         session.stream_send_len = 0
@@ -1198,11 +1161,9 @@ class ClientV2:
         if session.request.msg_id in (None, "") and moderate_response.result is not None:
             session.request.msg_id = moderate_response.result.msg_id
         if session.use_incremental_return():
-            cache_window_bytes = session.cache_window_bytes if session.use_response_cache() else 0
             moderate_response = _trim_moderate_stream_response_increment(
                 moderate_response,
                 session,
-                cache_window_bytes,
                 request.use_stream == 2,
             )
         _debug_log_moderate_stream_result(session.debug, "returned_incremental", moderate_response)
