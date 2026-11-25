@@ -35,6 +35,7 @@ class DescribeHotKeysRequest(object):
     swagger_types = {
         'instance_id': 'str',
         'key_type': 'str',
+        'min_query_count': 'int',
         'page_size': 'int',
         'query_end_time': 'str',
         'query_start_time': 'str',
@@ -44,13 +45,14 @@ class DescribeHotKeysRequest(object):
     attribute_map = {
         'instance_id': 'InstanceId',
         'key_type': 'KeyType',
+        'min_query_count': 'MinQueryCount',
         'page_size': 'PageSize',
         'query_end_time': 'QueryEndTime',
         'query_start_time': 'QueryStartTime',
         'shard_ids': 'ShardIds'
     }
 
-    def __init__(self, instance_id=None, key_type=None, page_size=None, query_end_time=None, query_start_time=None, shard_ids=None, _configuration=None):  # noqa: E501
+    def __init__(self, instance_id=None, key_type=None, min_query_count=None, page_size=None, query_end_time=None, query_start_time=None, shard_ids=None, _configuration=None):  # noqa: E501
         """DescribeHotKeysRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -58,6 +60,7 @@ class DescribeHotKeysRequest(object):
 
         self._instance_id = None
         self._key_type = None
+        self._min_query_count = None
         self._page_size = None
         self._query_end_time = None
         self._query_start_time = None
@@ -67,6 +70,8 @@ class DescribeHotKeysRequest(object):
         self.instance_id = instance_id
         if key_type is not None:
             self.key_type = key_type
+        if min_query_count is not None:
+            self.min_query_count = min_query_count
         self.page_size = page_size
         if query_end_time is not None:
             self.query_end_time = query_end_time
@@ -118,6 +123,27 @@ class DescribeHotKeysRequest(object):
         """
 
         self._key_type = key_type
+
+    @property
+    def min_query_count(self):
+        """Gets the min_query_count of this DescribeHotKeysRequest.  # noqa: E501
+
+
+        :return: The min_query_count of this DescribeHotKeysRequest.  # noqa: E501
+        :rtype: int
+        """
+        return self._min_query_count
+
+    @min_query_count.setter
+    def min_query_count(self, min_query_count):
+        """Sets the min_query_count of this DescribeHotKeysRequest.
+
+
+        :param min_query_count: The min_query_count of this DescribeHotKeysRequest.  # noqa: E501
+        :type: int
+        """
+
+        self._min_query_count = min_query_count
 
     @property
     def page_size(self):

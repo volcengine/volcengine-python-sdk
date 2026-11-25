@@ -57,7 +57,9 @@ class InstanceForDescribeDBInstancesOutput(object):
         'status': 'str',
         'tags': 'list[TagForDescribeDBInstancesOutput]',
         'vip': 'str',
+        'vips_msplb': 'list[VIPsMsplbForDescribeDBInstancesOutput]',
         'vipv6': 'str',
+        'vipv6s_msplb': 'list[VIPv6sMsplbForDescribeDBInstancesOutput]',
         'vpc_id': 'str',
         'zone_ids': 'list[str]'
     }
@@ -87,12 +89,14 @@ class InstanceForDescribeDBInstancesOutput(object):
         'status': 'Status',
         'tags': 'Tags',
         'vip': 'VIP',
+        'vips_msplb': 'VIPs_msplb',
         'vipv6': 'VIPv6',
+        'vipv6s_msplb': 'VIPv6s_msplb',
         'vpc_id': 'VpcId',
         'zone_ids': 'ZoneIds'
     }
 
-    def __init__(self, blue_green_role=None, capacity=None, charge_type=None, create_time=None, data_layout=None, deletion_protection=None, engine_version=None, expired_time=None, instance_class=None, instance_id=None, instance_name=None, multi_az=None, node_number=None, private_address=None, private_port=None, project_name=None, region_id=None, service_type=None, shard_capacity=None, shard_number=None, sharded_cluster=None, status=None, tags=None, vip=None, vipv6=None, vpc_id=None, zone_ids=None, _configuration=None):  # noqa: E501
+    def __init__(self, blue_green_role=None, capacity=None, charge_type=None, create_time=None, data_layout=None, deletion_protection=None, engine_version=None, expired_time=None, instance_class=None, instance_id=None, instance_name=None, multi_az=None, node_number=None, private_address=None, private_port=None, project_name=None, region_id=None, service_type=None, shard_capacity=None, shard_number=None, sharded_cluster=None, status=None, tags=None, vip=None, vips_msplb=None, vipv6=None, vipv6s_msplb=None, vpc_id=None, zone_ids=None, _configuration=None):  # noqa: E501
         """InstanceForDescribeDBInstancesOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -122,7 +126,9 @@ class InstanceForDescribeDBInstancesOutput(object):
         self._status = None
         self._tags = None
         self._vip = None
+        self._vips_msplb = None
         self._vipv6 = None
+        self._vipv6s_msplb = None
         self._vpc_id = None
         self._zone_ids = None
         self.discriminator = None
@@ -175,8 +181,12 @@ class InstanceForDescribeDBInstancesOutput(object):
             self.tags = tags
         if vip is not None:
             self.vip = vip
+        if vips_msplb is not None:
+            self.vips_msplb = vips_msplb
         if vipv6 is not None:
             self.vipv6 = vipv6
+        if vipv6s_msplb is not None:
+            self.vipv6s_msplb = vipv6s_msplb
         if vpc_id is not None:
             self.vpc_id = vpc_id
         if zone_ids is not None:
@@ -687,6 +697,27 @@ class InstanceForDescribeDBInstancesOutput(object):
         self._vip = vip
 
     @property
+    def vips_msplb(self):
+        """Gets the vips_msplb of this InstanceForDescribeDBInstancesOutput.  # noqa: E501
+
+
+        :return: The vips_msplb of this InstanceForDescribeDBInstancesOutput.  # noqa: E501
+        :rtype: list[VIPsMsplbForDescribeDBInstancesOutput]
+        """
+        return self._vips_msplb
+
+    @vips_msplb.setter
+    def vips_msplb(self, vips_msplb):
+        """Sets the vips_msplb of this InstanceForDescribeDBInstancesOutput.
+
+
+        :param vips_msplb: The vips_msplb of this InstanceForDescribeDBInstancesOutput.  # noqa: E501
+        :type: list[VIPsMsplbForDescribeDBInstancesOutput]
+        """
+
+        self._vips_msplb = vips_msplb
+
+    @property
     def vipv6(self):
         """Gets the vipv6 of this InstanceForDescribeDBInstancesOutput.  # noqa: E501
 
@@ -706,6 +737,27 @@ class InstanceForDescribeDBInstancesOutput(object):
         """
 
         self._vipv6 = vipv6
+
+    @property
+    def vipv6s_msplb(self):
+        """Gets the vipv6s_msplb of this InstanceForDescribeDBInstancesOutput.  # noqa: E501
+
+
+        :return: The vipv6s_msplb of this InstanceForDescribeDBInstancesOutput.  # noqa: E501
+        :rtype: list[VIPv6sMsplbForDescribeDBInstancesOutput]
+        """
+        return self._vipv6s_msplb
+
+    @vipv6s_msplb.setter
+    def vipv6s_msplb(self, vipv6s_msplb):
+        """Sets the vipv6s_msplb of this InstanceForDescribeDBInstancesOutput.
+
+
+        :param vipv6s_msplb: The vipv6s_msplb of this InstanceForDescribeDBInstancesOutput.  # noqa: E501
+        :type: list[VIPv6sMsplbForDescribeDBInstancesOutput]
+        """
+
+        self._vipv6s_msplb = vipv6s_msplb
 
     @property
     def vpc_id(self):
