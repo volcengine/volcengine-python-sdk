@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 from io import open
 
 from setuptools import setup
@@ -13,6 +14,18 @@ with open(os.path.join(ROOT, "split-packages.json")) as manifest_file:
 
 VERSION = os.environ.get("VOLCENGINE_SDK_BUILD_VERSION", MANIFEST["version"])
 PREFIX = "volcenginesdk"
+GITHUB_BLOB = "https://github.com/volcengine/volcengine-python-sdk/blob/master/"
+
+
+def pypi_long_description():
+    """PyPI 不解析 README 里的相对链接：改成指向 GitHub master 的绝对地址。"""
+    with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as readme_file:
+        text = readme_file.read()
+    return re.sub(
+        r"\]\((?!https?://|mailto:|#)(?:\./)?([^)\s]+)\)",
+        lambda match: "](" + GITHUB_BLOB + match.group(1) + ")",
+        text,
+    )
 
 
 def _load_modules_state():
@@ -78,14 +91,23 @@ setup(
     version=VERSION,
     install_requires=[meta_requirement(module) for module in discover_modules()],
     packages=[],
-    description="Volcengine SDK for Python (all services)",
-    long_description=open(os.path.join(ROOT, "README.md"), encoding="utf-8").read(),
+    description=(
+        "Volcengine unified Python SDK covering all current cloud services. "
+        "New projects should use this package; the legacy 'volcengine' package "
+        "(volc-sdk-python) remains supported for existing integrations."
+    ),
+    long_description=pypi_long_description(),
     long_description_content_type="text/markdown",
     author="volc-engine",
     author_email="volc-sdk-team@bytedance.com",
     license="Apache License 2.0",
     platforms="any",
     url="https://github.com/volcengine/volcengine-python-sdk",
+    project_urls={
+        "Homepage": "https://github.com/volcengine/volcengine-python-sdk",
+        "Repository": "https://github.com/volcengine/volcengine-python-sdk",
+        "Documentation": "https://github.com/volcengine/volcengine-python-sdk/tree/master/docs",
+    },
     python_requires=MANIFEST["default_python_requires"],
     options={"bdist_wheel": {"universal": True}},
 )

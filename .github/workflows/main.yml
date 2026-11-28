@@ -111,6 +111,9 @@ jobs:
       - name: Twine check
         run: python3 -m twine check dist/split/*
 
+      - name: Check package metadata
+        run: python3 scripts/check_package_metadata.py dist/split
+
       - name: Install and import check
         env:
           PACKAGES: ${{ steps.resolve.outputs.packages }}
