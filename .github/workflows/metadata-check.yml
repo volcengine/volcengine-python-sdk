@@ -1,0 +1,27 @@
+name: Check Package Metadata
+
+on:
+  pull_request:
+    paths:
+      - 'setup.py'
+      - 'scripts/build_split_packages.py'
+      - 'scripts/check_package_metadata.py'
+  push:
+    branches: [master]
+    paths:
+      - 'setup.py'
+      - 'scripts/build_split_packages.py'
+      - 'scripts/check_package_metadata.py'
+  workflow_dispatch:
+
+jobs:
+  metadata-check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+
+      - name: Check package metadata
+        run: python3 scripts/check_package_metadata.py

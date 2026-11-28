@@ -305,11 +305,53 @@ pip install {distribution}
 
 ## Usage / 用法
 
-Configure `ARK_API_KEY` and call `volcenginesdkarkruntime.Ark`. See the [repository README]({blob}/README.EN.MD#usage) and [SDK guide]({blob}/docs/0-Overview.md) for usage details.
+Set `ARK_API_KEY` (or pass `api_key=...`) and initialize `Ark`:
 
-配置环境变量 `ARK_API_KEY` 后通过 `volcenginesdkarkruntime.Ark` 调用，完整用法见[仓库说明]({blob}/README.md#usage)与[接入文档]({blob}/docs/0-Overview-zh.md)。
+配置环境变量 `ARK_API_KEY`（或显式传入 `api_key=...`）并初始化 `Ark` 客户端：
 
-{links}""".format(distribution=distribution, module=module, requirement=requirement, blob=GITHUB_BLOB, links=readme_links(module))
+```python
+import os
+from volcenginesdkarkruntime import Ark
+
+client = Ark(api_key=os.environ.get("ARK_API_KEY"))
+```
+
+{links}""".format(distribution=distribution, module=module, requirement=requirement, links=readme_links(module))
+
+    if module == "volcenginesdkllmshield":
+        return """# {distribution}
+
+Volcengine LLM Shield SDK for Python, a split distribution of the unified Volcengine Python SDK (`volcengine-python-sdk`). Import package: `{module}`.
+
+火山引擎大模型应用防火墙（LLM Shield）Python SDK，是火山引擎统一 Python SDK（`volcengine-python-sdk`）的分包。导入包：`{module}`。
+
+## Install / 安装
+
+```sh
+pip install {distribution}
+```
+
+{requirement} To install every service at once, use `pip install volcengine-python-sdk`. / 一次安装全部服务：`pip install volcengine-python-sdk`。
+
+## Usage / 用法
+
+Initialize `ClientV2` with your endpoint URL, Access Key, Secret Key, region, and timeout:
+
+通过 `ClientV2` 显式传入服务端点、AK/SK、Region 与超时时间进行初始化：
+
+```python
+from volcenginesdkllmshield import ClientV2
+
+client = ClientV2(
+    url="https://<llm-shield-endpoint>",
+    ak="<your-access-key>",
+    sk="<your-secret-key>",
+    region="cn-beijing",
+    timeout=30,
+)
+```
+
+{links}""".format(distribution=distribution, module=module, requirement=requirement, links=readme_links(module))
 
     return """# {distribution}
 
@@ -537,6 +579,13 @@ def build_packages(args, manifest, graph, modules):
             )
 
     print("built {} distributions in {}".format(len(selected), output_dir))
+
+    check_script = ROOT / "scripts" / "check_package_metadata.py"
+    if check_script.is_file():
+        subprocess.run(
+            [sys.executable, str(check_script), str(output_dir)],
+            check=True,
+        )
 
 
 def parse_args():

@@ -3,14 +3,16 @@
 
 两重校验，任一不过即退出 1：
 1. 静态校验根 setup.py：setup() 必须声明 project_urls，且含
-   Homepage/Repository/Documentation 三个结构化链接；
-2. 给定构建产物目录时，逐个校验 wheel 的 METADATA 与 sdist 的
-   PKG-INFO，确保每个发版包都带 Summary 与三个 Project-URL。
+   Homepage/Repository/Documentation 三个非空 http(s) 链接及非空 url；
+2. 给定构建产物目录时，逐个校验 wheel 的 METADATA 与 sdist 顶层
+   PKG-INFO 的 RFC 822 头部，确保每个发版包都带 Summary 与三个非空
+   http(s) Project-URL。
 
 CI 用法：python3 scripts/check_package_metadata.py dist/split
 """
 
 import ast
+import email
 import sys
 import tarfile
 import zipfile
@@ -19,6 +21,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_URL_LABELS = ("Homepage", "Repository", "Documentation")
 ARTIFACT_SUFFIXES = (".whl", ".tar.gz")
+
+
+def is_http_url(value):
+    return isinstance(value, str) and value.strip().startswith(("http://", "https://"))
 
 
 def check_root_setup():
@@ -40,33 +46,52 @@ def check_root_setup():
     if not isinstance(project_urls, ast.Dict):
         return ["setup.py: project_urls dict is required in setup()"]
 
-    labels = {key.value for key in project_urls.keys if isinstance(key, ast.Constant)}
-    missing = [label for label in REQUIRED_URL_LABELS if label not in labels]
+    url_map = {}
+    for key, val in zip(project_urls.keys, project_urls.values):
+        if isinstance(key, ast.Constant) and isinstance(key.value, str):
+            url_map[key.value] = (
+                val.value if isinstance(val, ast.Constant) else None
+            )
+
+    errors = []
+    missing = [label for label in REQUIRED_URL_LABELS if label not in url_map]
     if missing:
-        return ["setup.py: project_urls missing labels: {}".format(", ".join(missing))]
+        errors.append(
+            "setup.py: project_urls missing labels: {}".format(", ".join(missing))
+        )
+    for label in REQUIRED_URL_LABELS:
+        if label in url_map and not is_http_url(url_map[label]):
+            errors.append(
+                "setup.py: project_urls[{!r}] must be a non-empty http(s) URL".format(
+                    label
+                )
+            )
 
     # url 字段保留（PyPI 旧式 Homepage 回退），不允许为空字符串
     url_keyword = next(
         (kw for kw in setup_call.keywords if kw.arg == "url"), None
     )
-    if not isinstance(url_keyword, ast.keyword) or not isinstance(
-        url_keyword.value, ast.Constant
-    ) or not url_keyword.value.value:
-        return ["setup.py: non-empty url= is required alongside project_urls"]
-    return []
+    if (
+        not isinstance(url_keyword, ast.keyword)
+        or not isinstance(url_keyword.value, ast.Constant)
+        or not is_http_url(url_keyword.value.value)
+    ):
+        errors.append("setup.py: non-empty http(s) url= is required alongside project_urls")
+    return errors
 
 
 def parse_metadata_text(text):
-    """从 METADATA/PKG-INFO 文本提取 Summary 与 Project-URL 标签集合。"""
-    summary = None
-    labels = set()
-    for line in text.splitlines():
-        if line.startswith("Summary:") and summary is None:
-            summary = line.split(":", 1)[1].strip()
-        elif line.startswith("Project-URL:"):
-            payload = line.split(":", 1)[1].strip()
-            labels.add(payload.split(",", 1)[0].strip())
-    return summary, labels
+    """按 RFC 822 仅解析 METADATA/PKG-INFO 头部，提取 Summary 与 Project-URL 映射。"""
+    message = email.message_from_string(text)
+    summary = (message.get("Summary") or "").strip()
+    urls = {}
+    for raw in message.get_all("Project-URL") or []:
+        parts = raw.split(",", 1)
+        label = parts[0].strip()
+        value = parts[1].strip() if len(parts) == 2 else ""
+        if label:
+            urls[label] = value
+    return summary, urls
 
 
 def check_artifact(path):
@@ -74,7 +99,7 @@ def check_artifact(path):
         with zipfile.ZipFile(path) as archive:
             metadata_names = [
                 name for name in archive.namelist()
-                if name.endswith(".dist-info/METADATA")
+                if name.endswith(".dist-info/METADATA") and name.count("/") == 1
             ]
             if not metadata_names:
                 return ["{}: METADATA not found in wheel".format(path.name)]
@@ -83,25 +108,34 @@ def check_artifact(path):
         with tarfile.open(path, "r:gz") as archive:
             pkg_info_members = [
                 member for member in archive.getmembers()
-                if member.name.endswith("/PKG-INFO")
+                if member.isfile()
+                and member.name.count("/") == 1
+                and member.name.endswith("/PKG-INFO")
             ]
             if not pkg_info_members:
-                return ["{}: PKG-INFO not found in sdist".format(path.name)]
+                return ["{}: top-level PKG-INFO not found in sdist".format(path.name)]
             text = archive.extractfile(pkg_info_members[0]).read().decode(
                 "utf-8", "replace"
             )
     else:
         return []
 
-    summary, labels = parse_metadata_text(text)
+    summary, urls = parse_metadata_text(text)
     errors = []
     if not summary:
         errors.append("{}: missing Summary".format(path.name))
-    missing = [label for label in REQUIRED_URL_LABELS if label not in labels]
+    missing = [label for label in REQUIRED_URL_LABELS if label not in urls]
     if missing:
         errors.append(
             "{}: missing Project-URL labels: {}".format(path.name, ", ".join(missing))
         )
+    for label in REQUIRED_URL_LABELS:
+        if label in urls and not is_http_url(urls[label]):
+            errors.append(
+                "{}: invalid Project-URL value for {}: {!r}".format(
+                    path.name, label, urls[label]
+                )
+            )
     return errors
 
 
@@ -116,10 +150,14 @@ def main(argv):
         if not directory.is_dir():
             errors.append("artifact directory not found: {}".format(directory))
             continue
-        artifacts.extend(
+        found = [
             path for path in directory.iterdir()
             if path.name.endswith(ARTIFACT_SUFFIXES)
-        )
+        ]
+        if not found:
+            errors.append("no package artifacts found in directory: {}".format(directory))
+            continue
+        artifacts.extend(found)
 
     for artifact in sorted(artifacts):
         errors.extend(check_artifact(artifact))
