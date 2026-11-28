@@ -40,6 +40,11 @@ _SSO_BASELINE_KEYS = (
     "access_token", "refresh_token", "expires_at",
 )
 
+# Profile modes that assume an IAM role via STS AssumeRole. "iamrole" is the
+# canonical name; "ramrolearn" is the legacy name, still accepted for
+# compatibility with identical behavior. Matched after strip() + lower().
+_IAM_ROLE_MODES = ("iamrole", "ramrolearn")
+
 
 class CLIConfigCredentialProvider(Provider):
     """Reads credentials from the Volcengine CLI config.json file.
@@ -89,7 +94,7 @@ class CLIConfigCredentialProvider(Provider):
 
         if mode in ("ak", ""):
             self._static_cred = self._read_ak_mode(profile, profile_name)
-        elif mode in ("ramrolearn", "iamrole"):
+        elif mode in _IAM_ROLE_MODES:
             self._static_cred = None
             self._delegate = self._create_ram_role_arn_delegate(profile, profile_name)
         elif mode == "oidc":
