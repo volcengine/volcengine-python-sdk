@@ -1,20 +1,28 @@
 # coding: utf-8
 """SSO 两个自动域名入口均拒绝非法区域，保留正常刷新和缓存流程。"""
-import copy
 import json
+import shutil
+import tempfile
 import unittest
 
 from six.moves.urllib.parse import urlsplit, parse_qs
 
 from endpoint_security_support import EndpointSecurityTestCase, INVALID_LABELS
 from volcenginesdkcore import ApiClient
-from volcenginesdkcore.auth.providers.cli_config_provider import SsoCredentialProvider
+from volcenginesdkcore.auth.providers.cli_config_provider import SsoCredentialProvider, sso_token_cache_path
+
+START_URL = 'https://placeholder.invalid'
+SESSION_NAME = 'placeholder-session'
 
 
 class EndpointSsoSecurityTest(EndpointSecurityTestCase):
     def setUp(self):
         super(EndpointSsoSecurityTest, self).setUp()
         self.http_calls = []
+        # SSO token cache 每次刷新都从磁盘重新读取，测试写入临时目录。
+        self.cache_dir = tempfile.mkdtemp(prefix='endpoint-ssrf-tests-')
+        self.addCleanup(shutil.rmtree, self.cache_dir, True)
+        self.cache_path = sso_token_cache_path(self.cache_dir, START_URL, SESSION_NAME)
 
         def request(client, url, **kwargs):
             self.http_calls.append((url, kwargs))
@@ -28,21 +36,30 @@ class EndpointSsoSecurityTest(EndpointSecurityTestCase):
 
         self.replace(ApiClient, '_do_http_request', request)
 
+    def token_cache(self, expired=False):
+        return {'access_token': 'placeholder-access', 'refresh_token': 'placeholder-refresh',
+                'client_id': 'placeholder-client', 'client_secret': 'placeholder-secret',
+                'expires_at': '2000-01-01T00:00:00Z' if expired else '2100-01-01T00:00:00Z'}
+
+    def cache_bytes(self):
+        with open(self.cache_path, 'rb') as f:
+            return f.read()
+
     def provider(self, region='cn-beijing', expired=False):
-        provider = SsoCredentialProvider({}, 'https://placeholder.invalid', 'placeholder-session', region,
-                                         'placeholder-account', 'placeholder-role', '/tmp/endpoint-ssrf-tests')
-        provider._cache = {'access_token': 'placeholder-access', 'refresh_token': 'placeholder-refresh',
-                           'client_id': 'placeholder-client', 'client_secret': 'placeholder-secret',
-                           'expires_at': '2000-01-01T00:00:00Z' if expired else '2100-01-01T00:00:00Z'}
-        return provider
+        with open(self.cache_path, 'w') as f:
+            json.dump(self.token_cache(expired), f)
+        return SsoCredentialProvider({}, START_URL, SESSION_NAME, region,
+                                     'placeholder-account', 'placeholder-role', self.cache_dir)
 
     def test_oauth_success_then_portal_success(self):
         provider = self.provider(expired=True)
+        before = self.cache_bytes()
         credential = provider.get_credentials()
         self.assertEqual('placeholder-ak', credential.ak)
         self.assertEqual('placeholder-sk', credential.sk)
         self.assertEqual('placeholder-session', credential.session_token)
-        self.assertEqual('placeholder-new-refresh', provider._cache['refresh_token'])
+        # 默认 provider 只在内存中刷新，不回写 token cache。
+        self.assertEqual(before, self.cache_bytes())
         self.assertEqual('https://cloudidentity-oauth.cn-beijing.volces.com/token', self.http_calls[0][0])
         self.assertEqual('POST', self.http_calls[0][1]['method'])
         self.assertFalse(self.http_calls[0][1]['retry_on_5xx'])
@@ -67,9 +84,9 @@ class EndpointSsoSecurityTest(EndpointSecurityTestCase):
     def test_rejected_region_does_not_modify_cache_or_later_provider(self):
         for expired in [False, True]:
             provider = self.provider('cn-beijing\n', expired)
-            before = copy.deepcopy(provider._cache)
+            before = self.cache_bytes()
             self.assert_rejected('InvalidRegion', provider.get_credentials)
-            self.assertEqual(before, provider._cache)
+            self.assertEqual(before, self.cache_bytes())
             self.assertIsNone(provider._credentials)
             self.assertIsNone(provider._expiration)
             provider._region = 'cn-beijing'
@@ -81,13 +98,15 @@ class EndpointSsoSecurityTest(EndpointSecurityTestCase):
 def _sso_invalid_test(entry, value):
     def test(self):
         provider = self.provider(value, expired=True)
-        before = copy.deepcopy(provider._cache)
+        before = self.cache_bytes()
+        token_cache = self.token_cache(expired=True)
         if entry == 'oauth':
             self.assert_rejected('InvalidRegion', provider._refresh_access_token,
-                                 '/tmp/endpoint-ssrf-tests/placeholder-cache')
+                                 token_cache, self.cache_path)
         else:
             self.assert_rejected('InvalidRegion', provider._fetch_role_credentials, 'placeholder-access')
-        self.assertEqual(before, provider._cache)
+        self.assertEqual(self.token_cache(expired=True), token_cache)
+        self.assertEqual(before, self.cache_bytes())
         self.assertIsNone(provider._credentials)
         self.assertIsNone(provider._expiration)
         self.assertEqual([], self.http_calls)

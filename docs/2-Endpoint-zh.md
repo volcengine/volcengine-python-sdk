@@ -152,7 +152,7 @@ except ApiException as e:
 
 **与旧版本不同：**
 
-- 带首尾空白的 region（如 `"cn-beijing "`、`"cn-beijing\n"`）不再被接受，直接抛出 `InvalidRegion`。此前 SDK 不拒绝这类值，但签名使用的是原值，请求本就无法成功：带尾部空格的值会被服务端以 `InvalidAuthorization` 拒绝，而包含换行的值（如 `"cn-beijing\n"`）根本发不出去，HTTP 客户端会在本地因请求头非法（`Invalid header value`）而报错。请在设置 `configuration.region` 或 `RuntimeOption.region` 之前自行 `strip()`。CLI 配置文件中的 region（RamRoleArn / OIDC profile 的 `region`、`sso-session` 的 `region`）在使用前已做 `strip()`，不受影响。
+- 带首尾空白的 region（如 `"cn-beijing "`、`"cn-beijing\n"`）不再被接受，直接抛出 `InvalidRegion`。此前 SDK 不拒绝这类值，但签名使用的是原值，请求本就无法成功：带尾部空格的值会被服务端以 `InvalidAuthorization` 拒绝，而包含换行的值（如 `"cn-beijing\n"`）根本发不出去，HTTP 客户端会在本地因请求头非法（`Invalid header value`）而报错。请在设置 `configuration.region` 或 `RuntimeOption.region` 之前自行 `strip()`。CLI 配置文件中的 region（iamrole / OIDC profile 的 `region`、`sso-session` 的 `region`）在使用前已做 `strip()`，不受影响。
 - `HostEndpointProvider` 的子类也会被校验（见上）。
 - `StandardEndpointResolver` 收到非法标签（如 `"cn beijing"`）时，抛出 `EndpointValidationError`，不再是 `StandProviderError`；标签合法但不在支持范围内的 region 仍抛出 `StandProviderError`（`InvalidRegion`）。
 - 新增公开校验函数 `validate_region`、`validate_service`、`validate_service_and_region`，导入路径为 `volcenginesdkcore.endpoint.validation`。校验通过时无返回值，失败时抛出 `EndpointValidationError`，空值（`''`、`None`）视为通过。
