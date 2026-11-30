@@ -1,0 +1,11 @@
+{
+  "actions": [
+    "ListGMCSResources",
+    "UpdateGMCSResourcePool",
+    "CreateGMCSResourcePool",
+    "GetGMCSResourcePool"
+  ],
+  "description": "FLINK: 修改 UpdateGMCSResourcePool, CreateGMCSResourcePool, GetGMCSResourcePool, ListGMCSResources",
+  "modules": "service/flink",
+  "type": "feature"
+}

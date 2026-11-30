@@ -33,31 +33,39 @@ class ResourceForCreateGMCSResourcePoolInput(object):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'allocated': 'float',
         'basic': 'int',
         'capability': 'int',
         'units': 'str',
-        'uri': 'str'
+        'uri': 'str',
+        'used': 'float'
     }
 
     attribute_map = {
+        'allocated': 'Allocated',
         'basic': 'Basic',
         'capability': 'Capability',
         'units': 'Units',
-        'uri': 'Uri'
+        'uri': 'Uri',
+        'used': 'Used'
     }
 
-    def __init__(self, basic=None, capability=None, units=None, uri=None, _configuration=None):  # noqa: E501
+    def __init__(self, allocated=None, basic=None, capability=None, units=None, uri=None, used=None, _configuration=None):  # noqa: E501
         """ResourceForCreateGMCSResourcePoolInput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
+        self._allocated = None
         self._basic = None
         self._capability = None
         self._units = None
         self._uri = None
+        self._used = None
         self.discriminator = None
 
+        if allocated is not None:
+            self.allocated = allocated
         if basic is not None:
             self.basic = basic
         if capability is not None:
@@ -66,6 +74,29 @@ class ResourceForCreateGMCSResourcePoolInput(object):
             self.units = units
         if uri is not None:
             self.uri = uri
+        if used is not None:
+            self.used = used
+
+    @property
+    def allocated(self):
+        """Gets the allocated of this ResourceForCreateGMCSResourcePoolInput.  # noqa: E501
+
+
+        :return: The allocated of this ResourceForCreateGMCSResourcePoolInput.  # noqa: E501
+        :rtype: float
+        """
+        return self._allocated
+
+    @allocated.setter
+    def allocated(self, allocated):
+        """Sets the allocated of this ResourceForCreateGMCSResourcePoolInput.
+
+
+        :param allocated: The allocated of this ResourceForCreateGMCSResourcePoolInput.  # noqa: E501
+        :type: float
+        """
+
+        self._allocated = allocated
 
     @property
     def basic(self):
@@ -150,6 +181,27 @@ class ResourceForCreateGMCSResourcePoolInput(object):
         """
 
         self._uri = uri
+
+    @property
+    def used(self):
+        """Gets the used of this ResourceForCreateGMCSResourcePoolInput.  # noqa: E501
+
+
+        :return: The used of this ResourceForCreateGMCSResourcePoolInput.  # noqa: E501
+        :rtype: float
+        """
+        return self._used
+
+    @used.setter
+    def used(self, used):
+        """Sets the used of this ResourceForCreateGMCSResourcePoolInput.
+
+
+        :param used: The used of this ResourceForCreateGMCSResourcePoolInput.  # noqa: E501
+        :type: float
+        """
+
+        self._used = used
 
     def to_dict(self):
         """Returns the model properties as a dict"""
