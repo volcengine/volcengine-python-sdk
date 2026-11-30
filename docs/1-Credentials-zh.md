@@ -16,6 +16,7 @@
 | `StsSamlCredentialProvider` | STS AssumeRoleWithSAML | 是 | SAML 联邦身份 |
 | `EnvironmentVariableCredentialProvider` | 读取环境变量 | 否 | CI/CD、容器注入 |
 | `CLIConfigCredentialProvider` | 读取 `~/.volcengine/config.json` | 取决于 mode | 复用 CLI 配置 |
+| `CLIOrDefaultCredentialProvider` | 选中 CLI profile 则使用，否则走默认链 | 取决于代理 Provider | 与 CLI 选择逻辑一致 |
 | `EcsRoleCredentialProvider` | 读取 ECS IMDS | 是 | ECS 实例角色 |
 | `DefaultCredentialProvider` | 默认链包装 | 取决于代理 Provider | 业务代码不写 AK/SK |
 
@@ -398,11 +399,11 @@ volcenginesdkcore.Configuration.set_default(configuration)
 
 - `AK` / 空值
 - `StsToken`
-- `RamRoleArn`（委托给 `StsCredentialProvider`）
+- `iamrole`（委托给 `StsCredentialProvider`）
 - `OIDC`（委托给 `StsOidcCredentialProvider`）
 - `EcsRole`（委托给 `EcsRoleCredentialProvider`）
-- `SSO` 从 CLI sso 缓存读取 STS 凭证（SDK 自动在内存中刷新 access token，永不写入缓存文件） 
-- `console-login` 从 CLI console-login 缓存读取 STS 凭证（SDK 通过 OAuth `refresh_token` 在内存中自动刷新，永不写入缓存文件）  
+- `SSO` 从 CLI sso 缓存读取 STS 凭证（SDK 默认在内存中刷新 access token；`refresh_cli_credentials` 可刷新并写回缓存）
+- `console-login` 从 CLI console-login 缓存读取 STS 凭证（SDK 默认通过 OAuth `refresh_token` 在内存中刷新；`refresh_cli_credentials` 可刷新并写回缓存）
 
 **主动指定 CLI Provider 示例：**
 
@@ -423,24 +424,96 @@ volcenginesdkcore.Configuration.set_default(configuration)
 
 #### 运行时刷新行为（sso / console-login）
 
-`sso` 与 `console-login` 模式下，SDK 自管理刷新，且**永不写入任何本地文件**：
+`sso` 与 `console-login` 模式下，SDK 提供两种刷新方式：
 
-- **只读磁盘**：`config.json`、`~/.volcengine/sso/cache/*.json` 与
-  `~/.volcengine/login/cache/*.json` 仅在 bootstrap 时读取一次；console-login
-  在服务端返回 `invalid_grant` 时会再读一次磁盘 fallback。SDK 永不写入。
-- **内存刷新**：缓存的 `access_token` 进入到期窗口（60 秒）后，SDK 用内存中
-  的 `refresh_token` 调 OAuth `/token` 端点续期，仅更新内存状态。SSO 模式还
-  会接着调 Portal `GetRoleCredentials` 拿 STS 三元组。
-- **invalid_grant fallback**（仅 console-login）：当服务端返回 HTTP 400
-  `invalid_grant` 时，SDK 重新读取一次磁盘 cache。若磁盘上的 `refresh_token`
-  与内存不同（说明 `ve login` 在期间更新过），则用磁盘 RT 再尝试一次刷新；
-  否则报错并提示用户重跑 `ve login`。
-- **refresh_token 过期**：当内存与磁盘上的 refresh_token 都被服务端拒绝时，
-  SDK 抛出明确错误，提示用户重跑 `ve login`（console-login）或 `ve sso login`
-  （SSO）。
-- **并发**：每进程加锁，保证多个调用方共享单次 in-flight refresh。
+- **默认（`CLIConfigCredentialProvider` / 默认凭证链）：只在内存中刷新**。
+  每次需要续期时，SDK 都会重新读取 `~/.volcengine/login/cache/*.json`
+  （console-login）或 `~/.volcengine/sso/cache/*.json`（SSO）；缓存中的
+  `access_token` 尚未进入到期窗口（60 秒）时直接使用，否则用缓存中的
+  `refresh_token` 调 OAuth `/token` 续期，结果只保存在内存中，不写任何文件。
+  SSO 模式续期后再调 Portal `GetRoleCredentials` 获取 STS 三元组。
+- **主动刷新（`refresh_cli_credentials`）：刷新并写回缓存**。适用于 ve 及其他
+  接入 CLI 凭证的命令行工具：在每次命令开始时调用，`access_token` 过期时续期
+  并写回缓存，后续进程（包括默认方式）直接复用，不必每次都刷新。返回值
+  `CLIRefreshResult` 包含凭证 `credentials` 以及 `refreshed`、`persisted`、
+  `persist_error`。
 
-完整契约见 [`cli-console-login-credential-plan.md`](./cli-console-login-credential-plan.md)。
+主动刷新遵循 ve 与各语言 SDK 共用的共享缓存协议（实现见
+[`token_cache_store.py`](../volcenginesdkcore/auth/providers/token_cache_store.py)、
+[`cli_config_provider.py`](../volcenginesdkcore/auth/providers/cli_config_provider.py)）：
+
+- 刷新 OAuth token 不加锁；写回时持有 `<缓存文件>.lock`（以 O_EXCL 原子创建）。
+  锁已存在时跳过写回；锁文件超过 10 秒（按修改时间）视为残留，删除后再试一次。
+  持锁后重读缓存。
+- 缓存已被删除（`ve logout` / `ve sso logout`）则不重建；缓存已被其他进程更新
+  则放弃写回。这两种情况下 `persisted` 为 `False`，`persist_error` 为 `None`。
+- 写回以磁盘上的最新内容为基底，只覆盖本次更新的字段，原样保留其他字段，并通过
+  同目录临时文件 + rename 整文件原子替换，多个进程并发写入时文件始终完整。
+- rename 前会再次确认锁仍属于本进程、缓存与持锁重读的内容一致，否则跳过写回
+  （凭证照常返回）。这只能缩小、不能完全消除与 login/logout 并发时的窗口：极端
+  时序下，logout 后缓存可能被写回一次，或一次新的 login 被覆盖；重新执行
+  `ve logout` / `ve login` 即可。
+- 目录不可写、磁盘已满等写回失败时，`persist_error` 给出原因；返回的凭证仍然
+  可用，缓存文件保持原样，下一个进程会重新刷新。其他进程正在写回时静默跳过。
+- `ve login` / `ve logout` 优先级最高：先删除锁文件，再写入或删除缓存
+  （对应 `save_token_cache_file` / `remove_token_cache_file`）。
+- 需要长期复用同一凭证对象（如长时间运行的进程）时，可使用
+  `PersistentCLIConfigCredentialProvider`，后续到期续期同样会写回缓存，
+  写回失败原因可通过 `last_persist_error()` 获取。
+- SDK 不写 `config.json`；SSO 的角色 STS 只保存在内存中。
+
+两种方式的共同行为：
+
+- **登出**：缓存被删除后，SDK 不会再用内存中的 `refresh_token` 续期；已经取得
+  的 STS 在到期前仍可使用。
+- **refresh_token 失效**：服务端拒绝 `refresh_token` 时，SDK 报错并提示重跑
+  `ve login`（console-login）或 `ve sso login`（SSO）。
+- **并发**：进程内加锁串行化刷新。
+
+```python
+from volcenginesdkcore.auth.providers.cli_config_provider import refresh_cli_credentials
+
+result = refresh_cli_credentials()  # profile 优先级：profile_name > VOLCENGINE_PROFILE > 配置里的 current > default；也可传 config_path
+if result.persist_error is not None:
+    pass  # 凭证可用，只是未能写回缓存
+print(result.credentials.ak)
+```
+
+### CLI 优先、默认链兜底的凭证 Provider
+
+`CLIOrDefaultCredentialProvider` 与 `ve` CLI 执行命令时的凭证选择逻辑一致：
+选中 CLI profile 时使用该 profile，否则回落到默认凭证链。选择在构造时一次完成。
+
+1. 构造参数 `profile_name`（去除首尾空白后非空）：该 profile 必须存在于配置文件中，
+   否则抛出 `RuntimeError`（`profile '<name>' not found in config file.`）。
+2. 否则依次取配置文件的 `current` 字段、`VOLCENGINE_PROFILE`、`VOLCSTACK_PROFILE`。该 profile 存在则使用；
+   不存在则走默认凭证链（不报错）。
+3. 选中的 profile 交给 `CLIConfigCredentialProvider` 解析，并显式传入 profile 名，
+   因此环境变量中的 `VOLCENGINE_ACCESS_KEY` / `VOLCENGINE_SECRET_KEY` 不会覆盖该 profile。
+4. 未选中 profile 时：若 `VOLCENGINE_DISABLE_DEFAULT_CREDENTIALS=true` 则抛出 `RuntimeError`；
+   否则使用 `DefaultCredentialProvider`。
+
+- 配置文件优先级：构造参数 `config_path` > `VOLCENGINE_CLI_CONFIG_FILE` > `~/.volcengine/config.json`
+- 配置文件不存在、无法读取或 JSON 格式错误时视为“无配置”：走默认凭证链；
+  显式传入 `profile_name` 时因找不到该 profile 而报错（CLI 此时会忽略 `--profile`，
+  SDK 选择报错，避免静默使用其他凭证）。
+- 只读属性：`profile_name`（走默认链时为 `None`）、`source`（`explicit`、`current`、
+  `env:VOLCENGINE_PROFILE`、`env:VOLCSTACK_PROFILE` 或 `default-chain`）、`uses_default_chain`。
+- sso / console-login 的 token 只在内存中刷新，该 Provider 不写任何文件；
+  如需写回缓存请使用 `refresh_cli_credentials`。
+
+```python
+import volcenginesdkcore
+from volcenginesdkcore.auth.providers import CLIOrDefaultCredentialProvider
+
+provider = CLIOrDefaultCredentialProvider()  # 也可传 profile_name="prod"、config_path=...
+print(provider.profile_name, provider.source, provider.uses_default_chain)
+
+configuration = volcenginesdkcore.Configuration()
+configuration.region = "cn-beijing"
+configuration.credential_provider = provider
+volcenginesdkcore.Configuration.set_default(configuration)
+```
 
 ### ECS Role 凭证 Provider
 

@@ -72,6 +72,7 @@ setx VOLCENGINE_SESSION_TOKEN your-session-token /M
 | `VOLCENGINE_CLI_CONFIG_FILE` | 配置文件路径，默认 `~/.volcengine/config.json` |
 | `VOLCENGINE_PROFILE` | 使用的 profile 名 |
 | `VOLCENGINE_LOGIN_CACHE_DIRECTORY` | 可选的 console-login 缓存目录，默认 `<配置文件目录>/login/cache` |
+| `VOLCENGINE_DISABLE_DEFAULT_CREDENTIALS` | 设为 `true` 时，`CLIOrDefaultCredentialProvider` 在未选中 CLI profile 时报错，而不是回落到默认凭证链 |
 
 #### 历史兼容变量（`VOLCSTACK_*`）
 
@@ -82,7 +83,9 @@ setx VOLCENGINE_SESSION_TOKEN your-session-token /M
 | `VOLCSTACK_ACCESS_KEY_ID` / `VOLCSTACK_ACCESS_KEY` | `VOLCENGINE_ACCESS_KEY` | ✅ | ❌ | ✅ | ❌ |
 | `VOLCSTACK_SECRET_ACCESS_KEY` / `VOLCSTACK_SECRET_KEY` | `VOLCENGINE_SECRET_KEY` | ✅ | ❌ | ✅ | ❌ |
 | `VOLCSTACK_SESSION_TOKEN` | `VOLCENGINE_SESSION_TOKEN` | ✅ | ❌ | ✅ | ❌ |
-| `VOLCSTACK_PROFILE` | `VOLCENGINE_PROFILE` | ✅ | ❌ | ✅ | ❌ |
+| `VOLCSTACK_PROFILE` | `VOLCENGINE_PROFILE` | ✅ | ❌ | ✅ | ✅¹ |
+
+¹ Python 仅在 `CLIOrDefaultCredentialProvider` 中读取 `VOLCSTACK_PROFILE`（位于 `VOLCENGINE_PROFILE` 之后）。
 
 > Go SDK 另有少量历史遗留 `VOLCSTACK_*` 变量（共享凭证文件路径、AssumeRole 角色等），未列入本页；建议迁移到本页列出的 `VOLCENGINE_*` 接口。
 
@@ -101,6 +104,7 @@ setx VOLCENGINE_SESSION_TOKEN your-session-token /M
 |---|---|
 | CLI 配置文件路径 | 构造参数 > `VOLCENGINE_CLI_CONFIG_FILE` > `~/.volcengine/config.json` |
 | Profile | 构造参数 > `VOLCENGINE_PROFILE` > `VOLCSTACK_PROFILE`（仅 Go/PHP）> 配置中的 `current` > `default` |
+| Profile（`CLIOrDefaultCredentialProvider`，与 `ve` CLI 一致） | 构造参数 > 配置中的 `current` > `VOLCENGINE_PROFILE` > `VOLCSTACK_PROFILE` > 默认凭证链（`VOLCENGINE_DISABLE_DEFAULT_CREDENTIALS=true` 时报错） |
 | ECS Role 名称 | 构造参数 > `VOLCENGINE_ECS_METADATA` > IMDS 自动探测 |
 
 ### 相关文档
