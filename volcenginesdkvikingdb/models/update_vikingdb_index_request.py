@@ -38,6 +38,7 @@ class UpdateVikingdbIndexRequest(object):
         'del_protection': 'bool',
         'description': 'str',
         'index_name': 'str',
+        'json_index': 'list[JsonIndexForUpdateVikingdbIndexInput]',
         'project_name': 'str',
         'resource_id': 'str',
         'scalar_index': 'list[str]',
@@ -51,6 +52,7 @@ class UpdateVikingdbIndexRequest(object):
         'del_protection': 'DelProtection',
         'description': 'Description',
         'index_name': 'IndexName',
+        'json_index': 'JsonIndex',
         'project_name': 'ProjectName',
         'resource_id': 'ResourceId',
         'scalar_index': 'ScalarIndex',
@@ -58,7 +60,7 @@ class UpdateVikingdbIndexRequest(object):
         'shard_policy': 'ShardPolicy'
     }
 
-    def __init__(self, collection_name=None, cpu_quota=None, del_protection=None, description=None, index_name=None, project_name=None, resource_id=None, scalar_index=None, shard_count=None, shard_policy=None, _configuration=None):  # noqa: E501
+    def __init__(self, collection_name=None, cpu_quota=None, del_protection=None, description=None, index_name=None, json_index=None, project_name=None, resource_id=None, scalar_index=None, shard_count=None, shard_policy=None, _configuration=None):  # noqa: E501
         """UpdateVikingdbIndexRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -69,6 +71,7 @@ class UpdateVikingdbIndexRequest(object):
         self._del_protection = None
         self._description = None
         self._index_name = None
+        self._json_index = None
         self._project_name = None
         self._resource_id = None
         self._scalar_index = None
@@ -85,6 +88,8 @@ class UpdateVikingdbIndexRequest(object):
         if description is not None:
             self.description = description
         self.index_name = index_name
+        if json_index is not None:
+            self.json_index = json_index
         if project_name is not None:
             self.project_name = project_name
         if resource_id is not None:
@@ -205,6 +210,27 @@ class UpdateVikingdbIndexRequest(object):
             raise ValueError("Invalid value for `index_name`, must not be `None`")  # noqa: E501
 
         self._index_name = index_name
+
+    @property
+    def json_index(self):
+        """Gets the json_index of this UpdateVikingdbIndexRequest.  # noqa: E501
+
+
+        :return: The json_index of this UpdateVikingdbIndexRequest.  # noqa: E501
+        :rtype: list[JsonIndexForUpdateVikingdbIndexInput]
+        """
+        return self._json_index
+
+    @json_index.setter
+    def json_index(self, json_index):
+        """Sets the json_index of this UpdateVikingdbIndexRequest.
+
+
+        :param json_index: The json_index of this UpdateVikingdbIndexRequest.  # noqa: E501
+        :type: list[JsonIndexForUpdateVikingdbIndexInput]
+        """
+
+        self._json_index = json_index
 
     @property
     def project_name(self):
