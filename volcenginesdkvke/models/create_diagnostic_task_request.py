@@ -35,6 +35,7 @@ class CreateDiagnosticTaskRequest(object):
     swagger_types = {
         'client_token': 'str',
         'params': 'list[ParamForCreateDiagnosticTaskInput]',
+        'rule_names': 'list[str]',
         'target_resources': 'list[TargetResourceForCreateDiagnosticTaskInput]',
         'type': 'str'
     }
@@ -42,11 +43,12 @@ class CreateDiagnosticTaskRequest(object):
     attribute_map = {
         'client_token': 'ClientToken',
         'params': 'Params',
+        'rule_names': 'RuleNames',
         'target_resources': 'TargetResources',
         'type': 'Type'
     }
 
-    def __init__(self, client_token=None, params=None, target_resources=None, type=None, _configuration=None):  # noqa: E501
+    def __init__(self, client_token=None, params=None, rule_names=None, target_resources=None, type=None, _configuration=None):  # noqa: E501
         """CreateDiagnosticTaskRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -54,6 +56,7 @@ class CreateDiagnosticTaskRequest(object):
 
         self._client_token = None
         self._params = None
+        self._rule_names = None
         self._target_resources = None
         self._type = None
         self.discriminator = None
@@ -62,6 +65,8 @@ class CreateDiagnosticTaskRequest(object):
             self.client_token = client_token
         if params is not None:
             self.params = params
+        if rule_names is not None:
+            self.rule_names = rule_names
         if target_resources is not None:
             self.target_resources = target_resources
         self.type = type
@@ -107,6 +112,27 @@ class CreateDiagnosticTaskRequest(object):
         """
 
         self._params = params
+
+    @property
+    def rule_names(self):
+        """Gets the rule_names of this CreateDiagnosticTaskRequest.  # noqa: E501
+
+
+        :return: The rule_names of this CreateDiagnosticTaskRequest.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._rule_names
+
+    @rule_names.setter
+    def rule_names(self, rule_names):
+        """Sets the rule_names of this CreateDiagnosticTaskRequest.
+
+
+        :param rule_names: The rule_names of this CreateDiagnosticTaskRequest.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._rule_names = rule_names
 
     @property
     def target_resources(self):

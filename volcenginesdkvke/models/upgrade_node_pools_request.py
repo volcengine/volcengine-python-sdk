@@ -35,26 +35,32 @@ class UpgradeNodePoolsRequest(object):
     swagger_types = {
         'client_token': 'str',
         'cluster_id': 'str',
+        'gpu_driver_config': 'GpuDriverConfigForUpgradeNodePoolsInput',
         'ignore_precheck_warning': 'bool',
+        'image_id': 'str',
         'kubernetes_version': 'str',
         'node_pools': 'list[NodePoolForUpgradeNodePoolsInput]',
         'operation': 'str',
         'runtime': 'RuntimeForUpgradeNodePoolsInput',
+        'strategy': 'str',
         'upgrade_policy': 'UpgradePolicyForUpgradeNodePoolsInput'
     }
 
     attribute_map = {
         'client_token': 'ClientToken',
         'cluster_id': 'ClusterId',
+        'gpu_driver_config': 'GpuDriverConfig',
         'ignore_precheck_warning': 'IgnorePrecheckWarning',
+        'image_id': 'ImageId',
         'kubernetes_version': 'KubernetesVersion',
         'node_pools': 'NodePools',
         'operation': 'Operation',
         'runtime': 'Runtime',
+        'strategy': 'Strategy',
         'upgrade_policy': 'UpgradePolicy'
     }
 
-    def __init__(self, client_token=None, cluster_id=None, ignore_precheck_warning=None, kubernetes_version=None, node_pools=None, operation=None, runtime=None, upgrade_policy=None, _configuration=None):  # noqa: E501
+    def __init__(self, client_token=None, cluster_id=None, gpu_driver_config=None, ignore_precheck_warning=None, image_id=None, kubernetes_version=None, node_pools=None, operation=None, runtime=None, strategy=None, upgrade_policy=None, _configuration=None):  # noqa: E501
         """UpgradeNodePoolsRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -62,19 +68,26 @@ class UpgradeNodePoolsRequest(object):
 
         self._client_token = None
         self._cluster_id = None
+        self._gpu_driver_config = None
         self._ignore_precheck_warning = None
+        self._image_id = None
         self._kubernetes_version = None
         self._node_pools = None
         self._operation = None
         self._runtime = None
+        self._strategy = None
         self._upgrade_policy = None
         self.discriminator = None
 
         if client_token is not None:
             self.client_token = client_token
         self.cluster_id = cluster_id
+        if gpu_driver_config is not None:
+            self.gpu_driver_config = gpu_driver_config
         if ignore_precheck_warning is not None:
             self.ignore_precheck_warning = ignore_precheck_warning
+        if image_id is not None:
+            self.image_id = image_id
         if kubernetes_version is not None:
             self.kubernetes_version = kubernetes_version
         if node_pools is not None:
@@ -83,6 +96,8 @@ class UpgradeNodePoolsRequest(object):
             self.operation = operation
         if runtime is not None:
             self.runtime = runtime
+        if strategy is not None:
+            self.strategy = strategy
         if upgrade_policy is not None:
             self.upgrade_policy = upgrade_policy
 
@@ -131,6 +146,27 @@ class UpgradeNodePoolsRequest(object):
         self._cluster_id = cluster_id
 
     @property
+    def gpu_driver_config(self):
+        """Gets the gpu_driver_config of this UpgradeNodePoolsRequest.  # noqa: E501
+
+
+        :return: The gpu_driver_config of this UpgradeNodePoolsRequest.  # noqa: E501
+        :rtype: GpuDriverConfigForUpgradeNodePoolsInput
+        """
+        return self._gpu_driver_config
+
+    @gpu_driver_config.setter
+    def gpu_driver_config(self, gpu_driver_config):
+        """Sets the gpu_driver_config of this UpgradeNodePoolsRequest.
+
+
+        :param gpu_driver_config: The gpu_driver_config of this UpgradeNodePoolsRequest.  # noqa: E501
+        :type: GpuDriverConfigForUpgradeNodePoolsInput
+        """
+
+        self._gpu_driver_config = gpu_driver_config
+
+    @property
     def ignore_precheck_warning(self):
         """Gets the ignore_precheck_warning of this UpgradeNodePoolsRequest.  # noqa: E501
 
@@ -150,6 +186,27 @@ class UpgradeNodePoolsRequest(object):
         """
 
         self._ignore_precheck_warning = ignore_precheck_warning
+
+    @property
+    def image_id(self):
+        """Gets the image_id of this UpgradeNodePoolsRequest.  # noqa: E501
+
+
+        :return: The image_id of this UpgradeNodePoolsRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._image_id
+
+    @image_id.setter
+    def image_id(self, image_id):
+        """Sets the image_id of this UpgradeNodePoolsRequest.
+
+
+        :param image_id: The image_id of this UpgradeNodePoolsRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._image_id = image_id
 
     @property
     def kubernetes_version(self):
@@ -241,6 +298,34 @@ class UpgradeNodePoolsRequest(object):
         """
 
         self._runtime = runtime
+
+    @property
+    def strategy(self):
+        """Gets the strategy of this UpgradeNodePoolsRequest.  # noqa: E501
+
+
+        :return: The strategy of this UpgradeNodePoolsRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._strategy
+
+    @strategy.setter
+    def strategy(self, strategy):
+        """Sets the strategy of this UpgradeNodePoolsRequest.
+
+
+        :param strategy: The strategy of this UpgradeNodePoolsRequest.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["Inplace", "Reinstallation"]  # noqa: E501
+        if (self._configuration.client_side_validation and
+                strategy not in allowed_values):
+            raise ValueError(
+                "Invalid value for `strategy` ({0}), must be one of {1}"  # noqa: E501
+                .format(strategy, allowed_values)
+            )
+
+        self._strategy = strategy
 
     @property
     def upgrade_policy(self):

@@ -1,0 +1,30 @@
+{
+  "actions": [
+    "UpdateClusterConfig",
+    "ListTasks",
+    "ListClusters",
+    "UpdateScalingPolicy",
+    "ExecContainerImageCommitment",
+    "CreateScalingPolicy",
+    "ListSupportedResourceTypes",
+    "DescribeContainerImageCommitments",
+    "ListSupportedAddons",
+    "ListDiagnosticTask",
+    "CreateDiagnosticTask",
+    "DeleteCluster",
+    "ListPermissions",
+    "UpdateNodePoolConfig",
+    "UpgradeNodePools",
+    "ListNodePools",
+    "ListKubeconfigs",
+    "CreateNodePool",
+    "CreateKubeconfig",
+    "ListAddons",
+    "CreateRemedyRule",
+    "ListTagsForResources",
+    "CreateCluster"
+  ],
+  "description": "VKE: 新增 ListTasks；删除 ForwardKubernetesApi；修改 CreateRemedyRule, ListNodePools, DescribeContainerImageCommitments, ListClusters, ListSupportedAddons, ListDiagnosticTask, ListKubeconfigs, UpdateScalingPolicy, ExecContainerImageCommitment, CreateNodePool, CreateScalingPolicy, ListTagsForResources, CreateCluster, CreateDiagnosticTask, CreateKubeconfig, DeleteCluster, ListAddons, ListPermissions, ListSupportedResourceTypes, UpdateClusterConfig, UpdateNodePoolConfig, UpgradeNodePools",
+  "modules": "service/vke",
+  "type": "breaking-change"
+}

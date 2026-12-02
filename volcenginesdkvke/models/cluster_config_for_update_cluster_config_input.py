@@ -35,7 +35,9 @@ class ClusterConfigForUpdateClusterConfigInput(object):
     swagger_types = {
         'api_server_public_access_config': 'ApiServerPublicAccessConfigForUpdateClusterConfigInput',
         'api_server_public_access_enabled': 'bool',
+        'auto_upgrade_cluster_level': 'bool',
         'cluster_connector_config_request': 'ClusterConnectorConfigRequestForUpdateClusterConfigInput',
+        'cluster_level': 'str',
         'resource_public_access_default_enabled': 'bool',
         'subnet_ids': 'list[str]'
     }
@@ -43,12 +45,14 @@ class ClusterConfigForUpdateClusterConfigInput(object):
     attribute_map = {
         'api_server_public_access_config': 'ApiServerPublicAccessConfig',
         'api_server_public_access_enabled': 'ApiServerPublicAccessEnabled',
+        'auto_upgrade_cluster_level': 'AutoUpgradeClusterLevel',
         'cluster_connector_config_request': 'ClusterConnectorConfigRequest',
+        'cluster_level': 'ClusterLevel',
         'resource_public_access_default_enabled': 'ResourcePublicAccessDefaultEnabled',
         'subnet_ids': 'SubnetIds'
     }
 
-    def __init__(self, api_server_public_access_config=None, api_server_public_access_enabled=None, cluster_connector_config_request=None, resource_public_access_default_enabled=None, subnet_ids=None, _configuration=None):  # noqa: E501
+    def __init__(self, api_server_public_access_config=None, api_server_public_access_enabled=None, auto_upgrade_cluster_level=None, cluster_connector_config_request=None, cluster_level=None, resource_public_access_default_enabled=None, subnet_ids=None, _configuration=None):  # noqa: E501
         """ClusterConfigForUpdateClusterConfigInput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -56,7 +60,9 @@ class ClusterConfigForUpdateClusterConfigInput(object):
 
         self._api_server_public_access_config = None
         self._api_server_public_access_enabled = None
+        self._auto_upgrade_cluster_level = None
         self._cluster_connector_config_request = None
+        self._cluster_level = None
         self._resource_public_access_default_enabled = None
         self._subnet_ids = None
         self.discriminator = None
@@ -65,8 +71,12 @@ class ClusterConfigForUpdateClusterConfigInput(object):
             self.api_server_public_access_config = api_server_public_access_config
         if api_server_public_access_enabled is not None:
             self.api_server_public_access_enabled = api_server_public_access_enabled
+        if auto_upgrade_cluster_level is not None:
+            self.auto_upgrade_cluster_level = auto_upgrade_cluster_level
         if cluster_connector_config_request is not None:
             self.cluster_connector_config_request = cluster_connector_config_request
+        if cluster_level is not None:
+            self.cluster_level = cluster_level
         if resource_public_access_default_enabled is not None:
             self.resource_public_access_default_enabled = resource_public_access_default_enabled
         if subnet_ids is not None:
@@ -115,6 +125,27 @@ class ClusterConfigForUpdateClusterConfigInput(object):
         self._api_server_public_access_enabled = api_server_public_access_enabled
 
     @property
+    def auto_upgrade_cluster_level(self):
+        """Gets the auto_upgrade_cluster_level of this ClusterConfigForUpdateClusterConfigInput.  # noqa: E501
+
+
+        :return: The auto_upgrade_cluster_level of this ClusterConfigForUpdateClusterConfigInput.  # noqa: E501
+        :rtype: bool
+        """
+        return self._auto_upgrade_cluster_level
+
+    @auto_upgrade_cluster_level.setter
+    def auto_upgrade_cluster_level(self, auto_upgrade_cluster_level):
+        """Sets the auto_upgrade_cluster_level of this ClusterConfigForUpdateClusterConfigInput.
+
+
+        :param auto_upgrade_cluster_level: The auto_upgrade_cluster_level of this ClusterConfigForUpdateClusterConfigInput.  # noqa: E501
+        :type: bool
+        """
+
+        self._auto_upgrade_cluster_level = auto_upgrade_cluster_level
+
+    @property
     def cluster_connector_config_request(self):
         """Gets the cluster_connector_config_request of this ClusterConfigForUpdateClusterConfigInput.  # noqa: E501
 
@@ -134,6 +165,34 @@ class ClusterConfigForUpdateClusterConfigInput(object):
         """
 
         self._cluster_connector_config_request = cluster_connector_config_request
+
+    @property
+    def cluster_level(self):
+        """Gets the cluster_level of this ClusterConfigForUpdateClusterConfigInput.  # noqa: E501
+
+
+        :return: The cluster_level of this ClusterConfigForUpdateClusterConfigInput.  # noqa: E501
+        :rtype: str
+        """
+        return self._cluster_level
+
+    @cluster_level.setter
+    def cluster_level(self, cluster_level):
+        """Sets the cluster_level of this ClusterConfigForUpdateClusterConfigInput.
+
+
+        :param cluster_level: The cluster_level of this ClusterConfigForUpdateClusterConfigInput.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["Professional", "Platinum", "L", "XL", "2XL", "4XL", "8XL", "12XL", "16XL"]  # noqa: E501
+        if (self._configuration.client_side_validation and
+                cluster_level not in allowed_values):
+            raise ValueError(
+                "Invalid value for `cluster_level` ({0}), must be one of {1}"  # noqa: E501
+                .format(cluster_level, allowed_values)
+            )
+
+        self._cluster_level = cluster_level
 
     @property
     def resource_public_access_default_enabled(self):

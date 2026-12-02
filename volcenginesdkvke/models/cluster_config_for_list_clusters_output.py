@@ -36,6 +36,7 @@ class ClusterConfigForListClustersOutput(object):
         'api_server_endpoints': 'ApiServerEndpointsForListClustersOutput',
         'api_server_public_access_config': 'ApiServerPublicAccessConfigForListClustersOutput',
         'api_server_public_access_enabled': 'bool',
+        'auto_upgrade_cluster_level': 'bool',
         'ip_family': 'str',
         'resource_public_access_default_enabled': 'bool',
         'security_group_ids': 'list[str]',
@@ -47,6 +48,7 @@ class ClusterConfigForListClustersOutput(object):
         'api_server_endpoints': 'ApiServerEndpoints',
         'api_server_public_access_config': 'ApiServerPublicAccessConfig',
         'api_server_public_access_enabled': 'ApiServerPublicAccessEnabled',
+        'auto_upgrade_cluster_level': 'AutoUpgradeClusterLevel',
         'ip_family': 'IpFamily',
         'resource_public_access_default_enabled': 'ResourcePublicAccessDefaultEnabled',
         'security_group_ids': 'SecurityGroupIds',
@@ -54,7 +56,7 @@ class ClusterConfigForListClustersOutput(object):
         'vpc_id': 'VpcId'
     }
 
-    def __init__(self, api_server_endpoints=None, api_server_public_access_config=None, api_server_public_access_enabled=None, ip_family=None, resource_public_access_default_enabled=None, security_group_ids=None, subnet_ids=None, vpc_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, api_server_endpoints=None, api_server_public_access_config=None, api_server_public_access_enabled=None, auto_upgrade_cluster_level=None, ip_family=None, resource_public_access_default_enabled=None, security_group_ids=None, subnet_ids=None, vpc_id=None, _configuration=None):  # noqa: E501
         """ClusterConfigForListClustersOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -63,6 +65,7 @@ class ClusterConfigForListClustersOutput(object):
         self._api_server_endpoints = None
         self._api_server_public_access_config = None
         self._api_server_public_access_enabled = None
+        self._auto_upgrade_cluster_level = None
         self._ip_family = None
         self._resource_public_access_default_enabled = None
         self._security_group_ids = None
@@ -76,6 +79,8 @@ class ClusterConfigForListClustersOutput(object):
             self.api_server_public_access_config = api_server_public_access_config
         if api_server_public_access_enabled is not None:
             self.api_server_public_access_enabled = api_server_public_access_enabled
+        if auto_upgrade_cluster_level is not None:
+            self.auto_upgrade_cluster_level = auto_upgrade_cluster_level
         if ip_family is not None:
             self.ip_family = ip_family
         if resource_public_access_default_enabled is not None:
@@ -149,6 +154,27 @@ class ClusterConfigForListClustersOutput(object):
         """
 
         self._api_server_public_access_enabled = api_server_public_access_enabled
+
+    @property
+    def auto_upgrade_cluster_level(self):
+        """Gets the auto_upgrade_cluster_level of this ClusterConfigForListClustersOutput.  # noqa: E501
+
+
+        :return: The auto_upgrade_cluster_level of this ClusterConfigForListClustersOutput.  # noqa: E501
+        :rtype: bool
+        """
+        return self._auto_upgrade_cluster_level
+
+    @auto_upgrade_cluster_level.setter
+    def auto_upgrade_cluster_level(self, auto_upgrade_cluster_level):
+        """Sets the auto_upgrade_cluster_level of this ClusterConfigForListClustersOutput.
+
+
+        :param auto_upgrade_cluster_level: The auto_upgrade_cluster_level of this ClusterConfigForListClustersOutput.  # noqa: E501
+        :type: bool
+        """
+
+        self._auto_upgrade_cluster_level = auto_upgrade_cluster_level
 
     @property
     def ip_family(self):

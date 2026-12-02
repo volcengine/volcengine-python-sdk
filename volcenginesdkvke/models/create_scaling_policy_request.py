@@ -37,6 +37,7 @@ class CreateScalingPolicyRequest(object):
         'client_token': 'str',
         'cluster_id': 'str',
         'enabled': 'bool',
+        'name': 'str',
         'node_pool_id': 'str',
         'scheduled_instance_policy': 'ScheduledInstancePolicyForCreateScalingPolicyInput',
         'scheduled_policy': 'ScheduledPolicyForCreateScalingPolicyInput',
@@ -48,13 +49,14 @@ class CreateScalingPolicyRequest(object):
         'client_token': 'ClientToken',
         'cluster_id': 'ClusterId',
         'enabled': 'Enabled',
+        'name': 'Name',
         'node_pool_id': 'NodePoolId',
         'scheduled_instance_policy': 'ScheduledInstancePolicy',
         'scheduled_policy': 'ScheduledPolicy',
         'type': 'Type'
     }
 
-    def __init__(self, adjustment_value=None, client_token=None, cluster_id=None, enabled=None, node_pool_id=None, scheduled_instance_policy=None, scheduled_policy=None, type=None, _configuration=None):  # noqa: E501
+    def __init__(self, adjustment_value=None, client_token=None, cluster_id=None, enabled=None, name=None, node_pool_id=None, scheduled_instance_policy=None, scheduled_policy=None, type=None, _configuration=None):  # noqa: E501
         """CreateScalingPolicyRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -64,6 +66,7 @@ class CreateScalingPolicyRequest(object):
         self._client_token = None
         self._cluster_id = None
         self._enabled = None
+        self._name = None
         self._node_pool_id = None
         self._scheduled_instance_policy = None
         self._scheduled_policy = None
@@ -76,6 +79,8 @@ class CreateScalingPolicyRequest(object):
         self.cluster_id = cluster_id
         if enabled is not None:
             self.enabled = enabled
+        if name is not None:
+            self.name = name
         self.node_pool_id = node_pool_id
         if scheduled_instance_policy is not None:
             self.scheduled_instance_policy = scheduled_instance_policy
@@ -170,6 +175,27 @@ class CreateScalingPolicyRequest(object):
         """
 
         self._enabled = enabled
+
+    @property
+    def name(self):
+        """Gets the name of this CreateScalingPolicyRequest.  # noqa: E501
+
+
+        :return: The name of this CreateScalingPolicyRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._name
+
+    @name.setter
+    def name(self, name):
+        """Sets the name of this CreateScalingPolicyRequest.
+
+
+        :param name: The name of this CreateScalingPolicyRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._name = name
 
     @property
     def node_pool_id(self):

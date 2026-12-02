@@ -103,7 +103,7 @@ class StatusForListAddonsInput(object):
         :param phase: The phase of this StatusForListAddonsInput.  # noqa: E501
         :type: str
         """
-        allowed_values = ["Running", "Failed", "Creating", "Deleting", "Updating"]  # noqa: E501
+        allowed_values = ["Running", "Failed", "Creating", "Deleting", "Updating", "None"]  # noqa: E501
         if (self._configuration.client_side_validation and
                 phase not in allowed_values):
             raise ValueError(
