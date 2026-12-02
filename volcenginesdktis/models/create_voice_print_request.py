@@ -33,43 +33,40 @@ class CreateVoicePrintRequest(object):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'audio_base64': 'str',
         'device_name': 'str',
-        'file_key': 'str',
         'file_url': 'str',
         'nick_name': 'str',
         'product_key': 'str',
-        'type': 'str',
-        'audio_base64': 'str'
+        'type': 'str'
     }
 
     attribute_map = {
+        'audio_base64': 'AudioBase64',
         'device_name': 'DeviceName',
-        'file_key': 'FileKey',
         'file_url': 'FileUrl',
         'nick_name': 'NickName',
         'product_key': 'ProductKey',
-        'type': 'Type',
-        'audio_base64': 'audioBase64'
+        'type': 'Type'
     }
 
-    def __init__(self, device_name=None, file_key=None, file_url=None, nick_name=None, product_key=None, type=None, audio_base64=None, _configuration=None):  # noqa: E501
+    def __init__(self, audio_base64=None, device_name=None, file_url=None, nick_name=None, product_key=None, type=None, _configuration=None):  # noqa: E501
         """CreateVoicePrintRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
+        self._audio_base64 = None
         self._device_name = None
-        self._file_key = None
         self._file_url = None
         self._nick_name = None
         self._product_key = None
         self._type = None
-        self._audio_base64 = None
         self.discriminator = None
 
+        if audio_base64 is not None:
+            self.audio_base64 = audio_base64
         self.device_name = device_name
-        if file_key is not None:
-            self.file_key = file_key
         if file_url is not None:
             self.file_url = file_url
         if nick_name is not None:
@@ -77,8 +74,27 @@ class CreateVoicePrintRequest(object):
         self.product_key = product_key
         if type is not None:
             self.type = type
-        if audio_base64 is not None:
-            self.audio_base64 = audio_base64
+
+    @property
+    def audio_base64(self):
+        """Gets the audio_base64 of this CreateVoicePrintRequest.  # noqa: E501
+
+
+        :return: The audio_base64 of this CreateVoicePrintRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._audio_base64
+
+    @audio_base64.setter
+    def audio_base64(self, audio_base64):
+        """Sets the audio_base64 of this CreateVoicePrintRequest.
+
+
+        :param audio_base64: The audio_base64 of this CreateVoicePrintRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._audio_base64 = audio_base64
 
     @property
     def device_name(self):
@@ -102,27 +118,6 @@ class CreateVoicePrintRequest(object):
             raise ValueError("Invalid value for `device_name`, must not be `None`")  # noqa: E501
 
         self._device_name = device_name
-
-    @property
-    def file_key(self):
-        """Gets the file_key of this CreateVoicePrintRequest.  # noqa: E501
-
-
-        :return: The file_key of this CreateVoicePrintRequest.  # noqa: E501
-        :rtype: str
-        """
-        return self._file_key
-
-    @file_key.setter
-    def file_key(self, file_key):
-        """Sets the file_key of this CreateVoicePrintRequest.
-
-
-        :param file_key: The file_key of this CreateVoicePrintRequest.  # noqa: E501
-        :type: str
-        """
-
-        self._file_key = file_key
 
     @property
     def file_url(self):
@@ -209,27 +204,6 @@ class CreateVoicePrintRequest(object):
         """
 
         self._type = type
-
-    @property
-    def audio_base64(self):
-        """Gets the audio_base64 of this CreateVoicePrintRequest.  # noqa: E501
-
-
-        :return: The audio_base64 of this CreateVoicePrintRequest.  # noqa: E501
-        :rtype: str
-        """
-        return self._audio_base64
-
-    @audio_base64.setter
-    def audio_base64(self, audio_base64):
-        """Sets the audio_base64 of this CreateVoicePrintRequest.
-
-
-        :param audio_base64: The audio_base64 of this CreateVoicePrintRequest.  # noqa: E501
-        :type: str
-        """
-
-        self._audio_base64 = audio_base64
 
     def to_dict(self):
         """Returns the model properties as a dict"""
