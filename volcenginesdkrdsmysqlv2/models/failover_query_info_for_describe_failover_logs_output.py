@@ -35,6 +35,9 @@ class FailoverQueryInfoForDescribeFailoverLogsOutput(object):
     swagger_types = {
         'change_time': 'str',
         'details': 'str',
+        'event_id': 'str',
+        'event_name': 'str',
+        'ha_change_source': 'str',
         'ha_change_type': 'str',
         'new_master': 'str',
         'old_master': 'str',
@@ -44,13 +47,16 @@ class FailoverQueryInfoForDescribeFailoverLogsOutput(object):
     attribute_map = {
         'change_time': 'ChangeTime',
         'details': 'Details',
+        'event_id': 'EventId',
+        'event_name': 'EventName',
+        'ha_change_source': 'HAChangeSource',
         'ha_change_type': 'HAChangeType',
         'new_master': 'NewMaster',
         'old_master': 'OldMaster',
         'reason': 'Reason'
     }
 
-    def __init__(self, change_time=None, details=None, ha_change_type=None, new_master=None, old_master=None, reason=None, _configuration=None):  # noqa: E501
+    def __init__(self, change_time=None, details=None, event_id=None, event_name=None, ha_change_source=None, ha_change_type=None, new_master=None, old_master=None, reason=None, _configuration=None):  # noqa: E501
         """FailoverQueryInfoForDescribeFailoverLogsOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -58,6 +64,9 @@ class FailoverQueryInfoForDescribeFailoverLogsOutput(object):
 
         self._change_time = None
         self._details = None
+        self._event_id = None
+        self._event_name = None
+        self._ha_change_source = None
         self._ha_change_type = None
         self._new_master = None
         self._old_master = None
@@ -68,6 +77,12 @@ class FailoverQueryInfoForDescribeFailoverLogsOutput(object):
             self.change_time = change_time
         if details is not None:
             self.details = details
+        if event_id is not None:
+            self.event_id = event_id
+        if event_name is not None:
+            self.event_name = event_name
+        if ha_change_source is not None:
+            self.ha_change_source = ha_change_source
         if ha_change_type is not None:
             self.ha_change_type = ha_change_type
         if new_master is not None:
@@ -118,6 +133,69 @@ class FailoverQueryInfoForDescribeFailoverLogsOutput(object):
         """
 
         self._details = details
+
+    @property
+    def event_id(self):
+        """Gets the event_id of this FailoverQueryInfoForDescribeFailoverLogsOutput.  # noqa: E501
+
+
+        :return: The event_id of this FailoverQueryInfoForDescribeFailoverLogsOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._event_id
+
+    @event_id.setter
+    def event_id(self, event_id):
+        """Sets the event_id of this FailoverQueryInfoForDescribeFailoverLogsOutput.
+
+
+        :param event_id: The event_id of this FailoverQueryInfoForDescribeFailoverLogsOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._event_id = event_id
+
+    @property
+    def event_name(self):
+        """Gets the event_name of this FailoverQueryInfoForDescribeFailoverLogsOutput.  # noqa: E501
+
+
+        :return: The event_name of this FailoverQueryInfoForDescribeFailoverLogsOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._event_name
+
+    @event_name.setter
+    def event_name(self, event_name):
+        """Sets the event_name of this FailoverQueryInfoForDescribeFailoverLogsOutput.
+
+
+        :param event_name: The event_name of this FailoverQueryInfoForDescribeFailoverLogsOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._event_name = event_name
+
+    @property
+    def ha_change_source(self):
+        """Gets the ha_change_source of this FailoverQueryInfoForDescribeFailoverLogsOutput.  # noqa: E501
+
+
+        :return: The ha_change_source of this FailoverQueryInfoForDescribeFailoverLogsOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._ha_change_source
+
+    @ha_change_source.setter
+    def ha_change_source(self, ha_change_source):
+        """Sets the ha_change_source of this FailoverQueryInfoForDescribeFailoverLogsOutput.
+
+
+        :param ha_change_source: The ha_change_source of this FailoverQueryInfoForDescribeFailoverLogsOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._ha_change_source = ha_change_source
 
     @property
     def ha_change_type(self):

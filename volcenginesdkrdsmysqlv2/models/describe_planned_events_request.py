@@ -38,6 +38,8 @@ class DescribePlannedEventsRequest(object):
         'event_id': 'str',
         'event_type': 'list[str]',
         'instance_id': 'str',
+        'limit': 'int',
+        'offset': 'int',
         'status': 'list[str]'
     }
 
@@ -47,10 +49,12 @@ class DescribePlannedEventsRequest(object):
         'event_id': 'EventId',
         'event_type': 'EventType',
         'instance_id': 'InstanceId',
+        'limit': 'Limit',
+        'offset': 'Offset',
         'status': 'Status'
     }
 
-    def __init__(self, begin_time=None, end_time=None, event_id=None, event_type=None, instance_id=None, status=None, _configuration=None):  # noqa: E501
+    def __init__(self, begin_time=None, end_time=None, event_id=None, event_type=None, instance_id=None, limit=None, offset=None, status=None, _configuration=None):  # noqa: E501
         """DescribePlannedEventsRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -61,6 +65,8 @@ class DescribePlannedEventsRequest(object):
         self._event_id = None
         self._event_type = None
         self._instance_id = None
+        self._limit = None
+        self._offset = None
         self._status = None
         self.discriminator = None
 
@@ -74,6 +80,8 @@ class DescribePlannedEventsRequest(object):
             self.event_type = event_type
         if instance_id is not None:
             self.instance_id = instance_id
+        self.limit = limit
+        self.offset = offset
         if status is not None:
             self.status = status
 
@@ -181,6 +189,52 @@ class DescribePlannedEventsRequest(object):
         """
 
         self._instance_id = instance_id
+
+    @property
+    def limit(self):
+        """Gets the limit of this DescribePlannedEventsRequest.  # noqa: E501
+
+
+        :return: The limit of this DescribePlannedEventsRequest.  # noqa: E501
+        :rtype: int
+        """
+        return self._limit
+
+    @limit.setter
+    def limit(self, limit):
+        """Sets the limit of this DescribePlannedEventsRequest.
+
+
+        :param limit: The limit of this DescribePlannedEventsRequest.  # noqa: E501
+        :type: int
+        """
+        if self._configuration.client_side_validation and limit is None:
+            raise ValueError("Invalid value for `limit`, must not be `None`")  # noqa: E501
+
+        self._limit = limit
+
+    @property
+    def offset(self):
+        """Gets the offset of this DescribePlannedEventsRequest.  # noqa: E501
+
+
+        :return: The offset of this DescribePlannedEventsRequest.  # noqa: E501
+        :rtype: int
+        """
+        return self._offset
+
+    @offset.setter
+    def offset(self, offset):
+        """Sets the offset of this DescribePlannedEventsRequest.
+
+
+        :param offset: The offset of this DescribePlannedEventsRequest.  # noqa: E501
+        :type: int
+        """
+        if self._configuration.client_side_validation and offset is None:
+            raise ValueError("Invalid value for `offset`, must not be `None`")  # noqa: E501
+
+        self._offset = offset
 
     @property
     def status(self):

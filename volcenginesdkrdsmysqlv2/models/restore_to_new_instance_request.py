@@ -53,6 +53,7 @@ class RestoreToNewInstanceRequest(object):
         'storage_space': 'int',
         'storage_type': 'str',
         'subnet_id': 'str',
+        'table_meta': 'list[TableMetaForRestoreToNewInstanceInput]',
         'vpc_id': 'str'
     }
 
@@ -77,10 +78,11 @@ class RestoreToNewInstanceRequest(object):
         'storage_space': 'StorageSpace',
         'storage_type': 'StorageType',
         'subnet_id': 'SubnetId',
+        'table_meta': 'TableMeta',
         'vpc_id': 'VpcId'
     }
 
-    def __init__(self, allow_list_ids=None, auto_storage_scaling_config=None, auto_upgrade_minor_version=None, backup_id=None, charge_info=None, db_param_group_id=None, deletion_protection=None, enable_external_replication=None, instance_name=None, instance_tags=None, node_info=None, port=None, private_ip_address=None, project_name=None, proxy_node_custom=None, restore_time=None, src_instance_id=None, storage_space=None, storage_type=None, subnet_id=None, vpc_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, allow_list_ids=None, auto_storage_scaling_config=None, auto_upgrade_minor_version=None, backup_id=None, charge_info=None, db_param_group_id=None, deletion_protection=None, enable_external_replication=None, instance_name=None, instance_tags=None, node_info=None, port=None, private_ip_address=None, project_name=None, proxy_node_custom=None, restore_time=None, src_instance_id=None, storage_space=None, storage_type=None, subnet_id=None, table_meta=None, vpc_id=None, _configuration=None):  # noqa: E501
         """RestoreToNewInstanceRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -106,6 +108,7 @@ class RestoreToNewInstanceRequest(object):
         self._storage_space = None
         self._storage_type = None
         self._subnet_id = None
+        self._table_meta = None
         self._vpc_id = None
         self.discriminator = None
 
@@ -146,6 +149,8 @@ class RestoreToNewInstanceRequest(object):
             self.storage_space = storage_space
         self.storage_type = storage_type
         self.subnet_id = subnet_id
+        if table_meta is not None:
+            self.table_meta = table_meta
         self.vpc_id = vpc_id
 
     @property
@@ -573,6 +578,27 @@ class RestoreToNewInstanceRequest(object):
             raise ValueError("Invalid value for `subnet_id`, must not be `None`")  # noqa: E501
 
         self._subnet_id = subnet_id
+
+    @property
+    def table_meta(self):
+        """Gets the table_meta of this RestoreToNewInstanceRequest.  # noqa: E501
+
+
+        :return: The table_meta of this RestoreToNewInstanceRequest.  # noqa: E501
+        :rtype: list[TableMetaForRestoreToNewInstanceInput]
+        """
+        return self._table_meta
+
+    @table_meta.setter
+    def table_meta(self, table_meta):
+        """Sets the table_meta of this RestoreToNewInstanceRequest.
+
+
+        :param table_meta: The table_meta of this RestoreToNewInstanceRequest.  # noqa: E501
+        :type: list[TableMetaForRestoreToNewInstanceInput]
+        """
+
+        self._table_meta = table_meta
 
     @property
     def vpc_id(self):
