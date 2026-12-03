@@ -1,0 +1,10 @@
+{
+  "actions": [
+    "DeviceActionDispatch",
+    "CreateVoicePrint",
+    "UpdateVoicePrint"
+  ],
+  "description": "TIS: 新增 DeviceActionDispatch；修改 CreateVoicePrint, UpdateVoicePrint",
+  "modules": "service/tis",
+  "type": "breaking-change"
+}
