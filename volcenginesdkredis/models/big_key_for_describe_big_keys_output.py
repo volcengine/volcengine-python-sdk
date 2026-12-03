@@ -33,44 +33,75 @@ class BigKeyForDescribeBigKeysOutput(object):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'create_time': 'str',
         'db_name': 'str',
         'key_info': 'str',
         'key_type': 'str',
+        'shard_id': 'str',
         'value_len': 'str',
         'value_size': 'str'
     }
 
     attribute_map = {
+        'create_time': 'CreateTime',
         'db_name': 'DBName',
         'key_info': 'KeyInfo',
         'key_type': 'KeyType',
+        'shard_id': 'ShardId',
         'value_len': 'ValueLen',
         'value_size': 'ValueSize'
     }
 
-    def __init__(self, db_name=None, key_info=None, key_type=None, value_len=None, value_size=None, _configuration=None):  # noqa: E501
+    def __init__(self, create_time=None, db_name=None, key_info=None, key_type=None, shard_id=None, value_len=None, value_size=None, _configuration=None):  # noqa: E501
         """BigKeyForDescribeBigKeysOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
+        self._create_time = None
         self._db_name = None
         self._key_info = None
         self._key_type = None
+        self._shard_id = None
         self._value_len = None
         self._value_size = None
         self.discriminator = None
 
+        if create_time is not None:
+            self.create_time = create_time
         if db_name is not None:
             self.db_name = db_name
         if key_info is not None:
             self.key_info = key_info
         if key_type is not None:
             self.key_type = key_type
+        if shard_id is not None:
+            self.shard_id = shard_id
         if value_len is not None:
             self.value_len = value_len
         if value_size is not None:
             self.value_size = value_size
+
+    @property
+    def create_time(self):
+        """Gets the create_time of this BigKeyForDescribeBigKeysOutput.  # noqa: E501
+
+
+        :return: The create_time of this BigKeyForDescribeBigKeysOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._create_time
+
+    @create_time.setter
+    def create_time(self, create_time):
+        """Sets the create_time of this BigKeyForDescribeBigKeysOutput.
+
+
+        :param create_time: The create_time of this BigKeyForDescribeBigKeysOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._create_time = create_time
 
     @property
     def db_name(self):
@@ -134,6 +165,27 @@ class BigKeyForDescribeBigKeysOutput(object):
         """
 
         self._key_type = key_type
+
+    @property
+    def shard_id(self):
+        """Gets the shard_id of this BigKeyForDescribeBigKeysOutput.  # noqa: E501
+
+
+        :return: The shard_id of this BigKeyForDescribeBigKeysOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._shard_id
+
+    @shard_id.setter
+    def shard_id(self, shard_id):
+        """Sets the shard_id of this BigKeyForDescribeBigKeysOutput.
+
+
+        :param shard_id: The shard_id of this BigKeyForDescribeBigKeysOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._shard_id = shard_id
 
     @property
     def value_len(self):

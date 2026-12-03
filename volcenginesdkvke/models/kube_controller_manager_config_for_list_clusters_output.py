@@ -33,9 +33,19 @@ class KubeControllerManagerConfigForListClustersOutput(object):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'concurrent_cron_job_syncs': 'int',
+        'concurrent_ephemeral_volume_syncs': 'int',
         'concurrent_horizontal_pod_autoscaler_syncs': 'int',
+        'concurrent_job_syncs': 'int',
+        'concurrent_resource_quota_syncs': 'int',
+        'concurrent_service_account_token_syncs': 'int',
         'concurrent_ttl_after_finished_syncs': 'int',
+        'endpoint_slice_updates_batch_period': 'str',
+        'endpoint_updates_batch_period': 'str',
         'feature_gates': 'ConvertFeatureGatesForListClustersOutput',
+        'horizontal_pod_autoscaler_cpu_initialization_period': 'str',
+        'horizontal_pod_autoscaler_downscale_stabilization': 'str',
+        'horizontal_pod_autoscaler_initial_readiness_delay': 'str',
         'horizontal_pod_autoscaler_sync_period': 'str',
         'horizontal_pod_autoscaler_tolerance': 'float',
         'kube_api_burst': 'int',
@@ -43,15 +53,27 @@ class KubeControllerManagerConfigForListClustersOutput(object):
         'large_cluster_size_threshold': 'int',
         'node_eviction_rate': 'float',
         'node_monitor_grace_period': 'int',
+        'node_startup_grace_period': 'str',
+        'resource_quota_sync_period': 'str',
         'secondary_node_eviction_rate': 'float',
         'terminated_pod_gc_threshold': 'int',
         'unhealthy_zone_threshold': 'float'
     }
 
     attribute_map = {
+        'concurrent_cron_job_syncs': 'ConcurrentCronJobSyncs',
+        'concurrent_ephemeral_volume_syncs': 'ConcurrentEphemeralVolumeSyncs',
         'concurrent_horizontal_pod_autoscaler_syncs': 'ConcurrentHorizontalPodAutoscalerSyncs',
+        'concurrent_job_syncs': 'ConcurrentJobSyncs',
+        'concurrent_resource_quota_syncs': 'ConcurrentResourceQuotaSyncs',
+        'concurrent_service_account_token_syncs': 'ConcurrentServiceAccountTokenSyncs',
         'concurrent_ttl_after_finished_syncs': 'ConcurrentTTLAfterFinishedSyncs',
+        'endpoint_slice_updates_batch_period': 'EndpointSliceUpdatesBatchPeriod',
+        'endpoint_updates_batch_period': 'EndpointUpdatesBatchPeriod',
         'feature_gates': 'FeatureGates',
+        'horizontal_pod_autoscaler_cpu_initialization_period': 'HorizontalPodAutoscalerCpuInitializationPeriod',
+        'horizontal_pod_autoscaler_downscale_stabilization': 'HorizontalPodAutoscalerDownscaleStabilization',
+        'horizontal_pod_autoscaler_initial_readiness_delay': 'HorizontalPodAutoscalerInitialReadinessDelay',
         'horizontal_pod_autoscaler_sync_period': 'HorizontalPodAutoscalerSyncPeriod',
         'horizontal_pod_autoscaler_tolerance': 'HorizontalPodAutoscalerTolerance',
         'kube_api_burst': 'KubeApiBurst',
@@ -59,20 +81,32 @@ class KubeControllerManagerConfigForListClustersOutput(object):
         'large_cluster_size_threshold': 'LargeClusterSizeThreshold',
         'node_eviction_rate': 'NodeEvictionRate',
         'node_monitor_grace_period': 'NodeMonitorGracePeriod',
+        'node_startup_grace_period': 'NodeStartupGracePeriod',
+        'resource_quota_sync_period': 'ResourceQuotaSyncPeriod',
         'secondary_node_eviction_rate': 'SecondaryNodeEvictionRate',
         'terminated_pod_gc_threshold': 'TerminatedPodGCThreshold',
         'unhealthy_zone_threshold': 'UnhealthyZoneThreshold'
     }
 
-    def __init__(self, concurrent_horizontal_pod_autoscaler_syncs=None, concurrent_ttl_after_finished_syncs=None, feature_gates=None, horizontal_pod_autoscaler_sync_period=None, horizontal_pod_autoscaler_tolerance=None, kube_api_burst=None, kube_api_qps=None, large_cluster_size_threshold=None, node_eviction_rate=None, node_monitor_grace_period=None, secondary_node_eviction_rate=None, terminated_pod_gc_threshold=None, unhealthy_zone_threshold=None, _configuration=None):  # noqa: E501
+    def __init__(self, concurrent_cron_job_syncs=None, concurrent_ephemeral_volume_syncs=None, concurrent_horizontal_pod_autoscaler_syncs=None, concurrent_job_syncs=None, concurrent_resource_quota_syncs=None, concurrent_service_account_token_syncs=None, concurrent_ttl_after_finished_syncs=None, endpoint_slice_updates_batch_period=None, endpoint_updates_batch_period=None, feature_gates=None, horizontal_pod_autoscaler_cpu_initialization_period=None, horizontal_pod_autoscaler_downscale_stabilization=None, horizontal_pod_autoscaler_initial_readiness_delay=None, horizontal_pod_autoscaler_sync_period=None, horizontal_pod_autoscaler_tolerance=None, kube_api_burst=None, kube_api_qps=None, large_cluster_size_threshold=None, node_eviction_rate=None, node_monitor_grace_period=None, node_startup_grace_period=None, resource_quota_sync_period=None, secondary_node_eviction_rate=None, terminated_pod_gc_threshold=None, unhealthy_zone_threshold=None, _configuration=None):  # noqa: E501
         """KubeControllerManagerConfigForListClustersOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
+        self._concurrent_cron_job_syncs = None
+        self._concurrent_ephemeral_volume_syncs = None
         self._concurrent_horizontal_pod_autoscaler_syncs = None
+        self._concurrent_job_syncs = None
+        self._concurrent_resource_quota_syncs = None
+        self._concurrent_service_account_token_syncs = None
         self._concurrent_ttl_after_finished_syncs = None
+        self._endpoint_slice_updates_batch_period = None
+        self._endpoint_updates_batch_period = None
         self._feature_gates = None
+        self._horizontal_pod_autoscaler_cpu_initialization_period = None
+        self._horizontal_pod_autoscaler_downscale_stabilization = None
+        self._horizontal_pod_autoscaler_initial_readiness_delay = None
         self._horizontal_pod_autoscaler_sync_period = None
         self._horizontal_pod_autoscaler_tolerance = None
         self._kube_api_burst = None
@@ -80,17 +114,39 @@ class KubeControllerManagerConfigForListClustersOutput(object):
         self._large_cluster_size_threshold = None
         self._node_eviction_rate = None
         self._node_monitor_grace_period = None
+        self._node_startup_grace_period = None
+        self._resource_quota_sync_period = None
         self._secondary_node_eviction_rate = None
         self._terminated_pod_gc_threshold = None
         self._unhealthy_zone_threshold = None
         self.discriminator = None
 
+        if concurrent_cron_job_syncs is not None:
+            self.concurrent_cron_job_syncs = concurrent_cron_job_syncs
+        if concurrent_ephemeral_volume_syncs is not None:
+            self.concurrent_ephemeral_volume_syncs = concurrent_ephemeral_volume_syncs
         if concurrent_horizontal_pod_autoscaler_syncs is not None:
             self.concurrent_horizontal_pod_autoscaler_syncs = concurrent_horizontal_pod_autoscaler_syncs
+        if concurrent_job_syncs is not None:
+            self.concurrent_job_syncs = concurrent_job_syncs
+        if concurrent_resource_quota_syncs is not None:
+            self.concurrent_resource_quota_syncs = concurrent_resource_quota_syncs
+        if concurrent_service_account_token_syncs is not None:
+            self.concurrent_service_account_token_syncs = concurrent_service_account_token_syncs
         if concurrent_ttl_after_finished_syncs is not None:
             self.concurrent_ttl_after_finished_syncs = concurrent_ttl_after_finished_syncs
+        if endpoint_slice_updates_batch_period is not None:
+            self.endpoint_slice_updates_batch_period = endpoint_slice_updates_batch_period
+        if endpoint_updates_batch_period is not None:
+            self.endpoint_updates_batch_period = endpoint_updates_batch_period
         if feature_gates is not None:
             self.feature_gates = feature_gates
+        if horizontal_pod_autoscaler_cpu_initialization_period is not None:
+            self.horizontal_pod_autoscaler_cpu_initialization_period = horizontal_pod_autoscaler_cpu_initialization_period
+        if horizontal_pod_autoscaler_downscale_stabilization is not None:
+            self.horizontal_pod_autoscaler_downscale_stabilization = horizontal_pod_autoscaler_downscale_stabilization
+        if horizontal_pod_autoscaler_initial_readiness_delay is not None:
+            self.horizontal_pod_autoscaler_initial_readiness_delay = horizontal_pod_autoscaler_initial_readiness_delay
         if horizontal_pod_autoscaler_sync_period is not None:
             self.horizontal_pod_autoscaler_sync_period = horizontal_pod_autoscaler_sync_period
         if horizontal_pod_autoscaler_tolerance is not None:
@@ -105,12 +161,58 @@ class KubeControllerManagerConfigForListClustersOutput(object):
             self.node_eviction_rate = node_eviction_rate
         if node_monitor_grace_period is not None:
             self.node_monitor_grace_period = node_monitor_grace_period
+        if node_startup_grace_period is not None:
+            self.node_startup_grace_period = node_startup_grace_period
+        if resource_quota_sync_period is not None:
+            self.resource_quota_sync_period = resource_quota_sync_period
         if secondary_node_eviction_rate is not None:
             self.secondary_node_eviction_rate = secondary_node_eviction_rate
         if terminated_pod_gc_threshold is not None:
             self.terminated_pod_gc_threshold = terminated_pod_gc_threshold
         if unhealthy_zone_threshold is not None:
             self.unhealthy_zone_threshold = unhealthy_zone_threshold
+
+    @property
+    def concurrent_cron_job_syncs(self):
+        """Gets the concurrent_cron_job_syncs of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+
+
+        :return: The concurrent_cron_job_syncs of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :rtype: int
+        """
+        return self._concurrent_cron_job_syncs
+
+    @concurrent_cron_job_syncs.setter
+    def concurrent_cron_job_syncs(self, concurrent_cron_job_syncs):
+        """Sets the concurrent_cron_job_syncs of this KubeControllerManagerConfigForListClustersOutput.
+
+
+        :param concurrent_cron_job_syncs: The concurrent_cron_job_syncs of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :type: int
+        """
+
+        self._concurrent_cron_job_syncs = concurrent_cron_job_syncs
+
+    @property
+    def concurrent_ephemeral_volume_syncs(self):
+        """Gets the concurrent_ephemeral_volume_syncs of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+
+
+        :return: The concurrent_ephemeral_volume_syncs of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :rtype: int
+        """
+        return self._concurrent_ephemeral_volume_syncs
+
+    @concurrent_ephemeral_volume_syncs.setter
+    def concurrent_ephemeral_volume_syncs(self, concurrent_ephemeral_volume_syncs):
+        """Sets the concurrent_ephemeral_volume_syncs of this KubeControllerManagerConfigForListClustersOutput.
+
+
+        :param concurrent_ephemeral_volume_syncs: The concurrent_ephemeral_volume_syncs of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :type: int
+        """
+
+        self._concurrent_ephemeral_volume_syncs = concurrent_ephemeral_volume_syncs
 
     @property
     def concurrent_horizontal_pod_autoscaler_syncs(self):
@@ -134,6 +236,69 @@ class KubeControllerManagerConfigForListClustersOutput(object):
         self._concurrent_horizontal_pod_autoscaler_syncs = concurrent_horizontal_pod_autoscaler_syncs
 
     @property
+    def concurrent_job_syncs(self):
+        """Gets the concurrent_job_syncs of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+
+
+        :return: The concurrent_job_syncs of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :rtype: int
+        """
+        return self._concurrent_job_syncs
+
+    @concurrent_job_syncs.setter
+    def concurrent_job_syncs(self, concurrent_job_syncs):
+        """Sets the concurrent_job_syncs of this KubeControllerManagerConfigForListClustersOutput.
+
+
+        :param concurrent_job_syncs: The concurrent_job_syncs of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :type: int
+        """
+
+        self._concurrent_job_syncs = concurrent_job_syncs
+
+    @property
+    def concurrent_resource_quota_syncs(self):
+        """Gets the concurrent_resource_quota_syncs of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+
+
+        :return: The concurrent_resource_quota_syncs of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :rtype: int
+        """
+        return self._concurrent_resource_quota_syncs
+
+    @concurrent_resource_quota_syncs.setter
+    def concurrent_resource_quota_syncs(self, concurrent_resource_quota_syncs):
+        """Sets the concurrent_resource_quota_syncs of this KubeControllerManagerConfigForListClustersOutput.
+
+
+        :param concurrent_resource_quota_syncs: The concurrent_resource_quota_syncs of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :type: int
+        """
+
+        self._concurrent_resource_quota_syncs = concurrent_resource_quota_syncs
+
+    @property
+    def concurrent_service_account_token_syncs(self):
+        """Gets the concurrent_service_account_token_syncs of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+
+
+        :return: The concurrent_service_account_token_syncs of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :rtype: int
+        """
+        return self._concurrent_service_account_token_syncs
+
+    @concurrent_service_account_token_syncs.setter
+    def concurrent_service_account_token_syncs(self, concurrent_service_account_token_syncs):
+        """Sets the concurrent_service_account_token_syncs of this KubeControllerManagerConfigForListClustersOutput.
+
+
+        :param concurrent_service_account_token_syncs: The concurrent_service_account_token_syncs of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :type: int
+        """
+
+        self._concurrent_service_account_token_syncs = concurrent_service_account_token_syncs
+
+    @property
     def concurrent_ttl_after_finished_syncs(self):
         """Gets the concurrent_ttl_after_finished_syncs of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
 
@@ -155,6 +320,48 @@ class KubeControllerManagerConfigForListClustersOutput(object):
         self._concurrent_ttl_after_finished_syncs = concurrent_ttl_after_finished_syncs
 
     @property
+    def endpoint_slice_updates_batch_period(self):
+        """Gets the endpoint_slice_updates_batch_period of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+
+
+        :return: The endpoint_slice_updates_batch_period of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._endpoint_slice_updates_batch_period
+
+    @endpoint_slice_updates_batch_period.setter
+    def endpoint_slice_updates_batch_period(self, endpoint_slice_updates_batch_period):
+        """Sets the endpoint_slice_updates_batch_period of this KubeControllerManagerConfigForListClustersOutput.
+
+
+        :param endpoint_slice_updates_batch_period: The endpoint_slice_updates_batch_period of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._endpoint_slice_updates_batch_period = endpoint_slice_updates_batch_period
+
+    @property
+    def endpoint_updates_batch_period(self):
+        """Gets the endpoint_updates_batch_period of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+
+
+        :return: The endpoint_updates_batch_period of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._endpoint_updates_batch_period
+
+    @endpoint_updates_batch_period.setter
+    def endpoint_updates_batch_period(self, endpoint_updates_batch_period):
+        """Sets the endpoint_updates_batch_period of this KubeControllerManagerConfigForListClustersOutput.
+
+
+        :param endpoint_updates_batch_period: The endpoint_updates_batch_period of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._endpoint_updates_batch_period = endpoint_updates_batch_period
+
+    @property
     def feature_gates(self):
         """Gets the feature_gates of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
 
@@ -174,6 +381,69 @@ class KubeControllerManagerConfigForListClustersOutput(object):
         """
 
         self._feature_gates = feature_gates
+
+    @property
+    def horizontal_pod_autoscaler_cpu_initialization_period(self):
+        """Gets the horizontal_pod_autoscaler_cpu_initialization_period of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+
+
+        :return: The horizontal_pod_autoscaler_cpu_initialization_period of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._horizontal_pod_autoscaler_cpu_initialization_period
+
+    @horizontal_pod_autoscaler_cpu_initialization_period.setter
+    def horizontal_pod_autoscaler_cpu_initialization_period(self, horizontal_pod_autoscaler_cpu_initialization_period):
+        """Sets the horizontal_pod_autoscaler_cpu_initialization_period of this KubeControllerManagerConfigForListClustersOutput.
+
+
+        :param horizontal_pod_autoscaler_cpu_initialization_period: The horizontal_pod_autoscaler_cpu_initialization_period of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._horizontal_pod_autoscaler_cpu_initialization_period = horizontal_pod_autoscaler_cpu_initialization_period
+
+    @property
+    def horizontal_pod_autoscaler_downscale_stabilization(self):
+        """Gets the horizontal_pod_autoscaler_downscale_stabilization of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+
+
+        :return: The horizontal_pod_autoscaler_downscale_stabilization of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._horizontal_pod_autoscaler_downscale_stabilization
+
+    @horizontal_pod_autoscaler_downscale_stabilization.setter
+    def horizontal_pod_autoscaler_downscale_stabilization(self, horizontal_pod_autoscaler_downscale_stabilization):
+        """Sets the horizontal_pod_autoscaler_downscale_stabilization of this KubeControllerManagerConfigForListClustersOutput.
+
+
+        :param horizontal_pod_autoscaler_downscale_stabilization: The horizontal_pod_autoscaler_downscale_stabilization of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._horizontal_pod_autoscaler_downscale_stabilization = horizontal_pod_autoscaler_downscale_stabilization
+
+    @property
+    def horizontal_pod_autoscaler_initial_readiness_delay(self):
+        """Gets the horizontal_pod_autoscaler_initial_readiness_delay of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+
+
+        :return: The horizontal_pod_autoscaler_initial_readiness_delay of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._horizontal_pod_autoscaler_initial_readiness_delay
+
+    @horizontal_pod_autoscaler_initial_readiness_delay.setter
+    def horizontal_pod_autoscaler_initial_readiness_delay(self, horizontal_pod_autoscaler_initial_readiness_delay):
+        """Sets the horizontal_pod_autoscaler_initial_readiness_delay of this KubeControllerManagerConfigForListClustersOutput.
+
+
+        :param horizontal_pod_autoscaler_initial_readiness_delay: The horizontal_pod_autoscaler_initial_readiness_delay of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._horizontal_pod_autoscaler_initial_readiness_delay = horizontal_pod_autoscaler_initial_readiness_delay
 
     @property
     def horizontal_pod_autoscaler_sync_period(self):
@@ -321,6 +591,48 @@ class KubeControllerManagerConfigForListClustersOutput(object):
         """
 
         self._node_monitor_grace_period = node_monitor_grace_period
+
+    @property
+    def node_startup_grace_period(self):
+        """Gets the node_startup_grace_period of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+
+
+        :return: The node_startup_grace_period of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._node_startup_grace_period
+
+    @node_startup_grace_period.setter
+    def node_startup_grace_period(self, node_startup_grace_period):
+        """Sets the node_startup_grace_period of this KubeControllerManagerConfigForListClustersOutput.
+
+
+        :param node_startup_grace_period: The node_startup_grace_period of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._node_startup_grace_period = node_startup_grace_period
+
+    @property
+    def resource_quota_sync_period(self):
+        """Gets the resource_quota_sync_period of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+
+
+        :return: The resource_quota_sync_period of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._resource_quota_sync_period
+
+    @resource_quota_sync_period.setter
+    def resource_quota_sync_period(self, resource_quota_sync_period):
+        """Sets the resource_quota_sync_period of this KubeControllerManagerConfigForListClustersOutput.
+
+
+        :param resource_quota_sync_period: The resource_quota_sync_period of this KubeControllerManagerConfigForListClustersOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._resource_quota_sync_period = resource_quota_sync_period
 
     @property
     def secondary_node_eviction_rate(self):

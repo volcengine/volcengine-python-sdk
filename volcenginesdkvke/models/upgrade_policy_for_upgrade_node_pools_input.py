@@ -33,29 +33,70 @@ class UpgradePolicyForUpgradeNodePoolsInput(object):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'batch_interval': 'int',
         'max_failed': 'int',
-        'max_unavailable': 'int'
+        'max_failed_percentage': 'int',
+        'max_unavailable': 'int',
+        'max_unavailable_percentage': 'int',
+        'pause_policy': 'str'
     }
 
     attribute_map = {
+        'batch_interval': 'BatchInterval',
         'max_failed': 'MaxFailed',
-        'max_unavailable': 'MaxUnavailable'
+        'max_failed_percentage': 'MaxFailedPercentage',
+        'max_unavailable': 'MaxUnavailable',
+        'max_unavailable_percentage': 'MaxUnavailablePercentage',
+        'pause_policy': 'PausePolicy'
     }
 
-    def __init__(self, max_failed=None, max_unavailable=None, _configuration=None):  # noqa: E501
+    def __init__(self, batch_interval=None, max_failed=None, max_failed_percentage=None, max_unavailable=None, max_unavailable_percentage=None, pause_policy=None, _configuration=None):  # noqa: E501
         """UpgradePolicyForUpgradeNodePoolsInput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
+        self._batch_interval = None
         self._max_failed = None
+        self._max_failed_percentage = None
         self._max_unavailable = None
+        self._max_unavailable_percentage = None
+        self._pause_policy = None
         self.discriminator = None
 
+        if batch_interval is not None:
+            self.batch_interval = batch_interval
         if max_failed is not None:
             self.max_failed = max_failed
+        if max_failed_percentage is not None:
+            self.max_failed_percentage = max_failed_percentage
         if max_unavailable is not None:
             self.max_unavailable = max_unavailable
+        if max_unavailable_percentage is not None:
+            self.max_unavailable_percentage = max_unavailable_percentage
+        if pause_policy is not None:
+            self.pause_policy = pause_policy
+
+    @property
+    def batch_interval(self):
+        """Gets the batch_interval of this UpgradePolicyForUpgradeNodePoolsInput.  # noqa: E501
+
+
+        :return: The batch_interval of this UpgradePolicyForUpgradeNodePoolsInput.  # noqa: E501
+        :rtype: int
+        """
+        return self._batch_interval
+
+    @batch_interval.setter
+    def batch_interval(self, batch_interval):
+        """Sets the batch_interval of this UpgradePolicyForUpgradeNodePoolsInput.
+
+
+        :param batch_interval: The batch_interval of this UpgradePolicyForUpgradeNodePoolsInput.  # noqa: E501
+        :type: int
+        """
+
+        self._batch_interval = batch_interval
 
     @property
     def max_failed(self):
@@ -79,6 +120,27 @@ class UpgradePolicyForUpgradeNodePoolsInput(object):
         self._max_failed = max_failed
 
     @property
+    def max_failed_percentage(self):
+        """Gets the max_failed_percentage of this UpgradePolicyForUpgradeNodePoolsInput.  # noqa: E501
+
+
+        :return: The max_failed_percentage of this UpgradePolicyForUpgradeNodePoolsInput.  # noqa: E501
+        :rtype: int
+        """
+        return self._max_failed_percentage
+
+    @max_failed_percentage.setter
+    def max_failed_percentage(self, max_failed_percentage):
+        """Sets the max_failed_percentage of this UpgradePolicyForUpgradeNodePoolsInput.
+
+
+        :param max_failed_percentage: The max_failed_percentage of this UpgradePolicyForUpgradeNodePoolsInput.  # noqa: E501
+        :type: int
+        """
+
+        self._max_failed_percentage = max_failed_percentage
+
+    @property
     def max_unavailable(self):
         """Gets the max_unavailable of this UpgradePolicyForUpgradeNodePoolsInput.  # noqa: E501
 
@@ -98,6 +160,55 @@ class UpgradePolicyForUpgradeNodePoolsInput(object):
         """
 
         self._max_unavailable = max_unavailable
+
+    @property
+    def max_unavailable_percentage(self):
+        """Gets the max_unavailable_percentage of this UpgradePolicyForUpgradeNodePoolsInput.  # noqa: E501
+
+
+        :return: The max_unavailable_percentage of this UpgradePolicyForUpgradeNodePoolsInput.  # noqa: E501
+        :rtype: int
+        """
+        return self._max_unavailable_percentage
+
+    @max_unavailable_percentage.setter
+    def max_unavailable_percentage(self, max_unavailable_percentage):
+        """Sets the max_unavailable_percentage of this UpgradePolicyForUpgradeNodePoolsInput.
+
+
+        :param max_unavailable_percentage: The max_unavailable_percentage of this UpgradePolicyForUpgradeNodePoolsInput.  # noqa: E501
+        :type: int
+        """
+
+        self._max_unavailable_percentage = max_unavailable_percentage
+
+    @property
+    def pause_policy(self):
+        """Gets the pause_policy of this UpgradePolicyForUpgradeNodePoolsInput.  # noqa: E501
+
+
+        :return: The pause_policy of this UpgradePolicyForUpgradeNodePoolsInput.  # noqa: E501
+        :rtype: str
+        """
+        return self._pause_policy
+
+    @pause_policy.setter
+    def pause_policy(self, pause_policy):
+        """Sets the pause_policy of this UpgradePolicyForUpgradeNodePoolsInput.
+
+
+        :param pause_policy: The pause_policy of this UpgradePolicyForUpgradeNodePoolsInput.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["FirstBatch", "EveryBatch", "NotPause"]  # noqa: E501
+        if (self._configuration.client_side_validation and
+                pause_policy not in allowed_values):
+            raise ValueError(
+                "Invalid value for `pause_policy` ({0}), must be one of {1}"  # noqa: E501
+                .format(pause_policy, allowed_values)
+            )
+
+        self._pause_policy = pause_policy
 
     def to_dict(self):
         """Returns the model properties as a dict"""

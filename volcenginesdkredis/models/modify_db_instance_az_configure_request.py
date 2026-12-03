@@ -39,7 +39,8 @@ class ModifyDBInstanceAZConfigureRequest(object):
         'configure_nodes': 'list[ConfigureNodeForModifyDBInstanceAZConfigureInput]',
         'create_backup': 'bool',
         'instance_id': 'str',
-        'multi_az': 'str'
+        'multi_az': 'str',
+        'retention_days': 'int'
     }
 
     attribute_map = {
@@ -49,10 +50,11 @@ class ModifyDBInstanceAZConfigureRequest(object):
         'configure_nodes': 'ConfigureNodes',
         'create_backup': 'CreateBackup',
         'instance_id': 'InstanceId',
-        'multi_az': 'MultiAZ'
+        'multi_az': 'MultiAZ',
+        'retention_days': 'RetentionDays'
     }
 
-    def __init__(self, apply_immediately=None, backup_point_name=None, client_token=None, configure_nodes=None, create_backup=None, instance_id=None, multi_az=None, _configuration=None):  # noqa: E501
+    def __init__(self, apply_immediately=None, backup_point_name=None, client_token=None, configure_nodes=None, create_backup=None, instance_id=None, multi_az=None, retention_days=None, _configuration=None):  # noqa: E501
         """ModifyDBInstanceAZConfigureRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -65,6 +67,7 @@ class ModifyDBInstanceAZConfigureRequest(object):
         self._create_backup = None
         self._instance_id = None
         self._multi_az = None
+        self._retention_days = None
         self.discriminator = None
 
         self.apply_immediately = apply_immediately
@@ -78,6 +81,8 @@ class ModifyDBInstanceAZConfigureRequest(object):
             self.create_backup = create_backup
         self.instance_id = instance_id
         self.multi_az = multi_az
+        if retention_days is not None:
+            self.retention_days = retention_days
 
     @property
     def apply_immediately(self):
@@ -231,6 +236,27 @@ class ModifyDBInstanceAZConfigureRequest(object):
             raise ValueError("Invalid value for `multi_az`, must not be `None`")  # noqa: E501
 
         self._multi_az = multi_az
+
+    @property
+    def retention_days(self):
+        """Gets the retention_days of this ModifyDBInstanceAZConfigureRequest.  # noqa: E501
+
+
+        :return: The retention_days of this ModifyDBInstanceAZConfigureRequest.  # noqa: E501
+        :rtype: int
+        """
+        return self._retention_days
+
+    @retention_days.setter
+    def retention_days(self, retention_days):
+        """Sets the retention_days of this ModifyDBInstanceAZConfigureRequest.
+
+
+        :param retention_days: The retention_days of this ModifyDBInstanceAZConfigureRequest.  # noqa: E501
+        :type: int
+        """
+
+        self._retention_days = retention_days
 
     def to_dict(self):
         """Returns the model properties as a dict"""

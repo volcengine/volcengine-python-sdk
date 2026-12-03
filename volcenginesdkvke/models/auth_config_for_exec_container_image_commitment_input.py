@@ -41,8 +41,8 @@ class AuthConfigForExecContainerImageCommitmentInput(object):
 
     attribute_map = {
         'password': 'Password',
-        'plain_http': 'PlainHTTP',
-        'skip_tls_verify': 'SkipTLSVerify',
+        'plain_http': 'PlainHttp',
+        'skip_tls_verify': 'SkipTlsVerify',
         'username': 'Username'
     }
 

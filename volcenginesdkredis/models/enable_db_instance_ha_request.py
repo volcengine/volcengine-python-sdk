@@ -39,6 +39,7 @@ class EnableDBInstanceHARequest(object):
         'instance_id': 'str',
         'multi_az': 'str',
         'node_number': 'int',
+        'retention_days': 'int',
         'shard_capacity': 'int',
         'shard_number': 'int',
         'sharded_cluster': 'int'
@@ -51,12 +52,13 @@ class EnableDBInstanceHARequest(object):
         'instance_id': 'InstanceId',
         'multi_az': 'MultiAZ',
         'node_number': 'NodeNumber',
+        'retention_days': 'RetentionDays',
         'shard_capacity': 'ShardCapacity',
         'shard_number': 'ShardNumber',
         'sharded_cluster': 'ShardedCluster'
     }
 
-    def __init__(self, apply_immediately=None, client_token=None, configure_nodes=None, instance_id=None, multi_az=None, node_number=None, shard_capacity=None, shard_number=None, sharded_cluster=None, _configuration=None):  # noqa: E501
+    def __init__(self, apply_immediately=None, client_token=None, configure_nodes=None, instance_id=None, multi_az=None, node_number=None, retention_days=None, shard_capacity=None, shard_number=None, sharded_cluster=None, _configuration=None):  # noqa: E501
         """EnableDBInstanceHARequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -68,6 +70,7 @@ class EnableDBInstanceHARequest(object):
         self._instance_id = None
         self._multi_az = None
         self._node_number = None
+        self._retention_days = None
         self._shard_capacity = None
         self._shard_number = None
         self._sharded_cluster = None
@@ -82,6 +85,8 @@ class EnableDBInstanceHARequest(object):
         if multi_az is not None:
             self.multi_az = multi_az
         self.node_number = node_number
+        if retention_days is not None:
+            self.retention_days = retention_days
         if shard_capacity is not None:
             self.shard_capacity = shard_capacity
         if shard_number is not None:
@@ -219,6 +224,27 @@ class EnableDBInstanceHARequest(object):
             raise ValueError("Invalid value for `node_number`, must not be `None`")  # noqa: E501
 
         self._node_number = node_number
+
+    @property
+    def retention_days(self):
+        """Gets the retention_days of this EnableDBInstanceHARequest.  # noqa: E501
+
+
+        :return: The retention_days of this EnableDBInstanceHARequest.  # noqa: E501
+        :rtype: int
+        """
+        return self._retention_days
+
+    @retention_days.setter
+    def retention_days(self, retention_days):
+        """Sets the retention_days of this EnableDBInstanceHARequest.
+
+
+        :param retention_days: The retention_days of this EnableDBInstanceHARequest.  # noqa: E501
+        :type: int
+        """
+
+        self._retention_days = retention_days
 
     @property
     def shard_capacity(self):

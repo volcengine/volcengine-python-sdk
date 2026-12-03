@@ -33,14 +33,16 @@ class DescribeContainerImageCommitmentsRequest(object):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'instance_id': 'str',
         'instance_ids': 'str',
-        'max_results': 'str',
+        'max_results': 'int',
         'next_token': 'str',
         'task_ids': 'list[str]',
         'task_status': 'str'
     }
 
     attribute_map = {
+        'instance_id': 'InstanceId',
         'instance_ids': 'InstanceIds',
         'max_results': 'MaxResults',
         'next_token': 'NextToken',
@@ -48,12 +50,13 @@ class DescribeContainerImageCommitmentsRequest(object):
         'task_status': 'TaskStatus'
     }
 
-    def __init__(self, instance_ids=None, max_results=None, next_token=None, task_ids=None, task_status=None, _configuration=None):  # noqa: E501
+    def __init__(self, instance_id=None, instance_ids=None, max_results=None, next_token=None, task_ids=None, task_status=None, _configuration=None):  # noqa: E501
         """DescribeContainerImageCommitmentsRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
+        self._instance_id = None
         self._instance_ids = None
         self._max_results = None
         self._next_token = None
@@ -61,6 +64,8 @@ class DescribeContainerImageCommitmentsRequest(object):
         self._task_status = None
         self.discriminator = None
 
+        if instance_id is not None:
+            self.instance_id = instance_id
         if instance_ids is not None:
             self.instance_ids = instance_ids
         if max_results is not None:
@@ -71,6 +76,27 @@ class DescribeContainerImageCommitmentsRequest(object):
             self.task_ids = task_ids
         if task_status is not None:
             self.task_status = task_status
+
+    @property
+    def instance_id(self):
+        """Gets the instance_id of this DescribeContainerImageCommitmentsRequest.  # noqa: E501
+
+
+        :return: The instance_id of this DescribeContainerImageCommitmentsRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._instance_id
+
+    @instance_id.setter
+    def instance_id(self, instance_id):
+        """Sets the instance_id of this DescribeContainerImageCommitmentsRequest.
+
+
+        :param instance_id: The instance_id of this DescribeContainerImageCommitmentsRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._instance_id = instance_id
 
     @property
     def instance_ids(self):
@@ -99,7 +125,7 @@ class DescribeContainerImageCommitmentsRequest(object):
 
 
         :return: The max_results of this DescribeContainerImageCommitmentsRequest.  # noqa: E501
-        :rtype: str
+        :rtype: int
         """
         return self._max_results
 
@@ -109,7 +135,7 @@ class DescribeContainerImageCommitmentsRequest(object):
 
 
         :param max_results: The max_results of this DescribeContainerImageCommitmentsRequest.  # noqa: E501
-        :type: str
+        :type: int
         """
 
         self._max_results = max_results

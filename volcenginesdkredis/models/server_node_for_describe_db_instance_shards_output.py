@@ -33,39 +33,106 @@ class ServerNodeForDescribeDBInstanceShardsOutput(object):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'connection_count': 'int',
+        'creation_time': 'str',
         'current_role': 'str',
+        'key_count': 'int',
+        'max_memory': 'int',
         'node_id': 'str',
         'status': 'str',
+        'used_memory': 'int',
         'zone_id': 'str'
     }
 
     attribute_map = {
+        'connection_count': 'ConnectionCount',
+        'creation_time': 'CreationTime',
         'current_role': 'CurrentRole',
+        'key_count': 'KeyCount',
+        'max_memory': 'MaxMemory',
         'node_id': 'NodeId',
         'status': 'Status',
+        'used_memory': 'UsedMemory',
         'zone_id': 'ZoneId'
     }
 
-    def __init__(self, current_role=None, node_id=None, status=None, zone_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, connection_count=None, creation_time=None, current_role=None, key_count=None, max_memory=None, node_id=None, status=None, used_memory=None, zone_id=None, _configuration=None):  # noqa: E501
         """ServerNodeForDescribeDBInstanceShardsOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
+        self._connection_count = None
+        self._creation_time = None
         self._current_role = None
+        self._key_count = None
+        self._max_memory = None
         self._node_id = None
         self._status = None
+        self._used_memory = None
         self._zone_id = None
         self.discriminator = None
 
+        if connection_count is not None:
+            self.connection_count = connection_count
+        if creation_time is not None:
+            self.creation_time = creation_time
         if current_role is not None:
             self.current_role = current_role
+        if key_count is not None:
+            self.key_count = key_count
+        if max_memory is not None:
+            self.max_memory = max_memory
         if node_id is not None:
             self.node_id = node_id
         if status is not None:
             self.status = status
+        if used_memory is not None:
+            self.used_memory = used_memory
         if zone_id is not None:
             self.zone_id = zone_id
+
+    @property
+    def connection_count(self):
+        """Gets the connection_count of this ServerNodeForDescribeDBInstanceShardsOutput.  # noqa: E501
+
+
+        :return: The connection_count of this ServerNodeForDescribeDBInstanceShardsOutput.  # noqa: E501
+        :rtype: int
+        """
+        return self._connection_count
+
+    @connection_count.setter
+    def connection_count(self, connection_count):
+        """Sets the connection_count of this ServerNodeForDescribeDBInstanceShardsOutput.
+
+
+        :param connection_count: The connection_count of this ServerNodeForDescribeDBInstanceShardsOutput.  # noqa: E501
+        :type: int
+        """
+
+        self._connection_count = connection_count
+
+    @property
+    def creation_time(self):
+        """Gets the creation_time of this ServerNodeForDescribeDBInstanceShardsOutput.  # noqa: E501
+
+
+        :return: The creation_time of this ServerNodeForDescribeDBInstanceShardsOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._creation_time
+
+    @creation_time.setter
+    def creation_time(self, creation_time):
+        """Sets the creation_time of this ServerNodeForDescribeDBInstanceShardsOutput.
+
+
+        :param creation_time: The creation_time of this ServerNodeForDescribeDBInstanceShardsOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._creation_time = creation_time
 
     @property
     def current_role(self):
@@ -87,6 +154,48 @@ class ServerNodeForDescribeDBInstanceShardsOutput(object):
         """
 
         self._current_role = current_role
+
+    @property
+    def key_count(self):
+        """Gets the key_count of this ServerNodeForDescribeDBInstanceShardsOutput.  # noqa: E501
+
+
+        :return: The key_count of this ServerNodeForDescribeDBInstanceShardsOutput.  # noqa: E501
+        :rtype: int
+        """
+        return self._key_count
+
+    @key_count.setter
+    def key_count(self, key_count):
+        """Sets the key_count of this ServerNodeForDescribeDBInstanceShardsOutput.
+
+
+        :param key_count: The key_count of this ServerNodeForDescribeDBInstanceShardsOutput.  # noqa: E501
+        :type: int
+        """
+
+        self._key_count = key_count
+
+    @property
+    def max_memory(self):
+        """Gets the max_memory of this ServerNodeForDescribeDBInstanceShardsOutput.  # noqa: E501
+
+
+        :return: The max_memory of this ServerNodeForDescribeDBInstanceShardsOutput.  # noqa: E501
+        :rtype: int
+        """
+        return self._max_memory
+
+    @max_memory.setter
+    def max_memory(self, max_memory):
+        """Sets the max_memory of this ServerNodeForDescribeDBInstanceShardsOutput.
+
+
+        :param max_memory: The max_memory of this ServerNodeForDescribeDBInstanceShardsOutput.  # noqa: E501
+        :type: int
+        """
+
+        self._max_memory = max_memory
 
     @property
     def node_id(self):
@@ -129,6 +238,27 @@ class ServerNodeForDescribeDBInstanceShardsOutput(object):
         """
 
         self._status = status
+
+    @property
+    def used_memory(self):
+        """Gets the used_memory of this ServerNodeForDescribeDBInstanceShardsOutput.  # noqa: E501
+
+
+        :return: The used_memory of this ServerNodeForDescribeDBInstanceShardsOutput.  # noqa: E501
+        :rtype: int
+        """
+        return self._used_memory
+
+    @used_memory.setter
+    def used_memory(self, used_memory):
+        """Sets the used_memory of this ServerNodeForDescribeDBInstanceShardsOutput.
+
+
+        :param used_memory: The used_memory of this ServerNodeForDescribeDBInstanceShardsOutput.  # noqa: E501
+        :type: int
+        """
+
+        self._used_memory = used_memory
 
     @property
     def zone_id(self):
