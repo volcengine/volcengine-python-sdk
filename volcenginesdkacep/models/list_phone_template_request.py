@@ -34,6 +34,7 @@ class ListPhoneTemplateRequest(object):
     """
     swagger_types = {
         'aosp_version': 'str',
+        'is_public': 'bool',
         'max_results': 'int',
         'next_token': 'str',
         'phone_template_id': 'str',
@@ -44,6 +45,7 @@ class ListPhoneTemplateRequest(object):
 
     attribute_map = {
         'aosp_version': 'AospVersion',
+        'is_public': 'IsPublic',
         'max_results': 'MaxResults',
         'next_token': 'NextToken',
         'phone_template_id': 'PhoneTemplateId',
@@ -52,13 +54,14 @@ class ListPhoneTemplateRequest(object):
         'tag_id': 'TagId'
     }
 
-    def __init__(self, aosp_version=None, max_results=None, next_token=None, phone_template_id=None, phone_template_name=None, status=None, tag_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, aosp_version=None, is_public=None, max_results=None, next_token=None, phone_template_id=None, phone_template_name=None, status=None, tag_id=None, _configuration=None):  # noqa: E501
         """ListPhoneTemplateRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
         self._aosp_version = None
+        self._is_public = None
         self._max_results = None
         self._next_token = None
         self._phone_template_id = None
@@ -69,6 +72,8 @@ class ListPhoneTemplateRequest(object):
 
         if aosp_version is not None:
             self.aosp_version = aosp_version
+        if is_public is not None:
+            self.is_public = is_public
         if max_results is not None:
             self.max_results = max_results
         if next_token is not None:
@@ -102,6 +107,27 @@ class ListPhoneTemplateRequest(object):
         """
 
         self._aosp_version = aosp_version
+
+    @property
+    def is_public(self):
+        """Gets the is_public of this ListPhoneTemplateRequest.  # noqa: E501
+
+
+        :return: The is_public of this ListPhoneTemplateRequest.  # noqa: E501
+        :rtype: bool
+        """
+        return self._is_public
+
+    @is_public.setter
+    def is_public(self, is_public):
+        """Sets the is_public of this ListPhoneTemplateRequest.
+
+
+        :param is_public: The is_public of this ListPhoneTemplateRequest.  # noqa: E501
+        :type: bool
+        """
+
+        self._is_public = is_public
 
     @property
     def max_results(self):
