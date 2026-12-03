@@ -37,6 +37,7 @@ class KubeApiServerConfigForUpdateClusterConfigInput(object):
         'default_not_ready_toleration_seconds': 'int',
         'default_unreachable_toleration_seconds': 'int',
         'feature_gates': 'FeatureGatesForUpdateClusterConfigInput',
+        'goaway_chance': 'float',
         'request_timeout': 'str'
     }
 
@@ -45,10 +46,11 @@ class KubeApiServerConfigForUpdateClusterConfigInput(object):
         'default_not_ready_toleration_seconds': 'DefaultNotReadyTolerationSeconds',
         'default_unreachable_toleration_seconds': 'DefaultUnreachableTolerationSeconds',
         'feature_gates': 'FeatureGates',
+        'goaway_chance': 'GoawayChance',
         'request_timeout': 'RequestTimeout'
     }
 
-    def __init__(self, admission_plugins=None, default_not_ready_toleration_seconds=None, default_unreachable_toleration_seconds=None, feature_gates=None, request_timeout=None, _configuration=None):  # noqa: E501
+    def __init__(self, admission_plugins=None, default_not_ready_toleration_seconds=None, default_unreachable_toleration_seconds=None, feature_gates=None, goaway_chance=None, request_timeout=None, _configuration=None):  # noqa: E501
         """KubeApiServerConfigForUpdateClusterConfigInput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -58,6 +60,7 @@ class KubeApiServerConfigForUpdateClusterConfigInput(object):
         self._default_not_ready_toleration_seconds = None
         self._default_unreachable_toleration_seconds = None
         self._feature_gates = None
+        self._goaway_chance = None
         self._request_timeout = None
         self.discriminator = None
 
@@ -69,6 +72,8 @@ class KubeApiServerConfigForUpdateClusterConfigInput(object):
             self.default_unreachable_toleration_seconds = default_unreachable_toleration_seconds
         if feature_gates is not None:
             self.feature_gates = feature_gates
+        if goaway_chance is not None:
+            self.goaway_chance = goaway_chance
         if request_timeout is not None:
             self.request_timeout = request_timeout
 
@@ -155,6 +160,27 @@ class KubeApiServerConfigForUpdateClusterConfigInput(object):
         """
 
         self._feature_gates = feature_gates
+
+    @property
+    def goaway_chance(self):
+        """Gets the goaway_chance of this KubeApiServerConfigForUpdateClusterConfigInput.  # noqa: E501
+
+
+        :return: The goaway_chance of this KubeApiServerConfigForUpdateClusterConfigInput.  # noqa: E501
+        :rtype: float
+        """
+        return self._goaway_chance
+
+    @goaway_chance.setter
+    def goaway_chance(self, goaway_chance):
+        """Sets the goaway_chance of this KubeApiServerConfigForUpdateClusterConfigInput.
+
+
+        :param goaway_chance: The goaway_chance of this KubeApiServerConfigForUpdateClusterConfigInput.  # noqa: E501
+        :type: float
+        """
+
+        self._goaway_chance = goaway_chance
 
     @property
     def request_timeout(self):

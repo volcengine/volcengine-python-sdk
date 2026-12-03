@@ -39,6 +39,7 @@ class ItemForListDiagnosticTaskOutput(object):
         'reason': 'str',
         'resources_summaries': 'list[ResourcesSummaryForListDiagnosticTaskOutput]',
         'result_summaries': 'list[ResultSummaryForListDiagnosticTaskOutput]',
+        'rule_names': 'list[str]',
         'start_time': 'str',
         'status': 'int',
         'suggestion': 'str',
@@ -53,6 +54,7 @@ class ItemForListDiagnosticTaskOutput(object):
         'reason': 'Reason',
         'resources_summaries': 'ResourcesSummaries',
         'result_summaries': 'ResultSummaries',
+        'rule_names': 'RuleNames',
         'start_time': 'StartTime',
         'status': 'Status',
         'suggestion': 'Suggestion',
@@ -60,7 +62,7 @@ class ItemForListDiagnosticTaskOutput(object):
         'type': 'Type'
     }
 
-    def __init__(self, end_time=None, id=None, params=None, reason=None, resources_summaries=None, result_summaries=None, start_time=None, status=None, suggestion=None, target_resources=None, type=None, _configuration=None):  # noqa: E501
+    def __init__(self, end_time=None, id=None, params=None, reason=None, resources_summaries=None, result_summaries=None, rule_names=None, start_time=None, status=None, suggestion=None, target_resources=None, type=None, _configuration=None):  # noqa: E501
         """ItemForListDiagnosticTaskOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -72,6 +74,7 @@ class ItemForListDiagnosticTaskOutput(object):
         self._reason = None
         self._resources_summaries = None
         self._result_summaries = None
+        self._rule_names = None
         self._start_time = None
         self._status = None
         self._suggestion = None
@@ -91,6 +94,8 @@ class ItemForListDiagnosticTaskOutput(object):
             self.resources_summaries = resources_summaries
         if result_summaries is not None:
             self.result_summaries = result_summaries
+        if rule_names is not None:
+            self.rule_names = rule_names
         if start_time is not None:
             self.start_time = start_time
         if status is not None:
@@ -227,6 +232,27 @@ class ItemForListDiagnosticTaskOutput(object):
         """
 
         self._result_summaries = result_summaries
+
+    @property
+    def rule_names(self):
+        """Gets the rule_names of this ItemForListDiagnosticTaskOutput.  # noqa: E501
+
+
+        :return: The rule_names of this ItemForListDiagnosticTaskOutput.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._rule_names
+
+    @rule_names.setter
+    def rule_names(self, rule_names):
+        """Sets the rule_names of this ItemForListDiagnosticTaskOutput.
+
+
+        :param rule_names: The rule_names of this ItemForListDiagnosticTaskOutput.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._rule_names = rule_names
 
     @property
     def start_time(self):

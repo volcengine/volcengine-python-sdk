@@ -34,36 +34,46 @@ class ContainerdConfigForListNodePoolsOutput(object):
     """
     swagger_types = {
         'concurrent_layer_fetch_buffer': 'int',
+        'insecure_registries': 'list[str]',
         'max_concurrent_downloads': 'int',
         'max_concurrent_unpacks': 'int',
+        'registry_proxy_configs': 'list[RegistryProxyConfigForListNodePoolsOutput]',
         'use_local_image_pull': 'bool'
     }
 
     attribute_map = {
         'concurrent_layer_fetch_buffer': 'ConcurrentLayerFetchBuffer',
+        'insecure_registries': 'InsecureRegistries',
         'max_concurrent_downloads': 'MaxConcurrentDownloads',
         'max_concurrent_unpacks': 'MaxConcurrentUnpacks',
+        'registry_proxy_configs': 'RegistryProxyConfigs',
         'use_local_image_pull': 'UseLocalImagePull'
     }
 
-    def __init__(self, concurrent_layer_fetch_buffer=None, max_concurrent_downloads=None, max_concurrent_unpacks=None, use_local_image_pull=None, _configuration=None):  # noqa: E501
+    def __init__(self, concurrent_layer_fetch_buffer=None, insecure_registries=None, max_concurrent_downloads=None, max_concurrent_unpacks=None, registry_proxy_configs=None, use_local_image_pull=None, _configuration=None):  # noqa: E501
         """ContainerdConfigForListNodePoolsOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
         self._concurrent_layer_fetch_buffer = None
+        self._insecure_registries = None
         self._max_concurrent_downloads = None
         self._max_concurrent_unpacks = None
+        self._registry_proxy_configs = None
         self._use_local_image_pull = None
         self.discriminator = None
 
         if concurrent_layer_fetch_buffer is not None:
             self.concurrent_layer_fetch_buffer = concurrent_layer_fetch_buffer
+        if insecure_registries is not None:
+            self.insecure_registries = insecure_registries
         if max_concurrent_downloads is not None:
             self.max_concurrent_downloads = max_concurrent_downloads
         if max_concurrent_unpacks is not None:
             self.max_concurrent_unpacks = max_concurrent_unpacks
+        if registry_proxy_configs is not None:
+            self.registry_proxy_configs = registry_proxy_configs
         if use_local_image_pull is not None:
             self.use_local_image_pull = use_local_image_pull
 
@@ -87,6 +97,27 @@ class ContainerdConfigForListNodePoolsOutput(object):
         """
 
         self._concurrent_layer_fetch_buffer = concurrent_layer_fetch_buffer
+
+    @property
+    def insecure_registries(self):
+        """Gets the insecure_registries of this ContainerdConfigForListNodePoolsOutput.  # noqa: E501
+
+
+        :return: The insecure_registries of this ContainerdConfigForListNodePoolsOutput.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._insecure_registries
+
+    @insecure_registries.setter
+    def insecure_registries(self, insecure_registries):
+        """Sets the insecure_registries of this ContainerdConfigForListNodePoolsOutput.
+
+
+        :param insecure_registries: The insecure_registries of this ContainerdConfigForListNodePoolsOutput.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._insecure_registries = insecure_registries
 
     @property
     def max_concurrent_downloads(self):
@@ -129,6 +160,27 @@ class ContainerdConfigForListNodePoolsOutput(object):
         """
 
         self._max_concurrent_unpacks = max_concurrent_unpacks
+
+    @property
+    def registry_proxy_configs(self):
+        """Gets the registry_proxy_configs of this ContainerdConfigForListNodePoolsOutput.  # noqa: E501
+
+
+        :return: The registry_proxy_configs of this ContainerdConfigForListNodePoolsOutput.  # noqa: E501
+        :rtype: list[RegistryProxyConfigForListNodePoolsOutput]
+        """
+        return self._registry_proxy_configs
+
+    @registry_proxy_configs.setter
+    def registry_proxy_configs(self, registry_proxy_configs):
+        """Sets the registry_proxy_configs of this ContainerdConfigForListNodePoolsOutput.
+
+
+        :param registry_proxy_configs: The registry_proxy_configs of this ContainerdConfigForListNodePoolsOutput.  # noqa: E501
+        :type: list[RegistryProxyConfigForListNodePoolsOutput]
+        """
+
+        self._registry_proxy_configs = registry_proxy_configs
 
     @property
     def use_local_image_pull(self):

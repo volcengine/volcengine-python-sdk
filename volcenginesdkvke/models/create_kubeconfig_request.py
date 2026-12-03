@@ -34,29 +34,35 @@ class CreateKubeconfigRequest(object):
     """
     swagger_types = {
         'cluster_id': 'str',
+        'ip_address_type': 'str',
         'type': 'str',
         'valid_duration': 'int'
     }
 
     attribute_map = {
         'cluster_id': 'ClusterId',
+        'ip_address_type': 'IpAddressType',
         'type': 'Type',
         'valid_duration': 'ValidDuration'
     }
 
-    def __init__(self, cluster_id=None, type=None, valid_duration=None, _configuration=None):  # noqa: E501
+    def __init__(self, cluster_id=None, ip_address_type=None, type=None, valid_duration=None, _configuration=None):  # noqa: E501
         """CreateKubeconfigRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
         self._cluster_id = None
+        self._ip_address_type = None
         self._type = None
         self._valid_duration = None
         self.discriminator = None
 
         self.cluster_id = cluster_id
-        self.type = type
+        if ip_address_type is not None:
+            self.ip_address_type = ip_address_type
+        if type is not None:
+            self.type = type
         if valid_duration is not None:
             self.valid_duration = valid_duration
 
@@ -84,6 +90,34 @@ class CreateKubeconfigRequest(object):
         self._cluster_id = cluster_id
 
     @property
+    def ip_address_type(self):
+        """Gets the ip_address_type of this CreateKubeconfigRequest.  # noqa: E501
+
+
+        :return: The ip_address_type of this CreateKubeconfigRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._ip_address_type
+
+    @ip_address_type.setter
+    def ip_address_type(self, ip_address_type):
+        """Sets the ip_address_type of this CreateKubeconfigRequest.
+
+
+        :param ip_address_type: The ip_address_type of this CreateKubeconfigRequest.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["Ipv4", "Ipv6"]  # noqa: E501
+        if (self._configuration.client_side_validation and
+                ip_address_type not in allowed_values):
+            raise ValueError(
+                "Invalid value for `ip_address_type` ({0}), must be one of {1}"  # noqa: E501
+                .format(ip_address_type, allowed_values)
+            )
+
+        self._ip_address_type = ip_address_type
+
+    @property
     def type(self):
         """Gets the type of this CreateKubeconfigRequest.  # noqa: E501
 
@@ -101,8 +135,6 @@ class CreateKubeconfigRequest(object):
         :param type: The type of this CreateKubeconfigRequest.  # noqa: E501
         :type: str
         """
-        if self._configuration.client_side_validation and type is None:
-            raise ValueError("Invalid value for `type`, must not be `None`")  # noqa: E501
         allowed_values = ["Public", "Private", "TargetCluster"]  # noqa: E501
         if (self._configuration.client_side_validation and
                 type not in allowed_values):
