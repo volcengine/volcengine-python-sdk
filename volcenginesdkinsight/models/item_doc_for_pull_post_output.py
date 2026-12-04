@@ -41,6 +41,7 @@ class ItemDocForPullPostOutput(object):
         'emotion': 'str',
         'fans_count': 'int',
         'is_follow': 'bool',
+        'is_selected': 'bool',
         'keywords': 'list[str]',
         'level_name': 'str',
         'main_domain': 'str',
@@ -52,6 +53,7 @@ class ItemDocForPullPostOutput(object):
         'publish_time': 'str',
         'reason': 'str',
         'risk_type': 'list[str]',
+        'selected_reason': 'str',
         'summary': 'str',
         'title': 'str',
         'url': 'str',
@@ -68,6 +70,7 @@ class ItemDocForPullPostOutput(object):
         'emotion': 'Emotion',
         'fans_count': 'FansCount',
         'is_follow': 'IsFollow',
+        'is_selected': 'IsSelected',
         'keywords': 'Keywords',
         'level_name': 'LevelName',
         'main_domain': 'MainDomain',
@@ -79,6 +82,7 @@ class ItemDocForPullPostOutput(object):
         'publish_time': 'PublishTime',
         'reason': 'Reason',
         'risk_type': 'RiskType',
+        'selected_reason': 'SelectedReason',
         'summary': 'Summary',
         'title': 'Title',
         'url': 'Url',
@@ -86,7 +90,7 @@ class ItemDocForPullPostOutput(object):
         'locations': 'locations'
     }
 
-    def __init__(self, asr=None, content=None, cover_url=None, dedup_id=None, doc_status=None, emotion=None, fans_count=None, is_follow=None, keywords=None, level_name=None, main_domain=None, media_name=None, media_uid=None, ocr=None, ocr_high=None, post_id=None, publish_time=None, reason=None, risk_type=None, summary=None, title=None, url=None, warn_level=None, locations=None, _configuration=None):  # noqa: E501
+    def __init__(self, asr=None, content=None, cover_url=None, dedup_id=None, doc_status=None, emotion=None, fans_count=None, is_follow=None, is_selected=None, keywords=None, level_name=None, main_domain=None, media_name=None, media_uid=None, ocr=None, ocr_high=None, post_id=None, publish_time=None, reason=None, risk_type=None, selected_reason=None, summary=None, title=None, url=None, warn_level=None, locations=None, _configuration=None):  # noqa: E501
         """ItemDocForPullPostOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -100,6 +104,7 @@ class ItemDocForPullPostOutput(object):
         self._emotion = None
         self._fans_count = None
         self._is_follow = None
+        self._is_selected = None
         self._keywords = None
         self._level_name = None
         self._main_domain = None
@@ -111,6 +116,7 @@ class ItemDocForPullPostOutput(object):
         self._publish_time = None
         self._reason = None
         self._risk_type = None
+        self._selected_reason = None
         self._summary = None
         self._title = None
         self._url = None
@@ -134,6 +140,8 @@ class ItemDocForPullPostOutput(object):
             self.fans_count = fans_count
         if is_follow is not None:
             self.is_follow = is_follow
+        if is_selected is not None:
+            self.is_selected = is_selected
         if keywords is not None:
             self.keywords = keywords
         if level_name is not None:
@@ -156,6 +164,8 @@ class ItemDocForPullPostOutput(object):
             self.reason = reason
         if risk_type is not None:
             self.risk_type = risk_type
+        if selected_reason is not None:
+            self.selected_reason = selected_reason
         if summary is not None:
             self.summary = summary
         if title is not None:
@@ -334,6 +344,27 @@ class ItemDocForPullPostOutput(object):
         """
 
         self._is_follow = is_follow
+
+    @property
+    def is_selected(self):
+        """Gets the is_selected of this ItemDocForPullPostOutput.  # noqa: E501
+
+
+        :return: The is_selected of this ItemDocForPullPostOutput.  # noqa: E501
+        :rtype: bool
+        """
+        return self._is_selected
+
+    @is_selected.setter
+    def is_selected(self, is_selected):
+        """Sets the is_selected of this ItemDocForPullPostOutput.
+
+
+        :param is_selected: The is_selected of this ItemDocForPullPostOutput.  # noqa: E501
+        :type: bool
+        """
+
+        self._is_selected = is_selected
 
     @property
     def keywords(self):
@@ -565,6 +596,27 @@ class ItemDocForPullPostOutput(object):
         """
 
         self._risk_type = risk_type
+
+    @property
+    def selected_reason(self):
+        """Gets the selected_reason of this ItemDocForPullPostOutput.  # noqa: E501
+
+
+        :return: The selected_reason of this ItemDocForPullPostOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._selected_reason
+
+    @selected_reason.setter
+    def selected_reason(self, selected_reason):
+        """Sets the selected_reason of this ItemDocForPullPostOutput.
+
+
+        :param selected_reason: The selected_reason of this ItemDocForPullPostOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._selected_reason = selected_reason
 
     @property
     def summary(self):

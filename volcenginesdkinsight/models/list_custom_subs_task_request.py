@@ -34,7 +34,7 @@ class ListCustomSubsTaskRequest(object):
     """
     swagger_types = {
         'page_num': 'int',
-        'page_size': 'str',
+        'page_size': 'int',
         'status': 'int',
         'task_name': 'str'
     }
@@ -94,7 +94,7 @@ class ListCustomSubsTaskRequest(object):
 
 
         :return: The page_size of this ListCustomSubsTaskRequest.  # noqa: E501
-        :rtype: str
+        :rtype: int
         """
         return self._page_size
 
@@ -104,7 +104,7 @@ class ListCustomSubsTaskRequest(object):
 
 
         :param page_size: The page_size of this ListCustomSubsTaskRequest.  # noqa: E501
-        :type: str
+        :type: int
         """
 
         self._page_size = page_size
