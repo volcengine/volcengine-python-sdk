@@ -1,0 +1,8 @@
+{
+  "actions": [
+    "AutoScale"
+  ],
+  "description": "DBW: 新增 AutoScale",
+  "modules": "service/dbw",
+  "type": "feature"
+}
