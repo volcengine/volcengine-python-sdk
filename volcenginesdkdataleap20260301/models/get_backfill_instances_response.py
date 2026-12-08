@@ -33,45 +33,123 @@ class GetBackfillInstancesResponse(object):
                             and the value is json key in definition.
     """
     swagger_types = {
-        'result': 'ResultForGetBackfillInstancesOutput'
+        'list': 'list[ListForGetBackfillInstancesOutput]',
+        'page_num': 'int',
+        'page_size': 'int',
+        'total': 'int'
     }
 
     attribute_map = {
-        'result': 'Result'
+        'list': 'List',
+        'page_num': 'PageNum',
+        'page_size': 'PageSize',
+        'total': 'Total'
     }
 
-    def __init__(self, result=None, _configuration=None):  # noqa: E501
+    def __init__(self, list=None, page_num=None, page_size=None, total=None, _configuration=None):  # noqa: E501
         """GetBackfillInstancesResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
-        self._result = None
+        self._list = None
+        self._page_num = None
+        self._page_size = None
+        self._total = None
         self.discriminator = None
 
-        if result is not None:
-            self.result = result
+        if list is not None:
+            self.list = list
+        if page_num is not None:
+            self.page_num = page_num
+        if page_size is not None:
+            self.page_size = page_size
+        if total is not None:
+            self.total = total
 
     @property
-    def result(self):
-        """Gets the result of this GetBackfillInstancesResponse.  # noqa: E501
+    def list(self):
+        """Gets the list of this GetBackfillInstancesResponse.  # noqa: E501
 
 
-        :return: The result of this GetBackfillInstancesResponse.  # noqa: E501
-        :rtype: ResultForGetBackfillInstancesOutput
+        :return: The list of this GetBackfillInstancesResponse.  # noqa: E501
+        :rtype: list[ListForGetBackfillInstancesOutput]
         """
-        return self._result
+        return self._list
 
-    @result.setter
-    def result(self, result):
-        """Sets the result of this GetBackfillInstancesResponse.
+    @list.setter
+    def list(self, list):
+        """Sets the list of this GetBackfillInstancesResponse.
 
 
-        :param result: The result of this GetBackfillInstancesResponse.  # noqa: E501
-        :type: ResultForGetBackfillInstancesOutput
+        :param list: The list of this GetBackfillInstancesResponse.  # noqa: E501
+        :type: list[ListForGetBackfillInstancesOutput]
         """
 
-        self._result = result
+        self._list = list
+
+    @property
+    def page_num(self):
+        """Gets the page_num of this GetBackfillInstancesResponse.  # noqa: E501
+
+
+        :return: The page_num of this GetBackfillInstancesResponse.  # noqa: E501
+        :rtype: int
+        """
+        return self._page_num
+
+    @page_num.setter
+    def page_num(self, page_num):
+        """Sets the page_num of this GetBackfillInstancesResponse.
+
+
+        :param page_num: The page_num of this GetBackfillInstancesResponse.  # noqa: E501
+        :type: int
+        """
+
+        self._page_num = page_num
+
+    @property
+    def page_size(self):
+        """Gets the page_size of this GetBackfillInstancesResponse.  # noqa: E501
+
+
+        :return: The page_size of this GetBackfillInstancesResponse.  # noqa: E501
+        :rtype: int
+        """
+        return self._page_size
+
+    @page_size.setter
+    def page_size(self, page_size):
+        """Sets the page_size of this GetBackfillInstancesResponse.
+
+
+        :param page_size: The page_size of this GetBackfillInstancesResponse.  # noqa: E501
+        :type: int
+        """
+
+        self._page_size = page_size
+
+    @property
+    def total(self):
+        """Gets the total of this GetBackfillInstancesResponse.  # noqa: E501
+
+
+        :return: The total of this GetBackfillInstancesResponse.  # noqa: E501
+        :rtype: int
+        """
+        return self._total
+
+    @total.setter
+    def total(self, total):
+        """Sets the total of this GetBackfillInstancesResponse.
+
+
+        :param total: The total of this GetBackfillInstancesResponse.  # noqa: E501
+        :type: int
+        """
+
+        self._total = total
 
     def to_dict(self):
         """Returns the model properties as a dict"""
