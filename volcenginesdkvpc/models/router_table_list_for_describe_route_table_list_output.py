@@ -37,6 +37,7 @@ class RouterTableListForDescribeRouteTableListOutput(object):
         'associate_type': 'str',
         'creation_time': 'str',
         'description': 'str',
+        'enable_propagation': 'bool',
         'ipv4_gateway_id': 'str',
         'ipv6_gateway_id': 'str',
         'project_name': 'str',
@@ -55,6 +56,7 @@ class RouterTableListForDescribeRouteTableListOutput(object):
         'associate_type': 'AssociateType',
         'creation_time': 'CreationTime',
         'description': 'Description',
+        'enable_propagation': 'EnablePropagation',
         'ipv4_gateway_id': 'Ipv4GatewayId',
         'ipv6_gateway_id': 'Ipv6GatewayId',
         'project_name': 'ProjectName',
@@ -68,7 +70,7 @@ class RouterTableListForDescribeRouteTableListOutput(object):
         'vpc_name': 'VpcName'
     }
 
-    def __init__(self, account_id=None, associate_type=None, creation_time=None, description=None, ipv4_gateway_id=None, ipv6_gateway_id=None, project_name=None, route_table_id=None, route_table_name=None, route_table_type=None, subnet_ids=None, tags=None, update_time=None, vpc_id=None, vpc_name=None, _configuration=None):  # noqa: E501
+    def __init__(self, account_id=None, associate_type=None, creation_time=None, description=None, enable_propagation=None, ipv4_gateway_id=None, ipv6_gateway_id=None, project_name=None, route_table_id=None, route_table_name=None, route_table_type=None, subnet_ids=None, tags=None, update_time=None, vpc_id=None, vpc_name=None, _configuration=None):  # noqa: E501
         """RouterTableListForDescribeRouteTableListOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -78,6 +80,7 @@ class RouterTableListForDescribeRouteTableListOutput(object):
         self._associate_type = None
         self._creation_time = None
         self._description = None
+        self._enable_propagation = None
         self._ipv4_gateway_id = None
         self._ipv6_gateway_id = None
         self._project_name = None
@@ -99,6 +102,8 @@ class RouterTableListForDescribeRouteTableListOutput(object):
             self.creation_time = creation_time
         if description is not None:
             self.description = description
+        if enable_propagation is not None:
+            self.enable_propagation = enable_propagation
         if ipv4_gateway_id is not None:
             self.ipv4_gateway_id = ipv4_gateway_id
         if ipv6_gateway_id is not None:
@@ -205,6 +210,27 @@ class RouterTableListForDescribeRouteTableListOutput(object):
         """
 
         self._description = description
+
+    @property
+    def enable_propagation(self):
+        """Gets the enable_propagation of this RouterTableListForDescribeRouteTableListOutput.  # noqa: E501
+
+
+        :return: The enable_propagation of this RouterTableListForDescribeRouteTableListOutput.  # noqa: E501
+        :rtype: bool
+        """
+        return self._enable_propagation
+
+    @enable_propagation.setter
+    def enable_propagation(self, enable_propagation):
+        """Sets the enable_propagation of this RouterTableListForDescribeRouteTableListOutput.
+
+
+        :param enable_propagation: The enable_propagation of this RouterTableListForDescribeRouteTableListOutput.  # noqa: E501
+        :type: bool
+        """
+
+        self._enable_propagation = enable_propagation
 
     @property
     def ipv4_gateway_id(self):

@@ -38,6 +38,7 @@ class PermissionForAuthorizeSecurityGroupIngressBatchInput(object):
         'local_cidr_ip': 'str',
         'policy': 'str',
         'port_end': 'str',
+        'port_range_list_id': 'str',
         'port_start': 'str',
         'prefix_list_id': 'str',
         'priority': 'str',
@@ -53,6 +54,7 @@ class PermissionForAuthorizeSecurityGroupIngressBatchInput(object):
         'local_cidr_ip': 'LocalCidrIp',
         'policy': 'Policy',
         'port_end': 'PortEnd',
+        'port_range_list_id': 'PortRangeListId',
         'port_start': 'PortStart',
         'prefix_list_id': 'PrefixListId',
         'priority': 'Priority',
@@ -62,7 +64,7 @@ class PermissionForAuthorizeSecurityGroupIngressBatchInput(object):
         'source_port_start': 'SourcePortStart'
     }
 
-    def __init__(self, cidr_ip=None, description=None, local_cidr_ip=None, policy=None, port_end=None, port_start=None, prefix_list_id=None, priority=None, protocol=None, source_group_id=None, source_port_end=None, source_port_start=None, _configuration=None):  # noqa: E501
+    def __init__(self, cidr_ip=None, description=None, local_cidr_ip=None, policy=None, port_end=None, port_range_list_id=None, port_start=None, prefix_list_id=None, priority=None, protocol=None, source_group_id=None, source_port_end=None, source_port_start=None, _configuration=None):  # noqa: E501
         """PermissionForAuthorizeSecurityGroupIngressBatchInput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -73,6 +75,7 @@ class PermissionForAuthorizeSecurityGroupIngressBatchInput(object):
         self._local_cidr_ip = None
         self._policy = None
         self._port_end = None
+        self._port_range_list_id = None
         self._port_start = None
         self._prefix_list_id = None
         self._priority = None
@@ -90,8 +93,12 @@ class PermissionForAuthorizeSecurityGroupIngressBatchInput(object):
             self.local_cidr_ip = local_cidr_ip
         if policy is not None:
             self.policy = policy
-        self.port_end = port_end
-        self.port_start = port_start
+        if port_end is not None:
+            self.port_end = port_end
+        if port_range_list_id is not None:
+            self.port_range_list_id = port_range_list_id
+        if port_start is not None:
+            self.port_start = port_start
         if prefix_list_id is not None:
             self.prefix_list_id = prefix_list_id
         if priority is not None:
@@ -206,10 +213,29 @@ class PermissionForAuthorizeSecurityGroupIngressBatchInput(object):
         :param port_end: The port_end of this PermissionForAuthorizeSecurityGroupIngressBatchInput.  # noqa: E501
         :type: str
         """
-        if self._configuration.client_side_validation and port_end is None:
-            raise ValueError("Invalid value for `port_end`, must not be `None`")  # noqa: E501
 
         self._port_end = port_end
+
+    @property
+    def port_range_list_id(self):
+        """Gets the port_range_list_id of this PermissionForAuthorizeSecurityGroupIngressBatchInput.  # noqa: E501
+
+
+        :return: The port_range_list_id of this PermissionForAuthorizeSecurityGroupIngressBatchInput.  # noqa: E501
+        :rtype: str
+        """
+        return self._port_range_list_id
+
+    @port_range_list_id.setter
+    def port_range_list_id(self, port_range_list_id):
+        """Sets the port_range_list_id of this PermissionForAuthorizeSecurityGroupIngressBatchInput.
+
+
+        :param port_range_list_id: The port_range_list_id of this PermissionForAuthorizeSecurityGroupIngressBatchInput.  # noqa: E501
+        :type: str
+        """
+
+        self._port_range_list_id = port_range_list_id
 
     @property
     def port_start(self):
@@ -229,8 +255,6 @@ class PermissionForAuthorizeSecurityGroupIngressBatchInput(object):
         :param port_start: The port_start of this PermissionForAuthorizeSecurityGroupIngressBatchInput.  # noqa: E501
         :type: str
         """
-        if self._configuration.client_side_validation and port_start is None:
-            raise ValueError("Invalid value for `port_start`, must not be `None`")  # noqa: E501
 
         self._port_start = port_start
 

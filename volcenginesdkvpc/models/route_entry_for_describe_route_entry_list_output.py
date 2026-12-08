@@ -35,6 +35,7 @@ class RouteEntryForDescribeRouteEntryListOutput(object):
     swagger_types = {
         'description': 'str',
         'destination_cidr_block': 'str',
+        'dxgw_publish_status': 'str',
         'next_hop_id': 'str',
         'next_hop_name': 'str',
         'next_hop_type': 'str',
@@ -50,6 +51,7 @@ class RouteEntryForDescribeRouteEntryListOutput(object):
     attribute_map = {
         'description': 'Description',
         'destination_cidr_block': 'DestinationCidrBlock',
+        'dxgw_publish_status': 'DxgwPublishStatus',
         'next_hop_id': 'NextHopId',
         'next_hop_name': 'NextHopName',
         'next_hop_type': 'NextHopType',
@@ -62,7 +64,7 @@ class RouteEntryForDescribeRouteEntryListOutput(object):
         'vpc_id': 'VpcId'
     }
 
-    def __init__(self, description=None, destination_cidr_block=None, next_hop_id=None, next_hop_name=None, next_hop_type=None, prefix_list_cidr_blocks=None, route_entry_id=None, route_entry_name=None, route_table_id=None, status=None, type=None, vpc_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, description=None, destination_cidr_block=None, dxgw_publish_status=None, next_hop_id=None, next_hop_name=None, next_hop_type=None, prefix_list_cidr_blocks=None, route_entry_id=None, route_entry_name=None, route_table_id=None, status=None, type=None, vpc_id=None, _configuration=None):  # noqa: E501
         """RouteEntryForDescribeRouteEntryListOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -70,6 +72,7 @@ class RouteEntryForDescribeRouteEntryListOutput(object):
 
         self._description = None
         self._destination_cidr_block = None
+        self._dxgw_publish_status = None
         self._next_hop_id = None
         self._next_hop_name = None
         self._next_hop_type = None
@@ -86,6 +89,8 @@ class RouteEntryForDescribeRouteEntryListOutput(object):
             self.description = description
         if destination_cidr_block is not None:
             self.destination_cidr_block = destination_cidr_block
+        if dxgw_publish_status is not None:
+            self.dxgw_publish_status = dxgw_publish_status
         if next_hop_id is not None:
             self.next_hop_id = next_hop_id
         if next_hop_name is not None:
@@ -148,6 +153,27 @@ class RouteEntryForDescribeRouteEntryListOutput(object):
         """
 
         self._destination_cidr_block = destination_cidr_block
+
+    @property
+    def dxgw_publish_status(self):
+        """Gets the dxgw_publish_status of this RouteEntryForDescribeRouteEntryListOutput.  # noqa: E501
+
+
+        :return: The dxgw_publish_status of this RouteEntryForDescribeRouteEntryListOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._dxgw_publish_status
+
+    @dxgw_publish_status.setter
+    def dxgw_publish_status(self, dxgw_publish_status):
+        """Sets the dxgw_publish_status of this RouteEntryForDescribeRouteEntryListOutput.
+
+
+        :param dxgw_publish_status: The dxgw_publish_status of this RouteEntryForDescribeRouteEntryListOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._dxgw_publish_status = dxgw_publish_status
 
     @property
     def next_hop_id(self):

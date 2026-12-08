@@ -42,7 +42,8 @@ class CreateIpamPoolRequest(object):
         'ipam_pool_name': 'str',
         'ipam_scope_id': 'str',
         'pool_region_id': 'str',
-        'source_ipam_pool_id': 'str'
+        'source_ipam_pool_id': 'str',
+        'tags': 'list[TagForCreateIpamPoolInput]'
     }
 
     attribute_map = {
@@ -55,10 +56,11 @@ class CreateIpamPoolRequest(object):
         'ipam_pool_name': 'IpamPoolName',
         'ipam_scope_id': 'IpamScopeId',
         'pool_region_id': 'PoolRegionId',
-        'source_ipam_pool_id': 'SourceIpamPoolId'
+        'source_ipam_pool_id': 'SourceIpamPoolId',
+        'tags': 'Tags'
     }
 
-    def __init__(self, allocation_default_cidr_mask=None, allocation_max_cidr_mask=None, allocation_min_cidr_mask=None, auto_import=None, description=None, ip_version=None, ipam_pool_name=None, ipam_scope_id=None, pool_region_id=None, source_ipam_pool_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, allocation_default_cidr_mask=None, allocation_max_cidr_mask=None, allocation_min_cidr_mask=None, auto_import=None, description=None, ip_version=None, ipam_pool_name=None, ipam_scope_id=None, pool_region_id=None, source_ipam_pool_id=None, tags=None, _configuration=None):  # noqa: E501
         """CreateIpamPoolRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -74,6 +76,7 @@ class CreateIpamPoolRequest(object):
         self._ipam_scope_id = None
         self._pool_region_id = None
         self._source_ipam_pool_id = None
+        self._tags = None
         self.discriminator = None
 
         if allocation_default_cidr_mask is not None:
@@ -94,6 +97,8 @@ class CreateIpamPoolRequest(object):
             self.pool_region_id = pool_region_id
         if source_ipam_pool_id is not None:
             self.source_ipam_pool_id = source_ipam_pool_id
+        if tags is not None:
+            self.tags = tags
 
     @property
     def allocation_default_cidr_mask(self):
@@ -341,6 +346,27 @@ class CreateIpamPoolRequest(object):
         """
 
         self._source_ipam_pool_id = source_ipam_pool_id
+
+    @property
+    def tags(self):
+        """Gets the tags of this CreateIpamPoolRequest.  # noqa: E501
+
+
+        :return: The tags of this CreateIpamPoolRequest.  # noqa: E501
+        :rtype: list[TagForCreateIpamPoolInput]
+        """
+        return self._tags
+
+    @tags.setter
+    def tags(self, tags):
+        """Sets the tags of this CreateIpamPoolRequest.
+
+
+        :param tags: The tags of this CreateIpamPoolRequest.  # noqa: E501
+        :type: list[TagForCreateIpamPoolInput]
+        """
+
+        self._tags = tags
 
     def to_dict(self):
         """Returns the model properties as a dict"""

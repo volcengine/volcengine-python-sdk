@@ -38,6 +38,7 @@ class DescribeIpamPoolsRequest(object):
         'ipam_pool_name': 'str',
         'ipam_pool_owner_id': 'str',
         'ipam_scope_id': 'str',
+        'is_shared': 'bool',
         'max_results': 'int',
         'next_token': 'str',
         'pool_region_id': 'str',
@@ -52,6 +53,7 @@ class DescribeIpamPoolsRequest(object):
         'ipam_pool_name': 'IpamPoolName',
         'ipam_pool_owner_id': 'IpamPoolOwnerId',
         'ipam_scope_id': 'IpamScopeId',
+        'is_shared': 'IsShared',
         'max_results': 'MaxResults',
         'next_token': 'NextToken',
         'pool_region_id': 'PoolRegionId',
@@ -60,7 +62,7 @@ class DescribeIpamPoolsRequest(object):
         'tag_filters': 'TagFilters'
     }
 
-    def __init__(self, ip_version=None, ipam_pool_ids=None, ipam_pool_name=None, ipam_pool_owner_id=None, ipam_scope_id=None, max_results=None, next_token=None, pool_region_id=None, project_name=None, source_ipam_pool_id=None, tag_filters=None, _configuration=None):  # noqa: E501
+    def __init__(self, ip_version=None, ipam_pool_ids=None, ipam_pool_name=None, ipam_pool_owner_id=None, ipam_scope_id=None, is_shared=None, max_results=None, next_token=None, pool_region_id=None, project_name=None, source_ipam_pool_id=None, tag_filters=None, _configuration=None):  # noqa: E501
         """DescribeIpamPoolsRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -71,6 +73,7 @@ class DescribeIpamPoolsRequest(object):
         self._ipam_pool_name = None
         self._ipam_pool_owner_id = None
         self._ipam_scope_id = None
+        self._is_shared = None
         self._max_results = None
         self._next_token = None
         self._pool_region_id = None
@@ -89,6 +92,8 @@ class DescribeIpamPoolsRequest(object):
             self.ipam_pool_owner_id = ipam_pool_owner_id
         if ipam_scope_id is not None:
             self.ipam_scope_id = ipam_scope_id
+        if is_shared is not None:
+            self.is_shared = is_shared
         if max_results is not None:
             self.max_results = max_results
         if next_token is not None:
@@ -212,6 +217,27 @@ class DescribeIpamPoolsRequest(object):
         """
 
         self._ipam_scope_id = ipam_scope_id
+
+    @property
+    def is_shared(self):
+        """Gets the is_shared of this DescribeIpamPoolsRequest.  # noqa: E501
+
+
+        :return: The is_shared of this DescribeIpamPoolsRequest.  # noqa: E501
+        :rtype: bool
+        """
+        return self._is_shared
+
+    @is_shared.setter
+    def is_shared(self, is_shared):
+        """Sets the is_shared of this DescribeIpamPoolsRequest.
+
+
+        :param is_shared: The is_shared of this DescribeIpamPoolsRequest.  # noqa: E501
+        :type: bool
+        """
+
+        self._is_shared = is_shared
 
     @property
     def max_results(self):

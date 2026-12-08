@@ -34,29 +34,34 @@ class ModifyRouteTableAttributesRequest(object):
     """
     swagger_types = {
         'description': 'str',
+        'enable_propagation': 'bool',
         'route_table_id': 'str',
         'route_table_name': 'str'
     }
 
     attribute_map = {
         'description': 'Description',
+        'enable_propagation': 'EnablePropagation',
         'route_table_id': 'RouteTableId',
         'route_table_name': 'RouteTableName'
     }
 
-    def __init__(self, description=None, route_table_id=None, route_table_name=None, _configuration=None):  # noqa: E501
+    def __init__(self, description=None, enable_propagation=None, route_table_id=None, route_table_name=None, _configuration=None):  # noqa: E501
         """ModifyRouteTableAttributesRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
         self._description = None
+        self._enable_propagation = None
         self._route_table_id = None
         self._route_table_name = None
         self.discriminator = None
 
         if description is not None:
             self.description = description
+        if enable_propagation is not None:
+            self.enable_propagation = enable_propagation
         self.route_table_id = route_table_id
         if route_table_name is not None:
             self.route_table_name = route_table_name
@@ -87,6 +92,27 @@ class ModifyRouteTableAttributesRequest(object):
             raise ValueError("Invalid value for `description`, length must be greater than or equal to `1`")  # noqa: E501
 
         self._description = description
+
+    @property
+    def enable_propagation(self):
+        """Gets the enable_propagation of this ModifyRouteTableAttributesRequest.  # noqa: E501
+
+
+        :return: The enable_propagation of this ModifyRouteTableAttributesRequest.  # noqa: E501
+        :rtype: bool
+        """
+        return self._enable_propagation
+
+    @enable_propagation.setter
+    def enable_propagation(self, enable_propagation):
+        """Sets the enable_propagation of this ModifyRouteTableAttributesRequest.
+
+
+        :param enable_propagation: The enable_propagation of this ModifyRouteTableAttributesRequest.  # noqa: E501
+        :type: bool
+        """
+
+        self._enable_propagation = enable_propagation
 
     @property
     def route_table_id(self):
