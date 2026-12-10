@@ -1,8 +1,0 @@
-{
-  "actions": [
-    "ListPhoneTemplate"
-  ],
-  "description": "ACEP: 修改 ListPhoneTemplate",
-  "modules": "service/ACEP",
-  "type": "feature"
-}
