@@ -1,0 +1,8 @@
+{
+  "actions": [
+    "ListDomain"
+  ],
+  "description": "VOD: 新增 ListDomain",
+  "modules": "service/vod",
+  "type": "feature"
+}
