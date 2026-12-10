@@ -1,0 +1,18 @@
+{
+  "actions": [
+    "CreateCDNRefreshTask",
+    "ListSnapshots",
+    "DeleteVideoClassification",
+    "ListSpace",
+    "UpdateVideoClassification",
+    "CreateVideoClassification",
+    "DescribeVideoStreamOutData",
+    "ListVideoClassifications",
+    "CreateSpace",
+    "UpdateSpace",
+    "CreateCDNPreloadTask"
+  ],
+  "description": "VOD: 新增 CreateSpace, DeleteVideoClassification, ListSpace, UpdateSpace, UpdateVideoClassification, CreateCDNPreloadTask, CreateCDNRefreshTask, CreateVideoClassification, DescribeVideoStreamOutData, ListSnapshots, ListVideoClassifications",
+  "modules": "service/vod",
+  "type": "feature"
+}
