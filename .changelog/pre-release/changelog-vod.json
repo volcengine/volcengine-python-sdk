@@ -1,0 +1,5 @@
+{
+  "description": "VOD: chore changes",
+  "modules": "service/vod",
+  "type": "bugfix"
+}
