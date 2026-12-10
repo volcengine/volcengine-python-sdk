@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "5.0.61",
+  "version": "5.0.63",
   "distribution_prefix": "volcenginesdk-",
   "excluded_modules": {
     "volcenginesdkexamples": "Examples are source documentation, not an installable runtime package."
