@@ -1,0 +1,9 @@
+{
+  "actions": [
+    "ModifyNatProxyAttributes",
+    "EnableNatProxy"
+  ],
+  "description": "NATGATEWAY: 新增 ModifyNatProxyAttributes；修改 EnableNatProxy",
+  "modules": "service/natgateway",
+  "type": "feature"
+}
