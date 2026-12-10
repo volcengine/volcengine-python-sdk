@@ -1,0 +1,15 @@
+{
+  "actions": [
+    "GetMediaList",
+    "GetWorkflowExecutionResult",
+    "ListCdnUsageData",
+    "UpdateMediaStorageClass",
+    "DeleteMediaTosFile",
+    "DescribeVodSpaceEditDetailData",
+    "DescribeVodSpaceWorkflowDetailData",
+    "GetMediaInfos"
+  ],
+  "description": "VOD: 新增 DescribeVodSpaceEditDetailData, DescribeVodSpaceWorkflowDetailData, GetMediaInfos, GetMediaList, GetWorkflowExecutionResult, ListCdnUsageData, UpdateMediaStorageClass, DeleteMediaTosFile",
+  "modules": "service/vod",
+  "type": "feature"
+}
