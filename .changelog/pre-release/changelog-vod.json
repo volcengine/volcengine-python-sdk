@@ -1,0 +1,31 @@
+{
+  "actions": [
+    "CreateProject",
+    "DeleteEditMaterial",
+    "SubmitEditTaskAsync",
+    "GetVcreativeResources",
+    "CreateEditMaterial",
+    "GetDirectEditProgress",
+    "SearchVideo",
+    "GetVideoPlayInfo",
+    "DeleteProject",
+    "DeleteTask",
+    "GetDirectEditResult",
+    "GetURLsByStoreURIs",
+    "SearchEditMaterial",
+    "DescribeProject",
+    "GetVCreativeTaskResult",
+    "SubmitDirectEditTaskAsync",
+    "GetEffectList",
+    "AsyncVCreativeTask",
+    "SearchGlobalProject",
+    "GetTaskList",
+    "MGetMaterial",
+    "SubmitDirectEditTaskSync",
+    "CancelDirectEditTask",
+    "UpdateProject"
+  ],
+  "description": "VOD: 新增 GetVCreativeTaskResult, GetVideoPlayInfo, SubmitDirectEditTaskAsync, CreateProject, DeleteProject, GetEffectList, CancelDirectEditTask, DeleteEditMaterial, DeleteTask, UpdateProject, AsyncVCreativeTask, SearchGlobalProject, SubmitEditTaskAsync, GetDirectEditResult, GetTaskList, GetURLsByStoreURIs, GetVcreativeResources, MGetMaterial, CreateEditMaterial, DescribeProject, GetDirectEditProgress, SearchEditMaterial, SearchVideo, SubmitDirectEditTaskSync",
+  "modules": "service/vod",
+  "type": "feature"
+}
