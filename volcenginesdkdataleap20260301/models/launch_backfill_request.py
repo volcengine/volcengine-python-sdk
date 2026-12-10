@@ -36,11 +36,14 @@ class LaunchBackfillRequest(object):
         'backfill_scope': 'str',
         'end_biz_day': 'str',
         'exclude_self_dependency': 'bool',
+        'look_back_engine_queues': 'list[LookBackEngineQueueForLaunchBackfillInput]',
+        'look_back_queue_mode': 'str',
         'max_parallelism': 'int',
         'message': 'str',
         'project_id': 'int',
         'root_task_ids': 'list[int]',
         'skip_root_check': 'bool',
+        'specify_queue_for_lookback': 'bool',
         'start_biz_day': 'str',
         'trigger_type': 'str'
     }
@@ -49,16 +52,19 @@ class LaunchBackfillRequest(object):
         'backfill_scope': 'BackfillScope',
         'end_biz_day': 'EndBizDay',
         'exclude_self_dependency': 'ExcludeSelfDependency',
+        'look_back_engine_queues': 'LookBackEngineQueues',
+        'look_back_queue_mode': 'LookBackQueueMode',
         'max_parallelism': 'MaxParallelism',
         'message': 'Message',
         'project_id': 'ProjectId',
         'root_task_ids': 'RootTaskIds',
         'skip_root_check': 'SkipRootCheck',
+        'specify_queue_for_lookback': 'SpecifyQueueForLookback',
         'start_biz_day': 'StartBizDay',
         'trigger_type': 'TriggerType'
     }
 
-    def __init__(self, backfill_scope=None, end_biz_day=None, exclude_self_dependency=None, max_parallelism=None, message=None, project_id=None, root_task_ids=None, skip_root_check=None, start_biz_day=None, trigger_type=None, _configuration=None):  # noqa: E501
+    def __init__(self, backfill_scope=None, end_biz_day=None, exclude_self_dependency=None, look_back_engine_queues=None, look_back_queue_mode=None, max_parallelism=None, message=None, project_id=None, root_task_ids=None, skip_root_check=None, specify_queue_for_lookback=None, start_biz_day=None, trigger_type=None, _configuration=None):  # noqa: E501
         """LaunchBackfillRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -67,11 +73,14 @@ class LaunchBackfillRequest(object):
         self._backfill_scope = None
         self._end_biz_day = None
         self._exclude_self_dependency = None
+        self._look_back_engine_queues = None
+        self._look_back_queue_mode = None
         self._max_parallelism = None
         self._message = None
         self._project_id = None
         self._root_task_ids = None
         self._skip_root_check = None
+        self._specify_queue_for_lookback = None
         self._start_biz_day = None
         self._trigger_type = None
         self.discriminator = None
@@ -80,6 +89,10 @@ class LaunchBackfillRequest(object):
         self.end_biz_day = end_biz_day
         if exclude_self_dependency is not None:
             self.exclude_self_dependency = exclude_self_dependency
+        if look_back_engine_queues is not None:
+            self.look_back_engine_queues = look_back_engine_queues
+        if look_back_queue_mode is not None:
+            self.look_back_queue_mode = look_back_queue_mode
         if max_parallelism is not None:
             self.max_parallelism = max_parallelism
         if message is not None:
@@ -89,6 +102,8 @@ class LaunchBackfillRequest(object):
             self.root_task_ids = root_task_ids
         if skip_root_check is not None:
             self.skip_root_check = skip_root_check
+        if specify_queue_for_lookback is not None:
+            self.specify_queue_for_lookback = specify_queue_for_lookback
         self.start_biz_day = start_biz_day
         self.trigger_type = trigger_type
 
@@ -165,6 +180,48 @@ class LaunchBackfillRequest(object):
         """
 
         self._exclude_self_dependency = exclude_self_dependency
+
+    @property
+    def look_back_engine_queues(self):
+        """Gets the look_back_engine_queues of this LaunchBackfillRequest.  # noqa: E501
+
+
+        :return: The look_back_engine_queues of this LaunchBackfillRequest.  # noqa: E501
+        :rtype: list[LookBackEngineQueueForLaunchBackfillInput]
+        """
+        return self._look_back_engine_queues
+
+    @look_back_engine_queues.setter
+    def look_back_engine_queues(self, look_back_engine_queues):
+        """Sets the look_back_engine_queues of this LaunchBackfillRequest.
+
+
+        :param look_back_engine_queues: The look_back_engine_queues of this LaunchBackfillRequest.  # noqa: E501
+        :type: list[LookBackEngineQueueForLaunchBackfillInput]
+        """
+
+        self._look_back_engine_queues = look_back_engine_queues
+
+    @property
+    def look_back_queue_mode(self):
+        """Gets the look_back_queue_mode of this LaunchBackfillRequest.  # noqa: E501
+
+
+        :return: The look_back_queue_mode of this LaunchBackfillRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._look_back_queue_mode
+
+    @look_back_queue_mode.setter
+    def look_back_queue_mode(self, look_back_queue_mode):
+        """Sets the look_back_queue_mode of this LaunchBackfillRequest.
+
+
+        :param look_back_queue_mode: The look_back_queue_mode of this LaunchBackfillRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._look_back_queue_mode = look_back_queue_mode
 
     @property
     def max_parallelism(self):
@@ -272,6 +329,27 @@ class LaunchBackfillRequest(object):
         """
 
         self._skip_root_check = skip_root_check
+
+    @property
+    def specify_queue_for_lookback(self):
+        """Gets the specify_queue_for_lookback of this LaunchBackfillRequest.  # noqa: E501
+
+
+        :return: The specify_queue_for_lookback of this LaunchBackfillRequest.  # noqa: E501
+        :rtype: bool
+        """
+        return self._specify_queue_for_lookback
+
+    @specify_queue_for_lookback.setter
+    def specify_queue_for_lookback(self, specify_queue_for_lookback):
+        """Sets the specify_queue_for_lookback of this LaunchBackfillRequest.
+
+
+        :param specify_queue_for_lookback: The specify_queue_for_lookback of this LaunchBackfillRequest.  # noqa: E501
+        :type: bool
+        """
+
+        self._specify_queue_for_lookback = specify_queue_for_lookback
 
     @property
     def start_biz_day(self):

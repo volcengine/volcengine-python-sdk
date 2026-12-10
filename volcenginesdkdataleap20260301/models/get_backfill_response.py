@@ -33,45 +33,97 @@ class GetBackfillResponse(object):
                             and the value is json key in definition.
     """
     swagger_types = {
-        'result': 'ResultForGetBackfillOutput'
+        'backfill_id': 'int',
+        'backfill_status': 'str',
+        'error_msg': 'str'
     }
 
     attribute_map = {
-        'result': 'Result'
+        'backfill_id': 'BackfillId',
+        'backfill_status': 'BackfillStatus',
+        'error_msg': 'ErrorMsg'
     }
 
-    def __init__(self, result=None, _configuration=None):  # noqa: E501
+    def __init__(self, backfill_id=None, backfill_status=None, error_msg=None, _configuration=None):  # noqa: E501
         """GetBackfillResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
-        self._result = None
+        self._backfill_id = None
+        self._backfill_status = None
+        self._error_msg = None
         self.discriminator = None
 
-        if result is not None:
-            self.result = result
+        if backfill_id is not None:
+            self.backfill_id = backfill_id
+        if backfill_status is not None:
+            self.backfill_status = backfill_status
+        if error_msg is not None:
+            self.error_msg = error_msg
 
     @property
-    def result(self):
-        """Gets the result of this GetBackfillResponse.  # noqa: E501
+    def backfill_id(self):
+        """Gets the backfill_id of this GetBackfillResponse.  # noqa: E501
 
 
-        :return: The result of this GetBackfillResponse.  # noqa: E501
-        :rtype: ResultForGetBackfillOutput
+        :return: The backfill_id of this GetBackfillResponse.  # noqa: E501
+        :rtype: int
         """
-        return self._result
+        return self._backfill_id
 
-    @result.setter
-    def result(self, result):
-        """Sets the result of this GetBackfillResponse.
+    @backfill_id.setter
+    def backfill_id(self, backfill_id):
+        """Sets the backfill_id of this GetBackfillResponse.
 
 
-        :param result: The result of this GetBackfillResponse.  # noqa: E501
-        :type: ResultForGetBackfillOutput
+        :param backfill_id: The backfill_id of this GetBackfillResponse.  # noqa: E501
+        :type: int
         """
 
-        self._result = result
+        self._backfill_id = backfill_id
+
+    @property
+    def backfill_status(self):
+        """Gets the backfill_status of this GetBackfillResponse.  # noqa: E501
+
+
+        :return: The backfill_status of this GetBackfillResponse.  # noqa: E501
+        :rtype: str
+        """
+        return self._backfill_status
+
+    @backfill_status.setter
+    def backfill_status(self, backfill_status):
+        """Sets the backfill_status of this GetBackfillResponse.
+
+
+        :param backfill_status: The backfill_status of this GetBackfillResponse.  # noqa: E501
+        :type: str
+        """
+
+        self._backfill_status = backfill_status
+
+    @property
+    def error_msg(self):
+        """Gets the error_msg of this GetBackfillResponse.  # noqa: E501
+
+
+        :return: The error_msg of this GetBackfillResponse.  # noqa: E501
+        :rtype: str
+        """
+        return self._error_msg
+
+    @error_msg.setter
+    def error_msg(self, error_msg):
+        """Sets the error_msg of this GetBackfillResponse.
+
+
+        :param error_msg: The error_msg of this GetBackfillResponse.  # noqa: E501
+        :type: str
+        """
+
+        self._error_msg = error_msg
 
     def to_dict(self):
         """Returns the model properties as a dict"""
