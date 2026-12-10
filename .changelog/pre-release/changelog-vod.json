@@ -1,0 +1,8 @@
+{
+  "actions": [
+    "AddCallbackSubscription"
+  ],
+  "description": "VOD: 新增 AddCallbackSubscription",
+  "modules": "service/vod",
+  "type": "feature"
+}
