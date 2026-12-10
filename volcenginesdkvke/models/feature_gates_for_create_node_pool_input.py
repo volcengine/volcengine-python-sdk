@@ -33,29 +33,86 @@ class FeatureGatesForCreateNodePoolInput(object):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'cluster_trust_bundle': 'bool',
+        'cluster_trust_bundle_projection': 'bool',
         'in_place_pod_vertical_scaling': 'bool',
+        'pod_certificate_request': 'bool',
         'qo_s_resource_manager': 'bool'
     }
 
     attribute_map = {
+        'cluster_trust_bundle': 'ClusterTrustBundle',
+        'cluster_trust_bundle_projection': 'ClusterTrustBundleProjection',
         'in_place_pod_vertical_scaling': 'InPlacePodVerticalScaling',
+        'pod_certificate_request': 'PodCertificateRequest',
         'qo_s_resource_manager': 'QoSResourceManager'
     }
 
-    def __init__(self, in_place_pod_vertical_scaling=None, qo_s_resource_manager=None, _configuration=None):  # noqa: E501
+    def __init__(self, cluster_trust_bundle=None, cluster_trust_bundle_projection=None, in_place_pod_vertical_scaling=None, pod_certificate_request=None, qo_s_resource_manager=None, _configuration=None):  # noqa: E501
         """FeatureGatesForCreateNodePoolInput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
+        self._cluster_trust_bundle = None
+        self._cluster_trust_bundle_projection = None
         self._in_place_pod_vertical_scaling = None
+        self._pod_certificate_request = None
         self._qo_s_resource_manager = None
         self.discriminator = None
 
+        if cluster_trust_bundle is not None:
+            self.cluster_trust_bundle = cluster_trust_bundle
+        if cluster_trust_bundle_projection is not None:
+            self.cluster_trust_bundle_projection = cluster_trust_bundle_projection
         if in_place_pod_vertical_scaling is not None:
             self.in_place_pod_vertical_scaling = in_place_pod_vertical_scaling
+        if pod_certificate_request is not None:
+            self.pod_certificate_request = pod_certificate_request
         if qo_s_resource_manager is not None:
             self.qo_s_resource_manager = qo_s_resource_manager
+
+    @property
+    def cluster_trust_bundle(self):
+        """Gets the cluster_trust_bundle of this FeatureGatesForCreateNodePoolInput.  # noqa: E501
+
+
+        :return: The cluster_trust_bundle of this FeatureGatesForCreateNodePoolInput.  # noqa: E501
+        :rtype: bool
+        """
+        return self._cluster_trust_bundle
+
+    @cluster_trust_bundle.setter
+    def cluster_trust_bundle(self, cluster_trust_bundle):
+        """Sets the cluster_trust_bundle of this FeatureGatesForCreateNodePoolInput.
+
+
+        :param cluster_trust_bundle: The cluster_trust_bundle of this FeatureGatesForCreateNodePoolInput.  # noqa: E501
+        :type: bool
+        """
+
+        self._cluster_trust_bundle = cluster_trust_bundle
+
+    @property
+    def cluster_trust_bundle_projection(self):
+        """Gets the cluster_trust_bundle_projection of this FeatureGatesForCreateNodePoolInput.  # noqa: E501
+
+
+        :return: The cluster_trust_bundle_projection of this FeatureGatesForCreateNodePoolInput.  # noqa: E501
+        :rtype: bool
+        """
+        return self._cluster_trust_bundle_projection
+
+    @cluster_trust_bundle_projection.setter
+    def cluster_trust_bundle_projection(self, cluster_trust_bundle_projection):
+        """Sets the cluster_trust_bundle_projection of this FeatureGatesForCreateNodePoolInput.
+
+
+        :param cluster_trust_bundle_projection: The cluster_trust_bundle_projection of this FeatureGatesForCreateNodePoolInput.  # noqa: E501
+        :type: bool
+        """
+
+        self._cluster_trust_bundle_projection = cluster_trust_bundle_projection
 
     @property
     def in_place_pod_vertical_scaling(self):
@@ -77,6 +134,27 @@ class FeatureGatesForCreateNodePoolInput(object):
         """
 
         self._in_place_pod_vertical_scaling = in_place_pod_vertical_scaling
+
+    @property
+    def pod_certificate_request(self):
+        """Gets the pod_certificate_request of this FeatureGatesForCreateNodePoolInput.  # noqa: E501
+
+
+        :return: The pod_certificate_request of this FeatureGatesForCreateNodePoolInput.  # noqa: E501
+        :rtype: bool
+        """
+        return self._pod_certificate_request
+
+    @pod_certificate_request.setter
+    def pod_certificate_request(self, pod_certificate_request):
+        """Sets the pod_certificate_request of this FeatureGatesForCreateNodePoolInput.
+
+
+        :param pod_certificate_request: The pod_certificate_request of this FeatureGatesForCreateNodePoolInput.  # noqa: E501
+        :type: bool
+        """
+
+        self._pod_certificate_request = pod_certificate_request
 
     @property
     def qo_s_resource_manager(self):

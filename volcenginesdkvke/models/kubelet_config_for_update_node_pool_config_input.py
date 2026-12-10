@@ -40,10 +40,13 @@ class KubeletConfigForUpdateNodePoolConfigInput(object):
         'feature_gates': 'FeatureGatesForUpdateNodePoolConfigInput',
         'image_gc_high_threshold_percent': 'int',
         'image_gc_low_threshold_percent': 'int',
+        'image_maximum_gc_age': 'str',
+        'image_minimum_gc_age': 'str',
         'kube_api_burst': 'int',
         'kube_api_qps': 'int',
         'kube_reserved': 'list[KubeReservedForUpdateNodePoolConfigInput]',
         'max_pods': 'int',
+        'pod_pids_limit': 'int',
         'registry_burst': 'int',
         'registry_pull_qps': 'int',
         'serialize_image_pulls': 'bool',
@@ -58,12 +61,15 @@ class KubeletConfigForUpdateNodePoolConfigInput(object):
         'eviction_hard': 'EvictionHard',
         'fail_swap_on': 'FailSwapOn',
         'feature_gates': 'FeatureGates',
-        'image_gc_high_threshold_percent': 'ImageGCHighThresholdPercent',
-        'image_gc_low_threshold_percent': 'ImageGCLowThresholdPercent',
+        'image_gc_high_threshold_percent': 'ImageGcHighThresholdPercent',
+        'image_gc_low_threshold_percent': 'ImageGcLowThresholdPercent',
+        'image_maximum_gc_age': 'ImageMaximumGcAge',
+        'image_minimum_gc_age': 'ImageMinimumGcAge',
         'kube_api_burst': 'KubeApiBurst',
         'kube_api_qps': 'KubeApiQps',
         'kube_reserved': 'KubeReserved',
         'max_pods': 'MaxPods',
+        'pod_pids_limit': 'PodPidsLimit',
         'registry_burst': 'RegistryBurst',
         'registry_pull_qps': 'RegistryPullQps',
         'serialize_image_pulls': 'SerializeImagePulls',
@@ -72,7 +78,7 @@ class KubeletConfigForUpdateNodePoolConfigInput(object):
         'topology_manager_scope': 'TopologyManagerScope'
     }
 
-    def __init__(self, cpu_cfs_quota=None, cpu_manager_policy=None, eviction_hard=None, fail_swap_on=None, feature_gates=None, image_gc_high_threshold_percent=None, image_gc_low_threshold_percent=None, kube_api_burst=None, kube_api_qps=None, kube_reserved=None, max_pods=None, registry_burst=None, registry_pull_qps=None, serialize_image_pulls=None, system_reserved=None, topology_manager_policy=None, topology_manager_scope=None, _configuration=None):  # noqa: E501
+    def __init__(self, cpu_cfs_quota=None, cpu_manager_policy=None, eviction_hard=None, fail_swap_on=None, feature_gates=None, image_gc_high_threshold_percent=None, image_gc_low_threshold_percent=None, image_maximum_gc_age=None, image_minimum_gc_age=None, kube_api_burst=None, kube_api_qps=None, kube_reserved=None, max_pods=None, pod_pids_limit=None, registry_burst=None, registry_pull_qps=None, serialize_image_pulls=None, system_reserved=None, topology_manager_policy=None, topology_manager_scope=None, _configuration=None):  # noqa: E501
         """KubeletConfigForUpdateNodePoolConfigInput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -85,10 +91,13 @@ class KubeletConfigForUpdateNodePoolConfigInput(object):
         self._feature_gates = None
         self._image_gc_high_threshold_percent = None
         self._image_gc_low_threshold_percent = None
+        self._image_maximum_gc_age = None
+        self._image_minimum_gc_age = None
         self._kube_api_burst = None
         self._kube_api_qps = None
         self._kube_reserved = None
         self._max_pods = None
+        self._pod_pids_limit = None
         self._registry_burst = None
         self._registry_pull_qps = None
         self._serialize_image_pulls = None
@@ -111,6 +120,10 @@ class KubeletConfigForUpdateNodePoolConfigInput(object):
             self.image_gc_high_threshold_percent = image_gc_high_threshold_percent
         if image_gc_low_threshold_percent is not None:
             self.image_gc_low_threshold_percent = image_gc_low_threshold_percent
+        if image_maximum_gc_age is not None:
+            self.image_maximum_gc_age = image_maximum_gc_age
+        if image_minimum_gc_age is not None:
+            self.image_minimum_gc_age = image_minimum_gc_age
         if kube_api_burst is not None:
             self.kube_api_burst = kube_api_burst
         if kube_api_qps is not None:
@@ -119,6 +132,8 @@ class KubeletConfigForUpdateNodePoolConfigInput(object):
             self.kube_reserved = kube_reserved
         if max_pods is not None:
             self.max_pods = max_pods
+        if pod_pids_limit is not None:
+            self.pod_pids_limit = pod_pids_limit
         if registry_burst is not None:
             self.registry_burst = registry_burst
         if registry_pull_qps is not None:
@@ -287,6 +302,48 @@ class KubeletConfigForUpdateNodePoolConfigInput(object):
         self._image_gc_low_threshold_percent = image_gc_low_threshold_percent
 
     @property
+    def image_maximum_gc_age(self):
+        """Gets the image_maximum_gc_age of this KubeletConfigForUpdateNodePoolConfigInput.  # noqa: E501
+
+
+        :return: The image_maximum_gc_age of this KubeletConfigForUpdateNodePoolConfigInput.  # noqa: E501
+        :rtype: str
+        """
+        return self._image_maximum_gc_age
+
+    @image_maximum_gc_age.setter
+    def image_maximum_gc_age(self, image_maximum_gc_age):
+        """Sets the image_maximum_gc_age of this KubeletConfigForUpdateNodePoolConfigInput.
+
+
+        :param image_maximum_gc_age: The image_maximum_gc_age of this KubeletConfigForUpdateNodePoolConfigInput.  # noqa: E501
+        :type: str
+        """
+
+        self._image_maximum_gc_age = image_maximum_gc_age
+
+    @property
+    def image_minimum_gc_age(self):
+        """Gets the image_minimum_gc_age of this KubeletConfigForUpdateNodePoolConfigInput.  # noqa: E501
+
+
+        :return: The image_minimum_gc_age of this KubeletConfigForUpdateNodePoolConfigInput.  # noqa: E501
+        :rtype: str
+        """
+        return self._image_minimum_gc_age
+
+    @image_minimum_gc_age.setter
+    def image_minimum_gc_age(self, image_minimum_gc_age):
+        """Sets the image_minimum_gc_age of this KubeletConfigForUpdateNodePoolConfigInput.
+
+
+        :param image_minimum_gc_age: The image_minimum_gc_age of this KubeletConfigForUpdateNodePoolConfigInput.  # noqa: E501
+        :type: str
+        """
+
+        self._image_minimum_gc_age = image_minimum_gc_age
+
+    @property
     def kube_api_burst(self):
         """Gets the kube_api_burst of this KubeletConfigForUpdateNodePoolConfigInput.  # noqa: E501
 
@@ -369,6 +426,27 @@ class KubeletConfigForUpdateNodePoolConfigInput(object):
         """
 
         self._max_pods = max_pods
+
+    @property
+    def pod_pids_limit(self):
+        """Gets the pod_pids_limit of this KubeletConfigForUpdateNodePoolConfigInput.  # noqa: E501
+
+
+        :return: The pod_pids_limit of this KubeletConfigForUpdateNodePoolConfigInput.  # noqa: E501
+        :rtype: int
+        """
+        return self._pod_pids_limit
+
+    @pod_pids_limit.setter
+    def pod_pids_limit(self, pod_pids_limit):
+        """Sets the pod_pids_limit of this KubeletConfigForUpdateNodePoolConfigInput.
+
+
+        :param pod_pids_limit: The pod_pids_limit of this KubeletConfigForUpdateNodePoolConfigInput.  # noqa: E501
+        :type: int
+        """
+
+        self._pod_pids_limit = pod_pids_limit
 
     @property
     def registry_burst(self):

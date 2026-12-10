@@ -36,17 +36,19 @@ class CreateIpamScopeRequest(object):
         'description': 'str',
         'ipam_id': 'str',
         'ipam_scope_name': 'str',
-        'ipam_scope_type': 'str'
+        'ipam_scope_type': 'str',
+        'tags': 'list[TagForCreateIpamScopeInput]'
     }
 
     attribute_map = {
         'description': 'Description',
         'ipam_id': 'IpamId',
         'ipam_scope_name': 'IpamScopeName',
-        'ipam_scope_type': 'IpamScopeType'
+        'ipam_scope_type': 'IpamScopeType',
+        'tags': 'Tags'
     }
 
-    def __init__(self, description=None, ipam_id=None, ipam_scope_name=None, ipam_scope_type=None, _configuration=None):  # noqa: E501
+    def __init__(self, description=None, ipam_id=None, ipam_scope_name=None, ipam_scope_type=None, tags=None, _configuration=None):  # noqa: E501
         """CreateIpamScopeRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -56,6 +58,7 @@ class CreateIpamScopeRequest(object):
         self._ipam_id = None
         self._ipam_scope_name = None
         self._ipam_scope_type = None
+        self._tags = None
         self.discriminator = None
 
         if description is not None:
@@ -65,6 +68,8 @@ class CreateIpamScopeRequest(object):
             self.ipam_scope_name = ipam_scope_name
         if ipam_scope_type is not None:
             self.ipam_scope_type = ipam_scope_type
+        if tags is not None:
+            self.tags = tags
 
     @property
     def description(self):
@@ -166,6 +171,27 @@ class CreateIpamScopeRequest(object):
         """
 
         self._ipam_scope_type = ipam_scope_type
+
+    @property
+    def tags(self):
+        """Gets the tags of this CreateIpamScopeRequest.  # noqa: E501
+
+
+        :return: The tags of this CreateIpamScopeRequest.  # noqa: E501
+        :rtype: list[TagForCreateIpamScopeInput]
+        """
+        return self._tags
+
+    @tags.setter
+    def tags(self, tags):
+        """Sets the tags of this CreateIpamScopeRequest.
+
+
+        :param tags: The tags of this CreateIpamScopeRequest.  # noqa: E501
+        :type: list[TagForCreateIpamScopeInput]
+        """
+
+        self._tags = tags
 
     def to_dict(self):
         """Returns the model properties as a dict"""

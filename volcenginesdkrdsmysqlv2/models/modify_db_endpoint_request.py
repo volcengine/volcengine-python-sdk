@@ -36,6 +36,7 @@ class ModifyDBEndpointRequest(object):
         'auto_add_new_nodes': 'bool',
         'connect_all_slave_nodes': 'bool',
         'connection_pool_type': 'str',
+        'consistent_read_config': 'ConsistentReadConfigForModifyDBEndpointInput',
         'custom_route_strategy': 'CustomRouteStrategyForModifyDBEndpointInput',
         'description': 'str',
         'enable_connection_persistent': 'bool',
@@ -60,6 +61,7 @@ class ModifyDBEndpointRequest(object):
         'auto_add_new_nodes': 'AutoAddNewNodes',
         'connect_all_slave_nodes': 'ConnectAllSlaveNodes',
         'connection_pool_type': 'ConnectionPoolType',
+        'consistent_read_config': 'ConsistentReadConfig',
         'custom_route_strategy': 'CustomRouteStrategy',
         'description': 'Description',
         'enable_connection_persistent': 'EnableConnectionPersistent',
@@ -80,7 +82,7 @@ class ModifyDBEndpointRequest(object):
         'read_write_spliting': 'ReadWriteSpliting'
     }
 
-    def __init__(self, auto_add_new_nodes=None, connect_all_slave_nodes=None, connection_pool_type=None, custom_route_strategy=None, description=None, enable_connection_persistent=None, endpoint_id=None, endpoint_name=None, idle_connection_reclaim=None, implicit_trans_split=None, instance_id=None, master_node_routing=None, master_protector_timeout=None, multi_statements_mode=None, nodes=None, overload_protection=None, read_only_node_distribution_type=None, read_only_node_max_delay_time=None, read_only_node_weight=None, read_write_mode=None, read_write_spliting=None, _configuration=None):  # noqa: E501
+    def __init__(self, auto_add_new_nodes=None, connect_all_slave_nodes=None, connection_pool_type=None, consistent_read_config=None, custom_route_strategy=None, description=None, enable_connection_persistent=None, endpoint_id=None, endpoint_name=None, idle_connection_reclaim=None, implicit_trans_split=None, instance_id=None, master_node_routing=None, master_protector_timeout=None, multi_statements_mode=None, nodes=None, overload_protection=None, read_only_node_distribution_type=None, read_only_node_max_delay_time=None, read_only_node_weight=None, read_write_mode=None, read_write_spliting=None, _configuration=None):  # noqa: E501
         """ModifyDBEndpointRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -89,6 +91,7 @@ class ModifyDBEndpointRequest(object):
         self._auto_add_new_nodes = None
         self._connect_all_slave_nodes = None
         self._connection_pool_type = None
+        self._consistent_read_config = None
         self._custom_route_strategy = None
         self._description = None
         self._enable_connection_persistent = None
@@ -115,6 +118,8 @@ class ModifyDBEndpointRequest(object):
             self.connect_all_slave_nodes = connect_all_slave_nodes
         if connection_pool_type is not None:
             self.connection_pool_type = connection_pool_type
+        if consistent_read_config is not None:
+            self.consistent_read_config = consistent_read_config
         if custom_route_strategy is not None:
             self.custom_route_strategy = custom_route_strategy
         if description is not None:
@@ -212,6 +217,27 @@ class ModifyDBEndpointRequest(object):
         """
 
         self._connection_pool_type = connection_pool_type
+
+    @property
+    def consistent_read_config(self):
+        """Gets the consistent_read_config of this ModifyDBEndpointRequest.  # noqa: E501
+
+
+        :return: The consistent_read_config of this ModifyDBEndpointRequest.  # noqa: E501
+        :rtype: ConsistentReadConfigForModifyDBEndpointInput
+        """
+        return self._consistent_read_config
+
+    @consistent_read_config.setter
+    def consistent_read_config(self, consistent_read_config):
+        """Sets the consistent_read_config of this ModifyDBEndpointRequest.
+
+
+        :param consistent_read_config: The consistent_read_config of this ModifyDBEndpointRequest.  # noqa: E501
+        :type: ConsistentReadConfigForModifyDBEndpointInput
+        """
+
+        self._consistent_read_config = consistent_read_config
 
     @property
     def custom_route_strategy(self):

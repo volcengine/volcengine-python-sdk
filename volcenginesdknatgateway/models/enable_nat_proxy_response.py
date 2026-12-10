@@ -33,24 +33,50 @@ class EnableNatProxyResponse(object):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'proxy_rule_id': 'str',
         'request_id': 'str'
     }
 
     attribute_map = {
+        'proxy_rule_id': 'ProxyRuleId',
         'request_id': 'RequestId'
     }
 
-    def __init__(self, request_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, proxy_rule_id=None, request_id=None, _configuration=None):  # noqa: E501
         """EnableNatProxyResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
+        self._proxy_rule_id = None
         self._request_id = None
         self.discriminator = None
 
+        if proxy_rule_id is not None:
+            self.proxy_rule_id = proxy_rule_id
         if request_id is not None:
             self.request_id = request_id
+
+    @property
+    def proxy_rule_id(self):
+        """Gets the proxy_rule_id of this EnableNatProxyResponse.  # noqa: E501
+
+
+        :return: The proxy_rule_id of this EnableNatProxyResponse.  # noqa: E501
+        :rtype: str
+        """
+        return self._proxy_rule_id
+
+    @proxy_rule_id.setter
+    def proxy_rule_id(self, proxy_rule_id):
+        """Sets the proxy_rule_id of this EnableNatProxyResponse.
+
+
+        :param proxy_rule_id: The proxy_rule_id of this EnableNatProxyResponse.  # noqa: E501
+        :type: str
+        """
+
+        self._proxy_rule_id = proxy_rule_id
 
     @property
     def request_id(self):

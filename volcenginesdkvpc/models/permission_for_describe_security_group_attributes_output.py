@@ -39,6 +39,7 @@ class PermissionForDescribeSecurityGroupAttributesOutput(object):
         'direction': 'str',
         'policy': 'str',
         'port_end': 'int',
+        'port_range_list': 'PortRangeListForDescribeSecurityGroupAttributesOutput',
         'port_start': 'int',
         'prefix_list_cidrs': 'list[str]',
         'prefix_list_id': 'str',
@@ -56,6 +57,7 @@ class PermissionForDescribeSecurityGroupAttributesOutput(object):
         'direction': 'Direction',
         'policy': 'Policy',
         'port_end': 'PortEnd',
+        'port_range_list': 'PortRangeList',
         'port_start': 'PortStart',
         'prefix_list_cidrs': 'PrefixListCidrs',
         'prefix_list_id': 'PrefixListId',
@@ -66,7 +68,7 @@ class PermissionForDescribeSecurityGroupAttributesOutput(object):
         'update_time': 'UpdateTime'
     }
 
-    def __init__(self, cidr_ip=None, creation_time=None, description=None, direction=None, policy=None, port_end=None, port_start=None, prefix_list_cidrs=None, prefix_list_id=None, priority=None, protocol=None, security_group_rule_id=None, source_group_id=None, update_time=None, _configuration=None):  # noqa: E501
+    def __init__(self, cidr_ip=None, creation_time=None, description=None, direction=None, policy=None, port_end=None, port_range_list=None, port_start=None, prefix_list_cidrs=None, prefix_list_id=None, priority=None, protocol=None, security_group_rule_id=None, source_group_id=None, update_time=None, _configuration=None):  # noqa: E501
         """PermissionForDescribeSecurityGroupAttributesOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -78,6 +80,7 @@ class PermissionForDescribeSecurityGroupAttributesOutput(object):
         self._direction = None
         self._policy = None
         self._port_end = None
+        self._port_range_list = None
         self._port_start = None
         self._prefix_list_cidrs = None
         self._prefix_list_id = None
@@ -100,6 +103,8 @@ class PermissionForDescribeSecurityGroupAttributesOutput(object):
             self.policy = policy
         if port_end is not None:
             self.port_end = port_end
+        if port_range_list is not None:
+            self.port_range_list = port_range_list
         if port_start is not None:
             self.port_start = port_start
         if prefix_list_cidrs is not None:
@@ -242,6 +247,27 @@ class PermissionForDescribeSecurityGroupAttributesOutput(object):
         """
 
         self._port_end = port_end
+
+    @property
+    def port_range_list(self):
+        """Gets the port_range_list of this PermissionForDescribeSecurityGroupAttributesOutput.  # noqa: E501
+
+
+        :return: The port_range_list of this PermissionForDescribeSecurityGroupAttributesOutput.  # noqa: E501
+        :rtype: PortRangeListForDescribeSecurityGroupAttributesOutput
+        """
+        return self._port_range_list
+
+    @port_range_list.setter
+    def port_range_list(self, port_range_list):
+        """Sets the port_range_list of this PermissionForDescribeSecurityGroupAttributesOutput.
+
+
+        :param port_range_list: The port_range_list of this PermissionForDescribeSecurityGroupAttributesOutput.  # noqa: E501
+        :type: PortRangeListForDescribeSecurityGroupAttributesOutput
+        """
+
+        self._port_range_list = port_range_list
 
     @property
     def port_start(self):

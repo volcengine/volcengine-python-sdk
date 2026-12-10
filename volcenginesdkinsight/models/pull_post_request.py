@@ -35,6 +35,7 @@ class PullPostRequest(object):
     swagger_types = {
         'end_time': 'str',
         'page_token': 'str',
+        'select_full_data': 'bool',
         'size': 'int',
         'start_time': 'str',
         'task_id': 'int'
@@ -43,12 +44,13 @@ class PullPostRequest(object):
     attribute_map = {
         'end_time': 'EndTime',
         'page_token': 'PageToken',
+        'select_full_data': 'SelectFullData',
         'size': 'Size',
         'start_time': 'StartTime',
         'task_id': 'TaskID'
     }
 
-    def __init__(self, end_time=None, page_token=None, size=None, start_time=None, task_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, end_time=None, page_token=None, select_full_data=None, size=None, start_time=None, task_id=None, _configuration=None):  # noqa: E501
         """PullPostRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -56,6 +58,7 @@ class PullPostRequest(object):
 
         self._end_time = None
         self._page_token = None
+        self._select_full_data = None
         self._size = None
         self._start_time = None
         self._task_id = None
@@ -65,6 +68,8 @@ class PullPostRequest(object):
             self.end_time = end_time
         if page_token is not None:
             self.page_token = page_token
+        if select_full_data is not None:
+            self.select_full_data = select_full_data
         if size is not None:
             self.size = size
         if start_time is not None:
@@ -112,6 +117,27 @@ class PullPostRequest(object):
         """
 
         self._page_token = page_token
+
+    @property
+    def select_full_data(self):
+        """Gets the select_full_data of this PullPostRequest.  # noqa: E501
+
+
+        :return: The select_full_data of this PullPostRequest.  # noqa: E501
+        :rtype: bool
+        """
+        return self._select_full_data
+
+    @select_full_data.setter
+    def select_full_data(self, select_full_data):
+        """Sets the select_full_data of this PullPostRequest.
+
+
+        :param select_full_data: The select_full_data of this PullPostRequest.  # noqa: E501
+        :type: bool
+        """
+
+        self._select_full_data = select_full_data
 
     @property
     def size(self):

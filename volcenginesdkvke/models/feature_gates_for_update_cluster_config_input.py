@@ -33,39 +33,137 @@ class FeatureGatesForUpdateClusterConfigInput(object):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'cluster_trust_bundle': 'bool',
+        'cluster_trust_bundle_projection': 'bool',
+        'image_volume': 'bool',
         'in_place_pod_vertical_scaling': 'bool',
         'max_unavailable_stateful_set': 'bool',
+        'pod_certificate_request': 'bool',
+        'server_side_apply': 'bool',
         'sidecar_containers': 'bool',
-        'stateful_set_auto_delete_pvc': 'bool'
+        'sidecar_set_serverless_pod': 'bool',
+        'stateful_set_auto_delete_pvc': 'bool',
+        'ttl_after_finished': 'bool'
     }
 
     attribute_map = {
+        'cluster_trust_bundle': 'ClusterTrustBundle',
+        'cluster_trust_bundle_projection': 'ClusterTrustBundleProjection',
+        'image_volume': 'ImageVolume',
         'in_place_pod_vertical_scaling': 'InPlacePodVerticalScaling',
         'max_unavailable_stateful_set': 'MaxUnavailableStatefulSet',
+        'pod_certificate_request': 'PodCertificateRequest',
+        'server_side_apply': 'ServerSideApply',
         'sidecar_containers': 'SidecarContainers',
-        'stateful_set_auto_delete_pvc': 'StatefulSetAutoDeletePVC'
+        'sidecar_set_serverless_pod': 'SidecarSetServerlessPod',
+        'stateful_set_auto_delete_pvc': 'StatefulSetAutoDeletePVC',
+        'ttl_after_finished': 'TTLAfterFinished'
     }
 
-    def __init__(self, in_place_pod_vertical_scaling=None, max_unavailable_stateful_set=None, sidecar_containers=None, stateful_set_auto_delete_pvc=None, _configuration=None):  # noqa: E501
+    def __init__(self, cluster_trust_bundle=None, cluster_trust_bundle_projection=None, image_volume=None, in_place_pod_vertical_scaling=None, max_unavailable_stateful_set=None, pod_certificate_request=None, server_side_apply=None, sidecar_containers=None, sidecar_set_serverless_pod=None, stateful_set_auto_delete_pvc=None, ttl_after_finished=None, _configuration=None):  # noqa: E501
         """FeatureGatesForUpdateClusterConfigInput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
+        self._cluster_trust_bundle = None
+        self._cluster_trust_bundle_projection = None
+        self._image_volume = None
         self._in_place_pod_vertical_scaling = None
         self._max_unavailable_stateful_set = None
+        self._pod_certificate_request = None
+        self._server_side_apply = None
         self._sidecar_containers = None
+        self._sidecar_set_serverless_pod = None
         self._stateful_set_auto_delete_pvc = None
+        self._ttl_after_finished = None
         self.discriminator = None
 
+        if cluster_trust_bundle is not None:
+            self.cluster_trust_bundle = cluster_trust_bundle
+        if cluster_trust_bundle_projection is not None:
+            self.cluster_trust_bundle_projection = cluster_trust_bundle_projection
+        if image_volume is not None:
+            self.image_volume = image_volume
         if in_place_pod_vertical_scaling is not None:
             self.in_place_pod_vertical_scaling = in_place_pod_vertical_scaling
         if max_unavailable_stateful_set is not None:
             self.max_unavailable_stateful_set = max_unavailable_stateful_set
+        if pod_certificate_request is not None:
+            self.pod_certificate_request = pod_certificate_request
+        if server_side_apply is not None:
+            self.server_side_apply = server_side_apply
         if sidecar_containers is not None:
             self.sidecar_containers = sidecar_containers
+        if sidecar_set_serverless_pod is not None:
+            self.sidecar_set_serverless_pod = sidecar_set_serverless_pod
         if stateful_set_auto_delete_pvc is not None:
             self.stateful_set_auto_delete_pvc = stateful_set_auto_delete_pvc
+        if ttl_after_finished is not None:
+            self.ttl_after_finished = ttl_after_finished
+
+    @property
+    def cluster_trust_bundle(self):
+        """Gets the cluster_trust_bundle of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+
+
+        :return: The cluster_trust_bundle of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+        :rtype: bool
+        """
+        return self._cluster_trust_bundle
+
+    @cluster_trust_bundle.setter
+    def cluster_trust_bundle(self, cluster_trust_bundle):
+        """Sets the cluster_trust_bundle of this FeatureGatesForUpdateClusterConfigInput.
+
+
+        :param cluster_trust_bundle: The cluster_trust_bundle of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+        :type: bool
+        """
+
+        self._cluster_trust_bundle = cluster_trust_bundle
+
+    @property
+    def cluster_trust_bundle_projection(self):
+        """Gets the cluster_trust_bundle_projection of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+
+
+        :return: The cluster_trust_bundle_projection of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+        :rtype: bool
+        """
+        return self._cluster_trust_bundle_projection
+
+    @cluster_trust_bundle_projection.setter
+    def cluster_trust_bundle_projection(self, cluster_trust_bundle_projection):
+        """Sets the cluster_trust_bundle_projection of this FeatureGatesForUpdateClusterConfigInput.
+
+
+        :param cluster_trust_bundle_projection: The cluster_trust_bundle_projection of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+        :type: bool
+        """
+
+        self._cluster_trust_bundle_projection = cluster_trust_bundle_projection
+
+    @property
+    def image_volume(self):
+        """Gets the image_volume of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+
+
+        :return: The image_volume of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+        :rtype: bool
+        """
+        return self._image_volume
+
+    @image_volume.setter
+    def image_volume(self, image_volume):
+        """Sets the image_volume of this FeatureGatesForUpdateClusterConfigInput.
+
+
+        :param image_volume: The image_volume of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+        :type: bool
+        """
+
+        self._image_volume = image_volume
 
     @property
     def in_place_pod_vertical_scaling(self):
@@ -110,6 +208,48 @@ class FeatureGatesForUpdateClusterConfigInput(object):
         self._max_unavailable_stateful_set = max_unavailable_stateful_set
 
     @property
+    def pod_certificate_request(self):
+        """Gets the pod_certificate_request of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+
+
+        :return: The pod_certificate_request of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+        :rtype: bool
+        """
+        return self._pod_certificate_request
+
+    @pod_certificate_request.setter
+    def pod_certificate_request(self, pod_certificate_request):
+        """Sets the pod_certificate_request of this FeatureGatesForUpdateClusterConfigInput.
+
+
+        :param pod_certificate_request: The pod_certificate_request of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+        :type: bool
+        """
+
+        self._pod_certificate_request = pod_certificate_request
+
+    @property
+    def server_side_apply(self):
+        """Gets the server_side_apply of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+
+
+        :return: The server_side_apply of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+        :rtype: bool
+        """
+        return self._server_side_apply
+
+    @server_side_apply.setter
+    def server_side_apply(self, server_side_apply):
+        """Sets the server_side_apply of this FeatureGatesForUpdateClusterConfigInput.
+
+
+        :param server_side_apply: The server_side_apply of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+        :type: bool
+        """
+
+        self._server_side_apply = server_side_apply
+
+    @property
     def sidecar_containers(self):
         """Gets the sidecar_containers of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
 
@@ -131,6 +271,27 @@ class FeatureGatesForUpdateClusterConfigInput(object):
         self._sidecar_containers = sidecar_containers
 
     @property
+    def sidecar_set_serverless_pod(self):
+        """Gets the sidecar_set_serverless_pod of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+
+
+        :return: The sidecar_set_serverless_pod of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+        :rtype: bool
+        """
+        return self._sidecar_set_serverless_pod
+
+    @sidecar_set_serverless_pod.setter
+    def sidecar_set_serverless_pod(self, sidecar_set_serverless_pod):
+        """Sets the sidecar_set_serverless_pod of this FeatureGatesForUpdateClusterConfigInput.
+
+
+        :param sidecar_set_serverless_pod: The sidecar_set_serverless_pod of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+        :type: bool
+        """
+
+        self._sidecar_set_serverless_pod = sidecar_set_serverless_pod
+
+    @property
     def stateful_set_auto_delete_pvc(self):
         """Gets the stateful_set_auto_delete_pvc of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
 
@@ -150,6 +311,27 @@ class FeatureGatesForUpdateClusterConfigInput(object):
         """
 
         self._stateful_set_auto_delete_pvc = stateful_set_auto_delete_pvc
+
+    @property
+    def ttl_after_finished(self):
+        """Gets the ttl_after_finished of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+
+
+        :return: The ttl_after_finished of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+        :rtype: bool
+        """
+        return self._ttl_after_finished
+
+    @ttl_after_finished.setter
+    def ttl_after_finished(self, ttl_after_finished):
+        """Sets the ttl_after_finished of this FeatureGatesForUpdateClusterConfigInput.
+
+
+        :param ttl_after_finished: The ttl_after_finished of this FeatureGatesForUpdateClusterConfigInput.  # noqa: E501
+        :type: bool
+        """
+
+        self._ttl_after_finished = ttl_after_finished
 
     def to_dict(self):
         """Returns the model properties as a dict"""

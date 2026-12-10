@@ -49,6 +49,7 @@ class CreateDBInstanceRequest(object):
         'lower_case_table_names': 'str',
         'maintenance_window': 'MaintenanceWindowForCreateDBInstanceInput',
         'node_info': 'list[NodeInfoForCreateDBInstanceInput]',
+        'password_policy': 'PasswordPolicyForCreateDBInstanceInput',
         'port': 'int',
         'private_ip_address': 'str',
         'project_name': 'str',
@@ -78,6 +79,7 @@ class CreateDBInstanceRequest(object):
         'lower_case_table_names': 'LowerCaseTableNames',
         'maintenance_window': 'MaintenanceWindow',
         'node_info': 'NodeInfo',
+        'password_policy': 'PasswordPolicy',
         'port': 'Port',
         'private_ip_address': 'PrivateIpAddress',
         'project_name': 'ProjectName',
@@ -90,7 +92,7 @@ class CreateDBInstanceRequest(object):
         'vpc_id': 'VpcId'
     }
 
-    def __init__(self, allow_list_ids=None, auto_storage_scaling_config=None, auto_upgrade_minor_version=None, charge_info=None, db_engine_version=None, db_param_group_id=None, db_time_zone=None, deletion_protection=None, enable_external_replication=None, engine_type=None, instance_name=None, instance_tags=None, instance_type=None, lower_case_table_names=None, maintenance_window=None, node_info=None, port=None, private_ip_address=None, project_name=None, proxy_node_custom=None, storage_space=None, storage_type=None, subnet_id=None, super_account_name=None, super_account_password=None, vpc_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, allow_list_ids=None, auto_storage_scaling_config=None, auto_upgrade_minor_version=None, charge_info=None, db_engine_version=None, db_param_group_id=None, db_time_zone=None, deletion_protection=None, enable_external_replication=None, engine_type=None, instance_name=None, instance_tags=None, instance_type=None, lower_case_table_names=None, maintenance_window=None, node_info=None, password_policy=None, port=None, private_ip_address=None, project_name=None, proxy_node_custom=None, storage_space=None, storage_type=None, subnet_id=None, super_account_name=None, super_account_password=None, vpc_id=None, _configuration=None):  # noqa: E501
         """CreateDBInstanceRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -112,6 +114,7 @@ class CreateDBInstanceRequest(object):
         self._lower_case_table_names = None
         self._maintenance_window = None
         self._node_info = None
+        self._password_policy = None
         self._port = None
         self._private_ip_address = None
         self._project_name = None
@@ -155,6 +158,8 @@ class CreateDBInstanceRequest(object):
             self.maintenance_window = maintenance_window
         if node_info is not None:
             self.node_info = node_info
+        if password_policy is not None:
+            self.password_policy = password_policy
         if port is not None:
             self.port = port
         if private_ip_address is not None:
@@ -509,6 +514,27 @@ class CreateDBInstanceRequest(object):
         """
 
         self._node_info = node_info
+
+    @property
+    def password_policy(self):
+        """Gets the password_policy of this CreateDBInstanceRequest.  # noqa: E501
+
+
+        :return: The password_policy of this CreateDBInstanceRequest.  # noqa: E501
+        :rtype: PasswordPolicyForCreateDBInstanceInput
+        """
+        return self._password_policy
+
+    @password_policy.setter
+    def password_policy(self, password_policy):
+        """Sets the password_policy of this CreateDBInstanceRequest.
+
+
+        :param password_policy: The password_policy of this CreateDBInstanceRequest.  # noqa: E501
+        :type: PasswordPolicyForCreateDBInstanceInput
+        """
+
+        self._password_policy = password_policy
 
     @property
     def port(self):
