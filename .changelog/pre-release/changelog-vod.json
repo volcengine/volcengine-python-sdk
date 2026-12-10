@@ -1,0 +1,9 @@
+{
+  "actions": [
+    "CreateDomain",
+    "UpdateDomainExpire"
+  ],
+  "description": "VOD: 新增 CreateDomain, UpdateDomainExpire",
+  "modules": "service/vod",
+  "type": "feature"
+}
