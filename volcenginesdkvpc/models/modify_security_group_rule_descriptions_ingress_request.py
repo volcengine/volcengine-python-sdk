@@ -37,6 +37,7 @@ class ModifySecurityGroupRuleDescriptionsIngressRequest(object):
         'description': 'str',
         'policy': 'str',
         'port_end': 'int',
+        'port_range_list_id': 'str',
         'port_start': 'int',
         'prefix_list_id': 'str',
         'priority': 'int',
@@ -50,6 +51,7 @@ class ModifySecurityGroupRuleDescriptionsIngressRequest(object):
         'description': 'Description',
         'policy': 'Policy',
         'port_end': 'PortEnd',
+        'port_range_list_id': 'PortRangeListId',
         'port_start': 'PortStart',
         'prefix_list_id': 'PrefixListId',
         'priority': 'Priority',
@@ -58,7 +60,7 @@ class ModifySecurityGroupRuleDescriptionsIngressRequest(object):
         'source_group_id': 'SourceGroupId'
     }
 
-    def __init__(self, cidr_ip=None, description=None, policy=None, port_end=None, port_start=None, prefix_list_id=None, priority=None, protocol=None, security_group_id=None, source_group_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, cidr_ip=None, description=None, policy=None, port_end=None, port_range_list_id=None, port_start=None, prefix_list_id=None, priority=None, protocol=None, security_group_id=None, source_group_id=None, _configuration=None):  # noqa: E501
         """ModifySecurityGroupRuleDescriptionsIngressRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -68,6 +70,7 @@ class ModifySecurityGroupRuleDescriptionsIngressRequest(object):
         self._description = None
         self._policy = None
         self._port_end = None
+        self._port_range_list_id = None
         self._port_start = None
         self._prefix_list_id = None
         self._priority = None
@@ -82,8 +85,12 @@ class ModifySecurityGroupRuleDescriptionsIngressRequest(object):
             self.description = description
         if policy is not None:
             self.policy = policy
-        self.port_end = port_end
-        self.port_start = port_start
+        if port_end is not None:
+            self.port_end = port_end
+        if port_range_list_id is not None:
+            self.port_range_list_id = port_range_list_id
+        if port_start is not None:
+            self.port_start = port_start
         if prefix_list_id is not None:
             self.prefix_list_id = prefix_list_id
         if priority is not None:
@@ -174,10 +181,29 @@ class ModifySecurityGroupRuleDescriptionsIngressRequest(object):
         :param port_end: The port_end of this ModifySecurityGroupRuleDescriptionsIngressRequest.  # noqa: E501
         :type: int
         """
-        if self._configuration.client_side_validation and port_end is None:
-            raise ValueError("Invalid value for `port_end`, must not be `None`")  # noqa: E501
 
         self._port_end = port_end
+
+    @property
+    def port_range_list_id(self):
+        """Gets the port_range_list_id of this ModifySecurityGroupRuleDescriptionsIngressRequest.  # noqa: E501
+
+
+        :return: The port_range_list_id of this ModifySecurityGroupRuleDescriptionsIngressRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._port_range_list_id
+
+    @port_range_list_id.setter
+    def port_range_list_id(self, port_range_list_id):
+        """Sets the port_range_list_id of this ModifySecurityGroupRuleDescriptionsIngressRequest.
+
+
+        :param port_range_list_id: The port_range_list_id of this ModifySecurityGroupRuleDescriptionsIngressRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._port_range_list_id = port_range_list_id
 
     @property
     def port_start(self):
@@ -197,8 +223,6 @@ class ModifySecurityGroupRuleDescriptionsIngressRequest(object):
         :param port_start: The port_start of this ModifySecurityGroupRuleDescriptionsIngressRequest.  # noqa: E501
         :type: int
         """
-        if self._configuration.client_side_validation and port_start is None:
-            raise ValueError("Invalid value for `port_start`, must not be `None`")  # noqa: E501
 
         self._port_start = port_start
 
