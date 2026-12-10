@@ -33,24 +33,50 @@ class DescribeNatProxyRulesResponse(object):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'nat_proxy_rules': 'list[NatProxyRuleForDescribeNatProxyRulesOutput]',
         'request_id': 'str'
     }
 
     attribute_map = {
+        'nat_proxy_rules': 'NatProxyRules',
         'request_id': 'RequestId'
     }
 
-    def __init__(self, request_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, nat_proxy_rules=None, request_id=None, _configuration=None):  # noqa: E501
         """DescribeNatProxyRulesResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
+        self._nat_proxy_rules = None
         self._request_id = None
         self.discriminator = None
 
+        if nat_proxy_rules is not None:
+            self.nat_proxy_rules = nat_proxy_rules
         if request_id is not None:
             self.request_id = request_id
+
+    @property
+    def nat_proxy_rules(self):
+        """Gets the nat_proxy_rules of this DescribeNatProxyRulesResponse.  # noqa: E501
+
+
+        :return: The nat_proxy_rules of this DescribeNatProxyRulesResponse.  # noqa: E501
+        :rtype: list[NatProxyRuleForDescribeNatProxyRulesOutput]
+        """
+        return self._nat_proxy_rules
+
+    @nat_proxy_rules.setter
+    def nat_proxy_rules(self, nat_proxy_rules):
+        """Sets the nat_proxy_rules of this DescribeNatProxyRulesResponse.
+
+
+        :param nat_proxy_rules: The nat_proxy_rules of this DescribeNatProxyRulesResponse.  # noqa: E501
+        :type: list[NatProxyRuleForDescribeNatProxyRulesOutput]
+        """
+
+        self._nat_proxy_rules = nat_proxy_rules
 
     @property
     def request_id(self):

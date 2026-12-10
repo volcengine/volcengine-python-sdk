@@ -36,17 +36,17 @@ class DescribeNatProxyRulesRequest(object):
         'nat_gateway_id': 'str',
         'page_number': 'int',
         'page_size': 'int',
-        'rule_ids': 'list[str]'
+        'proxy_rule_ids': 'list[str]'
     }
 
     attribute_map = {
         'nat_gateway_id': 'NatGatewayId',
         'page_number': 'PageNumber',
         'page_size': 'PageSize',
-        'rule_ids': 'RuleIds'
+        'proxy_rule_ids': 'ProxyRuleIds'
     }
 
-    def __init__(self, nat_gateway_id=None, page_number=None, page_size=None, rule_ids=None, _configuration=None):  # noqa: E501
+    def __init__(self, nat_gateway_id=None, page_number=None, page_size=None, proxy_rule_ids=None, _configuration=None):  # noqa: E501
         """DescribeNatProxyRulesRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -55,7 +55,7 @@ class DescribeNatProxyRulesRequest(object):
         self._nat_gateway_id = None
         self._page_number = None
         self._page_size = None
-        self._rule_ids = None
+        self._proxy_rule_ids = None
         self.discriminator = None
 
         self.nat_gateway_id = nat_gateway_id
@@ -63,8 +63,8 @@ class DescribeNatProxyRulesRequest(object):
             self.page_number = page_number
         if page_size is not None:
             self.page_size = page_size
-        if rule_ids is not None:
-            self.rule_ids = rule_ids
+        if proxy_rule_ids is not None:
+            self.proxy_rule_ids = proxy_rule_ids
 
     @property
     def nat_gateway_id(self):
@@ -132,25 +132,25 @@ class DescribeNatProxyRulesRequest(object):
         self._page_size = page_size
 
     @property
-    def rule_ids(self):
-        """Gets the rule_ids of this DescribeNatProxyRulesRequest.  # noqa: E501
+    def proxy_rule_ids(self):
+        """Gets the proxy_rule_ids of this DescribeNatProxyRulesRequest.  # noqa: E501
 
 
-        :return: The rule_ids of this DescribeNatProxyRulesRequest.  # noqa: E501
+        :return: The proxy_rule_ids of this DescribeNatProxyRulesRequest.  # noqa: E501
         :rtype: list[str]
         """
-        return self._rule_ids
+        return self._proxy_rule_ids
 
-    @rule_ids.setter
-    def rule_ids(self, rule_ids):
-        """Sets the rule_ids of this DescribeNatProxyRulesRequest.
+    @proxy_rule_ids.setter
+    def proxy_rule_ids(self, proxy_rule_ids):
+        """Sets the proxy_rule_ids of this DescribeNatProxyRulesRequest.
 
 
-        :param rule_ids: The rule_ids of this DescribeNatProxyRulesRequest.  # noqa: E501
+        :param proxy_rule_ids: The proxy_rule_ids of this DescribeNatProxyRulesRequest.  # noqa: E501
         :type: list[str]
         """
 
-        self._rule_ids = rule_ids
+        self._proxy_rule_ids = proxy_rule_ids
 
     def to_dict(self):
         """Returns the model properties as a dict"""
