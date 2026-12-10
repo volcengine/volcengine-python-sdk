@@ -33,28 +33,132 @@ class EnableNatProxyRequest(object):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'default_egress_eip_ids': 'str',
+        'default_proxy_rule_action': 'str',
+        'default_proxy_rule_egress_type': 'str',
+        'default_proxy_rule_eip_ids': 'str',
         'listening_ports': 'list[int]',
         'nat_gateway_id': 'str'
     }
 
     attribute_map = {
+        'default_egress_eip_ids': 'DefaultEgressEipIds',
+        'default_proxy_rule_action': 'DefaultProxyRuleAction',
+        'default_proxy_rule_egress_type': 'DefaultProxyRuleEgressType',
+        'default_proxy_rule_eip_ids': 'DefaultProxyRuleEipIds',
         'listening_ports': 'ListeningPorts',
         'nat_gateway_id': 'NatGatewayId'
     }
 
-    def __init__(self, listening_ports=None, nat_gateway_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, default_egress_eip_ids=None, default_proxy_rule_action=None, default_proxy_rule_egress_type=None, default_proxy_rule_eip_ids=None, listening_ports=None, nat_gateway_id=None, _configuration=None):  # noqa: E501
         """EnableNatProxyRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
+        self._default_egress_eip_ids = None
+        self._default_proxy_rule_action = None
+        self._default_proxy_rule_egress_type = None
+        self._default_proxy_rule_eip_ids = None
         self._listening_ports = None
         self._nat_gateway_id = None
         self.discriminator = None
 
+        if default_egress_eip_ids is not None:
+            self.default_egress_eip_ids = default_egress_eip_ids
+        if default_proxy_rule_action is not None:
+            self.default_proxy_rule_action = default_proxy_rule_action
+        if default_proxy_rule_egress_type is not None:
+            self.default_proxy_rule_egress_type = default_proxy_rule_egress_type
+        if default_proxy_rule_eip_ids is not None:
+            self.default_proxy_rule_eip_ids = default_proxy_rule_eip_ids
         if listening_ports is not None:
             self.listening_ports = listening_ports
         self.nat_gateway_id = nat_gateway_id
+
+    @property
+    def default_egress_eip_ids(self):
+        """Gets the default_egress_eip_ids of this EnableNatProxyRequest.  # noqa: E501
+
+
+        :return: The default_egress_eip_ids of this EnableNatProxyRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._default_egress_eip_ids
+
+    @default_egress_eip_ids.setter
+    def default_egress_eip_ids(self, default_egress_eip_ids):
+        """Sets the default_egress_eip_ids of this EnableNatProxyRequest.
+
+
+        :param default_egress_eip_ids: The default_egress_eip_ids of this EnableNatProxyRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._default_egress_eip_ids = default_egress_eip_ids
+
+    @property
+    def default_proxy_rule_action(self):
+        """Gets the default_proxy_rule_action of this EnableNatProxyRequest.  # noqa: E501
+
+
+        :return: The default_proxy_rule_action of this EnableNatProxyRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._default_proxy_rule_action
+
+    @default_proxy_rule_action.setter
+    def default_proxy_rule_action(self, default_proxy_rule_action):
+        """Sets the default_proxy_rule_action of this EnableNatProxyRequest.
+
+
+        :param default_proxy_rule_action: The default_proxy_rule_action of this EnableNatProxyRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._default_proxy_rule_action = default_proxy_rule_action
+
+    @property
+    def default_proxy_rule_egress_type(self):
+        """Gets the default_proxy_rule_egress_type of this EnableNatProxyRequest.  # noqa: E501
+
+
+        :return: The default_proxy_rule_egress_type of this EnableNatProxyRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._default_proxy_rule_egress_type
+
+    @default_proxy_rule_egress_type.setter
+    def default_proxy_rule_egress_type(self, default_proxy_rule_egress_type):
+        """Sets the default_proxy_rule_egress_type of this EnableNatProxyRequest.
+
+
+        :param default_proxy_rule_egress_type: The default_proxy_rule_egress_type of this EnableNatProxyRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._default_proxy_rule_egress_type = default_proxy_rule_egress_type
+
+    @property
+    def default_proxy_rule_eip_ids(self):
+        """Gets the default_proxy_rule_eip_ids of this EnableNatProxyRequest.  # noqa: E501
+
+
+        :return: The default_proxy_rule_eip_ids of this EnableNatProxyRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._default_proxy_rule_eip_ids
+
+    @default_proxy_rule_eip_ids.setter
+    def default_proxy_rule_eip_ids(self, default_proxy_rule_eip_ids):
+        """Sets the default_proxy_rule_eip_ids of this EnableNatProxyRequest.
+
+
+        :param default_proxy_rule_eip_ids: The default_proxy_rule_eip_ids of this EnableNatProxyRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._default_proxy_rule_eip_ids = default_proxy_rule_eip_ids
 
     @property
     def listening_ports(self):
