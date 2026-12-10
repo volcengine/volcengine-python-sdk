@@ -34,26 +34,46 @@ class DownloadBackupRequest(object):
     """
     swagger_types = {
         'backup_id': 'str',
-        'instance_id': 'str'
+        'export_format': 'str',
+        'export_time': 'str',
+        'instance_id': 'str',
+        'tos_bucket': 'str',
+        'tos_prefix': 'str'
     }
 
     attribute_map = {
         'backup_id': 'BackupId',
-        'instance_id': 'InstanceId'
+        'export_format': 'ExportFormat',
+        'export_time': 'ExportTime',
+        'instance_id': 'InstanceId',
+        'tos_bucket': 'TosBucket',
+        'tos_prefix': 'TosPrefix'
     }
 
-    def __init__(self, backup_id=None, instance_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, backup_id=None, export_format=None, export_time=None, instance_id=None, tos_bucket=None, tos_prefix=None, _configuration=None):  # noqa: E501
         """DownloadBackupRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
         self._backup_id = None
+        self._export_format = None
+        self._export_time = None
         self._instance_id = None
+        self._tos_bucket = None
+        self._tos_prefix = None
         self.discriminator = None
 
         self.backup_id = backup_id
+        if export_format is not None:
+            self.export_format = export_format
+        if export_time is not None:
+            self.export_time = export_time
         self.instance_id = instance_id
+        if tos_bucket is not None:
+            self.tos_bucket = tos_bucket
+        if tos_prefix is not None:
+            self.tos_prefix = tos_prefix
 
     @property
     def backup_id(self):
@@ -79,6 +99,48 @@ class DownloadBackupRequest(object):
         self._backup_id = backup_id
 
     @property
+    def export_format(self):
+        """Gets the export_format of this DownloadBackupRequest.  # noqa: E501
+
+
+        :return: The export_format of this DownloadBackupRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._export_format
+
+    @export_format.setter
+    def export_format(self, export_format):
+        """Sets the export_format of this DownloadBackupRequest.
+
+
+        :param export_format: The export_format of this DownloadBackupRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._export_format = export_format
+
+    @property
+    def export_time(self):
+        """Gets the export_time of this DownloadBackupRequest.  # noqa: E501
+
+
+        :return: The export_time of this DownloadBackupRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._export_time
+
+    @export_time.setter
+    def export_time(self, export_time):
+        """Sets the export_time of this DownloadBackupRequest.
+
+
+        :param export_time: The export_time of this DownloadBackupRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._export_time = export_time
+
+    @property
     def instance_id(self):
         """Gets the instance_id of this DownloadBackupRequest.  # noqa: E501
 
@@ -100,6 +162,48 @@ class DownloadBackupRequest(object):
             raise ValueError("Invalid value for `instance_id`, must not be `None`")  # noqa: E501
 
         self._instance_id = instance_id
+
+    @property
+    def tos_bucket(self):
+        """Gets the tos_bucket of this DownloadBackupRequest.  # noqa: E501
+
+
+        :return: The tos_bucket of this DownloadBackupRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._tos_bucket
+
+    @tos_bucket.setter
+    def tos_bucket(self, tos_bucket):
+        """Sets the tos_bucket of this DownloadBackupRequest.
+
+
+        :param tos_bucket: The tos_bucket of this DownloadBackupRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._tos_bucket = tos_bucket
+
+    @property
+    def tos_prefix(self):
+        """Gets the tos_prefix of this DownloadBackupRequest.  # noqa: E501
+
+
+        :return: The tos_prefix of this DownloadBackupRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._tos_prefix
+
+    @tos_prefix.setter
+    def tos_prefix(self, tos_prefix):
+        """Sets the tos_prefix of this DownloadBackupRequest.
+
+
+        :param tos_prefix: The tos_prefix of this DownloadBackupRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._tos_prefix = tos_prefix
 
     def to_dict(self):
         """Returns the model properties as a dict"""
