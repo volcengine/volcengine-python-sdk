@@ -680,6 +680,12 @@ default_endpoint = {
         global_endpoint='',
         region_endpoint_map={},
     ),
+    'live': ServiceEndpointInfo(
+        service='live',
+        is_global=True,
+        global_endpoint='',
+        region_endpoint_map={},
+    ),
 }
 
 bootstrap_region = {
