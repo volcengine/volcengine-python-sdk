@@ -189,6 +189,7 @@ ServiceInfos = {
     "pca": ServiceInfo("pca", True),
     "inframanager": ServiceInfo("inframanager", False),
     "mse": ServiceInfo("mse", False),
+    "sandbox": ServiceInfo("sandbox", False),
 }
 
 
