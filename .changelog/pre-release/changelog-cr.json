@@ -1,0 +1,9 @@
+{
+  "actions": [
+    "ListNamespaces",
+    "ListRepositories"
+  ],
+  "description": "CR: 修改 ListNamespaces, ListRepositories",
+  "modules": "service/cr",
+  "type": "breaking-change"
+}
