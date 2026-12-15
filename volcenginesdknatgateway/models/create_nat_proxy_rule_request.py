@@ -34,25 +34,29 @@ class CreateNatProxyRuleRequest(object):
     """
     swagger_types = {
         'description': 'str',
-        'domain_patterns': 'list[str]',
+        'domain_patterns': 'str',
+        'egress_type': 'str',
+        'eip_ids': 'str',
         'nat_gateway_id': 'str',
         'priority': 'int',
-        'rule_action': 'str',
-        'rule_name': 'str',
-        'source_cidrs': 'list[str]'
+        'proxy_rule_action': 'str',
+        'proxy_rule_name': 'str',
+        'source_cidrs': 'str'
     }
 
     attribute_map = {
         'description': 'Description',
         'domain_patterns': 'DomainPatterns',
+        'egress_type': 'EgressType',
+        'eip_ids': 'EipIds',
         'nat_gateway_id': 'NatGatewayId',
         'priority': 'Priority',
-        'rule_action': 'RuleAction',
-        'rule_name': 'RuleName',
+        'proxy_rule_action': 'ProxyRuleAction',
+        'proxy_rule_name': 'ProxyRuleName',
         'source_cidrs': 'SourceCidrs'
     }
 
-    def __init__(self, description=None, domain_patterns=None, nat_gateway_id=None, priority=None, rule_action=None, rule_name=None, source_cidrs=None, _configuration=None):  # noqa: E501
+    def __init__(self, description=None, domain_patterns=None, egress_type=None, eip_ids=None, nat_gateway_id=None, priority=None, proxy_rule_action=None, proxy_rule_name=None, source_cidrs=None, _configuration=None):  # noqa: E501
         """CreateNatProxyRuleRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -60,10 +64,12 @@ class CreateNatProxyRuleRequest(object):
 
         self._description = None
         self._domain_patterns = None
+        self._egress_type = None
+        self._eip_ids = None
         self._nat_gateway_id = None
         self._priority = None
-        self._rule_action = None
-        self._rule_name = None
+        self._proxy_rule_action = None
+        self._proxy_rule_name = None
         self._source_cidrs = None
         self.discriminator = None
 
@@ -71,11 +77,13 @@ class CreateNatProxyRuleRequest(object):
             self.description = description
         if domain_patterns is not None:
             self.domain_patterns = domain_patterns
+        self.egress_type = egress_type
+        self.eip_ids = eip_ids
         self.nat_gateway_id = nat_gateway_id
         self.priority = priority
-        self.rule_action = rule_action
-        if rule_name is not None:
-            self.rule_name = rule_name
+        self.proxy_rule_action = proxy_rule_action
+        if proxy_rule_name is not None:
+            self.proxy_rule_name = proxy_rule_name
         if source_cidrs is not None:
             self.source_cidrs = source_cidrs
 
@@ -106,7 +114,7 @@ class CreateNatProxyRuleRequest(object):
 
 
         :return: The domain_patterns of this CreateNatProxyRuleRequest.  # noqa: E501
-        :rtype: list[str]
+        :rtype: str
         """
         return self._domain_patterns
 
@@ -116,10 +124,56 @@ class CreateNatProxyRuleRequest(object):
 
 
         :param domain_patterns: The domain_patterns of this CreateNatProxyRuleRequest.  # noqa: E501
-        :type: list[str]
+        :type: str
         """
 
         self._domain_patterns = domain_patterns
+
+    @property
+    def egress_type(self):
+        """Gets the egress_type of this CreateNatProxyRuleRequest.  # noqa: E501
+
+
+        :return: The egress_type of this CreateNatProxyRuleRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._egress_type
+
+    @egress_type.setter
+    def egress_type(self, egress_type):
+        """Sets the egress_type of this CreateNatProxyRuleRequest.
+
+
+        :param egress_type: The egress_type of this CreateNatProxyRuleRequest.  # noqa: E501
+        :type: str
+        """
+        if self._configuration.client_side_validation and egress_type is None:
+            raise ValueError("Invalid value for `egress_type`, must not be `None`")  # noqa: E501
+
+        self._egress_type = egress_type
+
+    @property
+    def eip_ids(self):
+        """Gets the eip_ids of this CreateNatProxyRuleRequest.  # noqa: E501
+
+
+        :return: The eip_ids of this CreateNatProxyRuleRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._eip_ids
+
+    @eip_ids.setter
+    def eip_ids(self, eip_ids):
+        """Sets the eip_ids of this CreateNatProxyRuleRequest.
+
+
+        :param eip_ids: The eip_ids of this CreateNatProxyRuleRequest.  # noqa: E501
+        :type: str
+        """
+        if self._configuration.client_side_validation and eip_ids is None:
+            raise ValueError("Invalid value for `eip_ids`, must not be `None`")  # noqa: E501
+
+        self._eip_ids = eip_ids
 
     @property
     def nat_gateway_id(self):
@@ -168,48 +222,48 @@ class CreateNatProxyRuleRequest(object):
         self._priority = priority
 
     @property
-    def rule_action(self):
-        """Gets the rule_action of this CreateNatProxyRuleRequest.  # noqa: E501
+    def proxy_rule_action(self):
+        """Gets the proxy_rule_action of this CreateNatProxyRuleRequest.  # noqa: E501
 
 
-        :return: The rule_action of this CreateNatProxyRuleRequest.  # noqa: E501
+        :return: The proxy_rule_action of this CreateNatProxyRuleRequest.  # noqa: E501
         :rtype: str
         """
-        return self._rule_action
+        return self._proxy_rule_action
 
-    @rule_action.setter
-    def rule_action(self, rule_action):
-        """Sets the rule_action of this CreateNatProxyRuleRequest.
+    @proxy_rule_action.setter
+    def proxy_rule_action(self, proxy_rule_action):
+        """Sets the proxy_rule_action of this CreateNatProxyRuleRequest.
 
 
-        :param rule_action: The rule_action of this CreateNatProxyRuleRequest.  # noqa: E501
+        :param proxy_rule_action: The proxy_rule_action of this CreateNatProxyRuleRequest.  # noqa: E501
         :type: str
         """
-        if self._configuration.client_side_validation and rule_action is None:
-            raise ValueError("Invalid value for `rule_action`, must not be `None`")  # noqa: E501
+        if self._configuration.client_side_validation and proxy_rule_action is None:
+            raise ValueError("Invalid value for `proxy_rule_action`, must not be `None`")  # noqa: E501
 
-        self._rule_action = rule_action
+        self._proxy_rule_action = proxy_rule_action
 
     @property
-    def rule_name(self):
-        """Gets the rule_name of this CreateNatProxyRuleRequest.  # noqa: E501
+    def proxy_rule_name(self):
+        """Gets the proxy_rule_name of this CreateNatProxyRuleRequest.  # noqa: E501
 
 
-        :return: The rule_name of this CreateNatProxyRuleRequest.  # noqa: E501
+        :return: The proxy_rule_name of this CreateNatProxyRuleRequest.  # noqa: E501
         :rtype: str
         """
-        return self._rule_name
+        return self._proxy_rule_name
 
-    @rule_name.setter
-    def rule_name(self, rule_name):
-        """Sets the rule_name of this CreateNatProxyRuleRequest.
+    @proxy_rule_name.setter
+    def proxy_rule_name(self, proxy_rule_name):
+        """Sets the proxy_rule_name of this CreateNatProxyRuleRequest.
 
 
-        :param rule_name: The rule_name of this CreateNatProxyRuleRequest.  # noqa: E501
+        :param proxy_rule_name: The proxy_rule_name of this CreateNatProxyRuleRequest.  # noqa: E501
         :type: str
         """
 
-        self._rule_name = rule_name
+        self._proxy_rule_name = proxy_rule_name
 
     @property
     def source_cidrs(self):
@@ -217,7 +271,7 @@ class CreateNatProxyRuleRequest(object):
 
 
         :return: The source_cidrs of this CreateNatProxyRuleRequest.  # noqa: E501
-        :rtype: list[str]
+        :rtype: str
         """
         return self._source_cidrs
 
@@ -227,7 +281,7 @@ class CreateNatProxyRuleRequest(object):
 
 
         :param source_cidrs: The source_cidrs of this CreateNatProxyRuleRequest.  # noqa: E501
-        :type: list[str]
+        :type: str
         """
 
         self._source_cidrs = source_cidrs
