@@ -34,11 +34,12 @@ class CreateVpnConnectionRequest(object):
     """
     swagger_types = {
         'attach_type': 'str',
-        'bgp_config': 'ConvertBgpConfigForCreateVpnConnectionInput',
+        'bgp_config': 'BgpConfigForCreateVpnConnectionInput',
         'client_token': 'str',
         'customer_gateway_id': 'str',
         'description': 'str',
         'dpd_action': 'str',
+        'dpd_mode': 'str',
         'enable_tunnels_bgp': 'bool',
         'ike_config': 'IkeConfigForCreateVpnConnectionInput',
         'ipsec_config': 'IpsecConfigForCreateVpnConnectionInput',
@@ -62,6 +63,7 @@ class CreateVpnConnectionRequest(object):
         'customer_gateway_id': 'CustomerGatewayId',
         'description': 'Description',
         'dpd_action': 'DpdAction',
+        'dpd_mode': 'DpdMode',
         'enable_tunnels_bgp': 'EnableTunnelsBgp',
         'ike_config': 'IkeConfig',
         'ipsec_config': 'IpsecConfig',
@@ -78,7 +80,7 @@ class CreateVpnConnectionRequest(object):
         'vpn_gateway_id': 'VpnGatewayId'
     }
 
-    def __init__(self, attach_type=None, bgp_config=None, client_token=None, customer_gateway_id=None, description=None, dpd_action=None, enable_tunnels_bgp=None, ike_config=None, ipsec_config=None, local_subnet=None, log_enabled=None, nat_traversal=None, negotiate_instantly=None, project_name=None, remote_subnet=None, spec=None, tags=None, tunnel_options=None, vpn_connection_name=None, vpn_gateway_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, attach_type=None, bgp_config=None, client_token=None, customer_gateway_id=None, description=None, dpd_action=None, dpd_mode=None, enable_tunnels_bgp=None, ike_config=None, ipsec_config=None, local_subnet=None, log_enabled=None, nat_traversal=None, negotiate_instantly=None, project_name=None, remote_subnet=None, spec=None, tags=None, tunnel_options=None, vpn_connection_name=None, vpn_gateway_id=None, _configuration=None):  # noqa: E501
         """CreateVpnConnectionRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -90,6 +92,7 @@ class CreateVpnConnectionRequest(object):
         self._customer_gateway_id = None
         self._description = None
         self._dpd_action = None
+        self._dpd_mode = None
         self._enable_tunnels_bgp = None
         self._ike_config = None
         self._ipsec_config = None
@@ -118,6 +121,8 @@ class CreateVpnConnectionRequest(object):
             self.description = description
         if dpd_action is not None:
             self.dpd_action = dpd_action
+        if dpd_mode is not None:
+            self.dpd_mode = dpd_mode
         if enable_tunnels_bgp is not None:
             self.enable_tunnels_bgp = enable_tunnels_bgp
         if ike_config is not None:
@@ -181,7 +186,7 @@ class CreateVpnConnectionRequest(object):
 
 
         :return: The bgp_config of this CreateVpnConnectionRequest.  # noqa: E501
-        :rtype: ConvertBgpConfigForCreateVpnConnectionInput
+        :rtype: BgpConfigForCreateVpnConnectionInput
         """
         return self._bgp_config
 
@@ -191,7 +196,7 @@ class CreateVpnConnectionRequest(object):
 
 
         :param bgp_config: The bgp_config of this CreateVpnConnectionRequest.  # noqa: E501
-        :type: ConvertBgpConfigForCreateVpnConnectionInput
+        :type: BgpConfigForCreateVpnConnectionInput
         """
 
         self._bgp_config = bgp_config
@@ -286,6 +291,27 @@ class CreateVpnConnectionRequest(object):
             )
 
         self._dpd_action = dpd_action
+
+    @property
+    def dpd_mode(self):
+        """Gets the dpd_mode of this CreateVpnConnectionRequest.  # noqa: E501
+
+
+        :return: The dpd_mode of this CreateVpnConnectionRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._dpd_mode
+
+    @dpd_mode.setter
+    def dpd_mode(self, dpd_mode):
+        """Sets the dpd_mode of this CreateVpnConnectionRequest.
+
+
+        :param dpd_mode: The dpd_mode of this CreateVpnConnectionRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._dpd_mode = dpd_mode
 
     @property
     def enable_tunnels_bgp(self):

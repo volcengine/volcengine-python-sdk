@@ -39,11 +39,16 @@ class ModifySslVpnServerRequest(object):
         'client_ip_pool': 'str',
         'compress': 'bool',
         'description': 'str',
+        'dns_domain': 'str',
+        'dns_server_ip_addresses': 'list[str]',
         'local_subnets': 'list[str]',
+        'log_enabled': 'bool',
         'port': 'int',
         'protocol': 'str',
+        'saml_data': 'str',
         'ssl_vpn_server_id': 'str',
-        'ssl_vpn_server_name': 'str'
+        'ssl_vpn_server_name': 'str',
+        'sso_auth_enabled': 'bool'
     }
 
     attribute_map = {
@@ -53,14 +58,19 @@ class ModifySslVpnServerRequest(object):
         'client_ip_pool': 'ClientIpPool',
         'compress': 'Compress',
         'description': 'Description',
+        'dns_domain': 'DnsDomain',
+        'dns_server_ip_addresses': 'DnsServerIpAddresses',
         'local_subnets': 'LocalSubnets',
+        'log_enabled': 'LogEnabled',
         'port': 'Port',
         'protocol': 'Protocol',
+        'saml_data': 'SamlData',
         'ssl_vpn_server_id': 'SslVpnServerId',
-        'ssl_vpn_server_name': 'SslVpnServerName'
+        'ssl_vpn_server_name': 'SslVpnServerName',
+        'sso_auth_enabled': 'SsoAuthEnabled'
     }
 
-    def __init__(self, auth=None, cipher=None, client_cert_session_policy=None, client_ip_pool=None, compress=None, description=None, local_subnets=None, port=None, protocol=None, ssl_vpn_server_id=None, ssl_vpn_server_name=None, _configuration=None):  # noqa: E501
+    def __init__(self, auth=None, cipher=None, client_cert_session_policy=None, client_ip_pool=None, compress=None, description=None, dns_domain=None, dns_server_ip_addresses=None, local_subnets=None, log_enabled=None, port=None, protocol=None, saml_data=None, ssl_vpn_server_id=None, ssl_vpn_server_name=None, sso_auth_enabled=None, _configuration=None):  # noqa: E501
         """ModifySslVpnServerRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -72,11 +82,16 @@ class ModifySslVpnServerRequest(object):
         self._client_ip_pool = None
         self._compress = None
         self._description = None
+        self._dns_domain = None
+        self._dns_server_ip_addresses = None
         self._local_subnets = None
+        self._log_enabled = None
         self._port = None
         self._protocol = None
+        self._saml_data = None
         self._ssl_vpn_server_id = None
         self._ssl_vpn_server_name = None
+        self._sso_auth_enabled = None
         self.discriminator = None
 
         if auth is not None:
@@ -91,15 +106,25 @@ class ModifySslVpnServerRequest(object):
             self.compress = compress
         if description is not None:
             self.description = description
+        if dns_domain is not None:
+            self.dns_domain = dns_domain
+        if dns_server_ip_addresses is not None:
+            self.dns_server_ip_addresses = dns_server_ip_addresses
         if local_subnets is not None:
             self.local_subnets = local_subnets
+        if log_enabled is not None:
+            self.log_enabled = log_enabled
         if port is not None:
             self.port = port
         if protocol is not None:
             self.protocol = protocol
+        if saml_data is not None:
+            self.saml_data = saml_data
         self.ssl_vpn_server_id = ssl_vpn_server_id
         if ssl_vpn_server_name is not None:
             self.ssl_vpn_server_name = ssl_vpn_server_name
+        if sso_auth_enabled is not None:
+            self.sso_auth_enabled = sso_auth_enabled
 
     @property
     def auth(self):
@@ -249,6 +274,48 @@ class ModifySslVpnServerRequest(object):
         self._description = description
 
     @property
+    def dns_domain(self):
+        """Gets the dns_domain of this ModifySslVpnServerRequest.  # noqa: E501
+
+
+        :return: The dns_domain of this ModifySslVpnServerRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._dns_domain
+
+    @dns_domain.setter
+    def dns_domain(self, dns_domain):
+        """Sets the dns_domain of this ModifySslVpnServerRequest.
+
+
+        :param dns_domain: The dns_domain of this ModifySslVpnServerRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._dns_domain = dns_domain
+
+    @property
+    def dns_server_ip_addresses(self):
+        """Gets the dns_server_ip_addresses of this ModifySslVpnServerRequest.  # noqa: E501
+
+
+        :return: The dns_server_ip_addresses of this ModifySslVpnServerRequest.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._dns_server_ip_addresses
+
+    @dns_server_ip_addresses.setter
+    def dns_server_ip_addresses(self, dns_server_ip_addresses):
+        """Sets the dns_server_ip_addresses of this ModifySslVpnServerRequest.
+
+
+        :param dns_server_ip_addresses: The dns_server_ip_addresses of this ModifySslVpnServerRequest.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._dns_server_ip_addresses = dns_server_ip_addresses
+
+    @property
     def local_subnets(self):
         """Gets the local_subnets of this ModifySslVpnServerRequest.  # noqa: E501
 
@@ -268,6 +335,27 @@ class ModifySslVpnServerRequest(object):
         """
 
         self._local_subnets = local_subnets
+
+    @property
+    def log_enabled(self):
+        """Gets the log_enabled of this ModifySslVpnServerRequest.  # noqa: E501
+
+
+        :return: The log_enabled of this ModifySslVpnServerRequest.  # noqa: E501
+        :rtype: bool
+        """
+        return self._log_enabled
+
+    @log_enabled.setter
+    def log_enabled(self, log_enabled):
+        """Sets the log_enabled of this ModifySslVpnServerRequest.
+
+
+        :param log_enabled: The log_enabled of this ModifySslVpnServerRequest.  # noqa: E501
+        :type: bool
+        """
+
+        self._log_enabled = log_enabled
 
     @property
     def port(self):
@@ -319,6 +407,27 @@ class ModifySslVpnServerRequest(object):
         self._protocol = protocol
 
     @property
+    def saml_data(self):
+        """Gets the saml_data of this ModifySslVpnServerRequest.  # noqa: E501
+
+
+        :return: The saml_data of this ModifySslVpnServerRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._saml_data
+
+    @saml_data.setter
+    def saml_data(self, saml_data):
+        """Sets the saml_data of this ModifySslVpnServerRequest.
+
+
+        :param saml_data: The saml_data of this ModifySslVpnServerRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._saml_data = saml_data
+
+    @property
     def ssl_vpn_server_id(self):
         """Gets the ssl_vpn_server_id of this ModifySslVpnServerRequest.  # noqa: E501
 
@@ -361,6 +470,27 @@ class ModifySslVpnServerRequest(object):
         """
 
         self._ssl_vpn_server_name = ssl_vpn_server_name
+
+    @property
+    def sso_auth_enabled(self):
+        """Gets the sso_auth_enabled of this ModifySslVpnServerRequest.  # noqa: E501
+
+
+        :return: The sso_auth_enabled of this ModifySslVpnServerRequest.  # noqa: E501
+        :rtype: bool
+        """
+        return self._sso_auth_enabled
+
+    @sso_auth_enabled.setter
+    def sso_auth_enabled(self, sso_auth_enabled):
+        """Sets the sso_auth_enabled of this ModifySslVpnServerRequest.
+
+
+        :param sso_auth_enabled: The sso_auth_enabled of this ModifySslVpnServerRequest.  # noqa: E501
+        :type: bool
+        """
+
+        self._sso_auth_enabled = sso_auth_enabled
 
     def to_dict(self):
         """Returns the model properties as a dict"""

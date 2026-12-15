@@ -33,10 +33,11 @@ class ModifyVpnConnectionAttributesRequest(object):
                             and the value is json key in definition.
     """
     swagger_types = {
-        'bgp_config': 'BgpConfigForModifyVpnConnectionAttributesInput',
+        'bgp_config': 'ConvertBgpConfigForModifyVpnConnectionAttributesInput',
         'customer_gateway_id': 'str',
         'description': 'str',
         'dpd_action': 'str',
+        'dpd_mode': 'str',
         'enable_tunnels_bgp': 'bool',
         'ike_config': 'IkeConfigForModifyVpnConnectionAttributesInput',
         'ipsec_config': 'IpsecConfigForModifyVpnConnectionAttributesInput',
@@ -56,6 +57,7 @@ class ModifyVpnConnectionAttributesRequest(object):
         'customer_gateway_id': 'CustomerGatewayId',
         'description': 'Description',
         'dpd_action': 'DpdAction',
+        'dpd_mode': 'DpdMode',
         'enable_tunnels_bgp': 'EnableTunnelsBgp',
         'ike_config': 'IkeConfig',
         'ipsec_config': 'IpsecConfig',
@@ -70,7 +72,7 @@ class ModifyVpnConnectionAttributesRequest(object):
         'vpn_connection_name': 'VpnConnectionName'
     }
 
-    def __init__(self, bgp_config=None, customer_gateway_id=None, description=None, dpd_action=None, enable_tunnels_bgp=None, ike_config=None, ipsec_config=None, local_subnet=None, log_enabled=None, nat_traversal=None, negotiate_instantly=None, remote_subnet=None, spec=None, tunnel_options=None, vpn_connection_id=None, vpn_connection_name=None, _configuration=None):  # noqa: E501
+    def __init__(self, bgp_config=None, customer_gateway_id=None, description=None, dpd_action=None, dpd_mode=None, enable_tunnels_bgp=None, ike_config=None, ipsec_config=None, local_subnet=None, log_enabled=None, nat_traversal=None, negotiate_instantly=None, remote_subnet=None, spec=None, tunnel_options=None, vpn_connection_id=None, vpn_connection_name=None, _configuration=None):  # noqa: E501
         """ModifyVpnConnectionAttributesRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -80,6 +82,7 @@ class ModifyVpnConnectionAttributesRequest(object):
         self._customer_gateway_id = None
         self._description = None
         self._dpd_action = None
+        self._dpd_mode = None
         self._enable_tunnels_bgp = None
         self._ike_config = None
         self._ipsec_config = None
@@ -102,6 +105,8 @@ class ModifyVpnConnectionAttributesRequest(object):
             self.description = description
         if dpd_action is not None:
             self.dpd_action = dpd_action
+        if dpd_mode is not None:
+            self.dpd_mode = dpd_mode
         if enable_tunnels_bgp is not None:
             self.enable_tunnels_bgp = enable_tunnels_bgp
         if ike_config is not None:
@@ -132,7 +137,7 @@ class ModifyVpnConnectionAttributesRequest(object):
 
 
         :return: The bgp_config of this ModifyVpnConnectionAttributesRequest.  # noqa: E501
-        :rtype: BgpConfigForModifyVpnConnectionAttributesInput
+        :rtype: ConvertBgpConfigForModifyVpnConnectionAttributesInput
         """
         return self._bgp_config
 
@@ -142,7 +147,7 @@ class ModifyVpnConnectionAttributesRequest(object):
 
 
         :param bgp_config: The bgp_config of this ModifyVpnConnectionAttributesRequest.  # noqa: E501
-        :type: BgpConfigForModifyVpnConnectionAttributesInput
+        :type: ConvertBgpConfigForModifyVpnConnectionAttributesInput
         """
 
         self._bgp_config = bgp_config
@@ -216,6 +221,27 @@ class ModifyVpnConnectionAttributesRequest(object):
             )
 
         self._dpd_action = dpd_action
+
+    @property
+    def dpd_mode(self):
+        """Gets the dpd_mode of this ModifyVpnConnectionAttributesRequest.  # noqa: E501
+
+
+        :return: The dpd_mode of this ModifyVpnConnectionAttributesRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._dpd_mode
+
+    @dpd_mode.setter
+    def dpd_mode(self, dpd_mode):
+        """Sets the dpd_mode of this ModifyVpnConnectionAttributesRequest.
+
+
+        :param dpd_mode: The dpd_mode of this ModifyVpnConnectionAttributesRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._dpd_mode = dpd_mode
 
     @property
     def enable_tunnels_bgp(self):
