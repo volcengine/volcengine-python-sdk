@@ -35,16 +35,18 @@ class ItemForListNamespacesOutput(object):
     swagger_types = {
         'create_time': 'str',
         'name': 'str',
-        'project': 'str'
+        'project': 'str',
+        'repository_default_access_level': 'str'
     }
 
     attribute_map = {
         'create_time': 'CreateTime',
         'name': 'Name',
-        'project': 'Project'
+        'project': 'Project',
+        'repository_default_access_level': 'RepositoryDefaultAccessLevel'
     }
 
-    def __init__(self, create_time=None, name=None, project=None, _configuration=None):  # noqa: E501
+    def __init__(self, create_time=None, name=None, project=None, repository_default_access_level=None, _configuration=None):  # noqa: E501
         """ItemForListNamespacesOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -53,6 +55,7 @@ class ItemForListNamespacesOutput(object):
         self._create_time = None
         self._name = None
         self._project = None
+        self._repository_default_access_level = None
         self.discriminator = None
 
         if create_time is not None:
@@ -61,6 +64,8 @@ class ItemForListNamespacesOutput(object):
             self.name = name
         if project is not None:
             self.project = project
+        if repository_default_access_level is not None:
+            self.repository_default_access_level = repository_default_access_level
 
     @property
     def create_time(self):
@@ -124,6 +129,27 @@ class ItemForListNamespacesOutput(object):
         """
 
         self._project = project
+
+    @property
+    def repository_default_access_level(self):
+        """Gets the repository_default_access_level of this ItemForListNamespacesOutput.  # noqa: E501
+
+
+        :return: The repository_default_access_level of this ItemForListNamespacesOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._repository_default_access_level
+
+    @repository_default_access_level.setter
+    def repository_default_access_level(self, repository_default_access_level):
+        """Sets the repository_default_access_level of this ItemForListNamespacesOutput.
+
+
+        :param repository_default_access_level: The repository_default_access_level of this ItemForListNamespacesOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._repository_default_access_level = repository_default_access_level
 
     def to_dict(self):
         """Returns the model properties as a dict"""
