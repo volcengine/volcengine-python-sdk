@@ -692,6 +692,12 @@ default_endpoint = {
         global_endpoint='',
         region_endpoint_map={},
     ),
+    'audio_drama': ServiceEndpointInfo(
+        service='audio_drama',
+        is_global=False,
+        global_endpoint='',
+        region_endpoint_map={},
+    ),
 }
 
 bootstrap_region = {

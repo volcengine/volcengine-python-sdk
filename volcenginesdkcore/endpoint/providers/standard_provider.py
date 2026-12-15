@@ -191,6 +191,7 @@ ServiceInfos = {
     "mse": ServiceInfo("mse", False),
     "live": ServiceInfo("live", True),
     "sandbox": ServiceInfo("sandbox", False),
+    "audio_drama": ServiceInfo("audio_drama", False),
 }
 
 
