@@ -35,22 +35,28 @@ class ModifyNatProxyRuleAttributesRequest(object):
     swagger_types = {
         'description': 'str',
         'domain_patterns': 'str',
+        'egress_type': 'str',
+        'eip_ids': 'str',
+        'priority': 'int',
         'proxy_rule_action': 'str',
-        'rule_id': 'str',
-        'rule_name': 'str',
+        'proxy_rule_id': 'str',
+        'proxy_rule_name': 'str',
         'source_cidrs': 'str'
     }
 
     attribute_map = {
         'description': 'Description',
         'domain_patterns': 'DomainPatterns',
+        'egress_type': 'EgressType',
+        'eip_ids': 'EipIds',
+        'priority': 'Priority',
         'proxy_rule_action': 'ProxyRuleAction',
-        'rule_id': 'RuleId',
-        'rule_name': 'RuleName',
+        'proxy_rule_id': 'ProxyRuleId',
+        'proxy_rule_name': 'ProxyRuleName',
         'source_cidrs': 'SourceCidrs'
     }
 
-    def __init__(self, description=None, domain_patterns=None, proxy_rule_action=None, rule_id=None, rule_name=None, source_cidrs=None, _configuration=None):  # noqa: E501
+    def __init__(self, description=None, domain_patterns=None, egress_type=None, eip_ids=None, priority=None, proxy_rule_action=None, proxy_rule_id=None, proxy_rule_name=None, source_cidrs=None, _configuration=None):  # noqa: E501
         """ModifyNatProxyRuleAttributesRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -58,9 +64,12 @@ class ModifyNatProxyRuleAttributesRequest(object):
 
         self._description = None
         self._domain_patterns = None
+        self._egress_type = None
+        self._eip_ids = None
+        self._priority = None
         self._proxy_rule_action = None
-        self._rule_id = None
-        self._rule_name = None
+        self._proxy_rule_id = None
+        self._proxy_rule_name = None
         self._source_cidrs = None
         self.discriminator = None
 
@@ -68,11 +77,16 @@ class ModifyNatProxyRuleAttributesRequest(object):
             self.description = description
         if domain_patterns is not None:
             self.domain_patterns = domain_patterns
+        if egress_type is not None:
+            self.egress_type = egress_type
+        self.eip_ids = eip_ids
+        if priority is not None:
+            self.priority = priority
         if proxy_rule_action is not None:
             self.proxy_rule_action = proxy_rule_action
-        self.rule_id = rule_id
-        if rule_name is not None:
-            self.rule_name = rule_name
+        self.proxy_rule_id = proxy_rule_id
+        if proxy_rule_name is not None:
+            self.proxy_rule_name = proxy_rule_name
         if source_cidrs is not None:
             self.source_cidrs = source_cidrs
 
@@ -119,6 +133,71 @@ class ModifyNatProxyRuleAttributesRequest(object):
         self._domain_patterns = domain_patterns
 
     @property
+    def egress_type(self):
+        """Gets the egress_type of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
+
+
+        :return: The egress_type of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._egress_type
+
+    @egress_type.setter
+    def egress_type(self, egress_type):
+        """Sets the egress_type of this ModifyNatProxyRuleAttributesRequest.
+
+
+        :param egress_type: The egress_type of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._egress_type = egress_type
+
+    @property
+    def eip_ids(self):
+        """Gets the eip_ids of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
+
+
+        :return: The eip_ids of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._eip_ids
+
+    @eip_ids.setter
+    def eip_ids(self, eip_ids):
+        """Sets the eip_ids of this ModifyNatProxyRuleAttributesRequest.
+
+
+        :param eip_ids: The eip_ids of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
+        :type: str
+        """
+        if self._configuration.client_side_validation and eip_ids is None:
+            raise ValueError("Invalid value for `eip_ids`, must not be `None`")  # noqa: E501
+
+        self._eip_ids = eip_ids
+
+    @property
+    def priority(self):
+        """Gets the priority of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
+
+
+        :return: The priority of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
+        :rtype: int
+        """
+        return self._priority
+
+    @priority.setter
+    def priority(self, priority):
+        """Sets the priority of this ModifyNatProxyRuleAttributesRequest.
+
+
+        :param priority: The priority of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
+        :type: int
+        """
+
+        self._priority = priority
+
+    @property
     def proxy_rule_action(self):
         """Gets the proxy_rule_action of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
 
@@ -140,48 +219,48 @@ class ModifyNatProxyRuleAttributesRequest(object):
         self._proxy_rule_action = proxy_rule_action
 
     @property
-    def rule_id(self):
-        """Gets the rule_id of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
+    def proxy_rule_id(self):
+        """Gets the proxy_rule_id of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
 
 
-        :return: The rule_id of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
+        :return: The proxy_rule_id of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
         :rtype: str
         """
-        return self._rule_id
+        return self._proxy_rule_id
 
-    @rule_id.setter
-    def rule_id(self, rule_id):
-        """Sets the rule_id of this ModifyNatProxyRuleAttributesRequest.
+    @proxy_rule_id.setter
+    def proxy_rule_id(self, proxy_rule_id):
+        """Sets the proxy_rule_id of this ModifyNatProxyRuleAttributesRequest.
 
 
-        :param rule_id: The rule_id of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
+        :param proxy_rule_id: The proxy_rule_id of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
         :type: str
         """
-        if self._configuration.client_side_validation and rule_id is None:
-            raise ValueError("Invalid value for `rule_id`, must not be `None`")  # noqa: E501
+        if self._configuration.client_side_validation and proxy_rule_id is None:
+            raise ValueError("Invalid value for `proxy_rule_id`, must not be `None`")  # noqa: E501
 
-        self._rule_id = rule_id
+        self._proxy_rule_id = proxy_rule_id
 
     @property
-    def rule_name(self):
-        """Gets the rule_name of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
+    def proxy_rule_name(self):
+        """Gets the proxy_rule_name of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
 
 
-        :return: The rule_name of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
+        :return: The proxy_rule_name of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
         :rtype: str
         """
-        return self._rule_name
+        return self._proxy_rule_name
 
-    @rule_name.setter
-    def rule_name(self, rule_name):
-        """Sets the rule_name of this ModifyNatProxyRuleAttributesRequest.
+    @proxy_rule_name.setter
+    def proxy_rule_name(self, proxy_rule_name):
+        """Sets the proxy_rule_name of this ModifyNatProxyRuleAttributesRequest.
 
 
-        :param rule_name: The rule_name of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
+        :param proxy_rule_name: The proxy_rule_name of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
         :type: str
         """
 
-        self._rule_name = rule_name
+        self._proxy_rule_name = proxy_rule_name
 
     @property
     def source_cidrs(self):

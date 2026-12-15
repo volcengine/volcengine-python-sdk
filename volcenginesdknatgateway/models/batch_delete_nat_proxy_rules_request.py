@@ -34,27 +34,27 @@ class BatchDeleteNatProxyRulesRequest(object):
     """
     swagger_types = {
         'nat_gateway_id': 'str',
-        'rule_ids': 'list[str]'
+        'proxy_rule_ids': 'list[str]'
     }
 
     attribute_map = {
         'nat_gateway_id': 'NatGatewayId',
-        'rule_ids': 'RuleIds'
+        'proxy_rule_ids': 'ProxyRuleIds'
     }
 
-    def __init__(self, nat_gateway_id=None, rule_ids=None, _configuration=None):  # noqa: E501
+    def __init__(self, nat_gateway_id=None, proxy_rule_ids=None, _configuration=None):  # noqa: E501
         """BatchDeleteNatProxyRulesRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
         self._nat_gateway_id = None
-        self._rule_ids = None
+        self._proxy_rule_ids = None
         self.discriminator = None
 
         self.nat_gateway_id = nat_gateway_id
-        if rule_ids is not None:
-            self.rule_ids = rule_ids
+        if proxy_rule_ids is not None:
+            self.proxy_rule_ids = proxy_rule_ids
 
     @property
     def nat_gateway_id(self):
@@ -80,25 +80,25 @@ class BatchDeleteNatProxyRulesRequest(object):
         self._nat_gateway_id = nat_gateway_id
 
     @property
-    def rule_ids(self):
-        """Gets the rule_ids of this BatchDeleteNatProxyRulesRequest.  # noqa: E501
+    def proxy_rule_ids(self):
+        """Gets the proxy_rule_ids of this BatchDeleteNatProxyRulesRequest.  # noqa: E501
 
 
-        :return: The rule_ids of this BatchDeleteNatProxyRulesRequest.  # noqa: E501
+        :return: The proxy_rule_ids of this BatchDeleteNatProxyRulesRequest.  # noqa: E501
         :rtype: list[str]
         """
-        return self._rule_ids
+        return self._proxy_rule_ids
 
-    @rule_ids.setter
-    def rule_ids(self, rule_ids):
-        """Sets the rule_ids of this BatchDeleteNatProxyRulesRequest.
+    @proxy_rule_ids.setter
+    def proxy_rule_ids(self, proxy_rule_ids):
+        """Sets the proxy_rule_ids of this BatchDeleteNatProxyRulesRequest.
 
 
-        :param rule_ids: The rule_ids of this BatchDeleteNatProxyRulesRequest.  # noqa: E501
+        :param proxy_rule_ids: The proxy_rule_ids of this BatchDeleteNatProxyRulesRequest.  # noqa: E501
         :type: list[str]
         """
 
-        self._rule_ids = rule_ids
+        self._proxy_rule_ids = proxy_rule_ids
 
     def to_dict(self):
         """Returns the model properties as a dict"""

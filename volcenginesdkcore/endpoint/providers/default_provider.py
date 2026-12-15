@@ -680,6 +680,24 @@ default_endpoint = {
         global_endpoint='',
         region_endpoint_map={},
     ),
+    'live': ServiceEndpointInfo(
+        service='live',
+        is_global=True,
+        global_endpoint='',
+        region_endpoint_map={},
+    ),
+    'sandbox': ServiceEndpointInfo(
+        service='sandbox',
+        is_global=False,
+        global_endpoint='',
+        region_endpoint_map={},
+    ),
+    'audio_drama': ServiceEndpointInfo(
+        service='audio_drama',
+        is_global=False,
+        global_endpoint='',
+        region_endpoint_map={},
+    ),
 }
 
 bootstrap_region = {
