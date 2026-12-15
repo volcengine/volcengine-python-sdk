@@ -686,6 +686,12 @@ default_endpoint = {
         global_endpoint='',
         region_endpoint_map={},
     ),
+    'sandbox': ServiceEndpointInfo(
+        service='sandbox',
+        is_global=False,
+        global_endpoint='',
+        region_endpoint_map={},
+    ),
 }
 
 bootstrap_region = {

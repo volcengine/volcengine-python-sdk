@@ -190,6 +190,7 @@ ServiceInfos = {
     "inframanager": ServiceInfo("inframanager", False),
     "mse": ServiceInfo("mse", False),
     "live": ServiceInfo("live", True),
+    "sandbox": ServiceInfo("sandbox", False),
 }
 
 
