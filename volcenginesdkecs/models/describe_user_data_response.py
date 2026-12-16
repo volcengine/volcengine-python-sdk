@@ -34,26 +34,31 @@ class DescribeUserDataResponse(object):
     """
     swagger_types = {
         'instance_id': 'str',
+        'scheduled_instance_id': 'str',
         'user_data': 'str'
     }
 
     attribute_map = {
         'instance_id': 'InstanceId',
+        'scheduled_instance_id': 'ScheduledInstanceId',
         'user_data': 'UserData'
     }
 
-    def __init__(self, instance_id=None, user_data=None, _configuration=None):  # noqa: E501
+    def __init__(self, instance_id=None, scheduled_instance_id=None, user_data=None, _configuration=None):  # noqa: E501
         """DescribeUserDataResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
         self._instance_id = None
+        self._scheduled_instance_id = None
         self._user_data = None
         self.discriminator = None
 
         if instance_id is not None:
             self.instance_id = instance_id
+        if scheduled_instance_id is not None:
+            self.scheduled_instance_id = scheduled_instance_id
         if user_data is not None:
             self.user_data = user_data
 
@@ -77,6 +82,27 @@ class DescribeUserDataResponse(object):
         """
 
         self._instance_id = instance_id
+
+    @property
+    def scheduled_instance_id(self):
+        """Gets the scheduled_instance_id of this DescribeUserDataResponse.  # noqa: E501
+
+
+        :return: The scheduled_instance_id of this DescribeUserDataResponse.  # noqa: E501
+        :rtype: str
+        """
+        return self._scheduled_instance_id
+
+    @scheduled_instance_id.setter
+    def scheduled_instance_id(self, scheduled_instance_id):
+        """Sets the scheduled_instance_id of this DescribeUserDataResponse.
+
+
+        :param scheduled_instance_id: The scheduled_instance_id of this DescribeUserDataResponse.  # noqa: E501
+        :type: str
+        """
+
+        self._scheduled_instance_id = scheduled_instance_id
 
     @property
     def user_data(self):
