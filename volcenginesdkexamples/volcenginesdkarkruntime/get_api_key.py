@@ -16,7 +16,7 @@ if __name__ == '__main__':
     # use global default configuration
     api_instance = volcenginesdkark.ARKApi()
     get_api_key_request = volcenginesdkark.GetApiKeyRequest(
-        duration_seconds=30*24*3600,
+        duration_seconds=3600,
         resource_type="endpoint",
         resource_ids=[
             "${YOUR_ENDPOINT_ID}"

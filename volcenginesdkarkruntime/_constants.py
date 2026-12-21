@@ -37,7 +37,7 @@ MAX_RETRY_DELAY = 8.0
 
 _DEFAULT_MANDATORY_REFRESH_TIMEOUT = 10 * 60  # 10 min
 _DEFAULT_ADVISORY_REFRESH_TIMEOUT = 30 * 60  # 30 min
-_DEFAULT_STS_TIMEOUT = 7 * 24 * 60 * 60  # 7 days
+_DEFAULT_STS_TIMEOUT = 60 * 60  # 1 hour; aligned with GetApiKey default max DurationSeconds
 
 _DEFAULT_RESOURCE_TYPE = "endpoint"
 _PRESETENDPOINT_RESOURCE_TYPE = "presetendpoint"
