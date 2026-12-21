@@ -33,17 +33,279 @@ class DescribeFullSqlStatusResponse(object):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'archive_storage_days': 'int',
+        'business_status': 'str',
+        'cold_storage_days': 'int',
+        'custom_storage_sql_methods': 'list[str]',
+        'detail_status': 'str',
+        'hot_storage_days': 'int',
+        'instance_id': 'str',
+        'instance_status': 'str',
+        'sql_analysis_fun_status': 'str',
+        'sql_retention_day': 'int'
     }
 
     attribute_map = {
+        'archive_storage_days': 'ArchiveStorageDays',
+        'business_status': 'BusinessStatus',
+        'cold_storage_days': 'ColdStorageDays',
+        'custom_storage_sql_methods': 'CustomStorageSqlMethods',
+        'detail_status': 'DetailStatus',
+        'hot_storage_days': 'HotStorageDays',
+        'instance_id': 'InstanceID',
+        'instance_status': 'InstanceStatus',
+        'sql_analysis_fun_status': 'SqlAnalysisFunStatus',
+        'sql_retention_day': 'SqlRetentionDay'
     }
 
-    def __init__(self, _configuration=None):  # noqa: E501
+    def __init__(self, archive_storage_days=None, business_status=None, cold_storage_days=None, custom_storage_sql_methods=None, detail_status=None, hot_storage_days=None, instance_id=None, instance_status=None, sql_analysis_fun_status=None, sql_retention_day=None, _configuration=None):  # noqa: E501
         """DescribeFullSqlStatusResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
+
+        self._archive_storage_days = None
+        self._business_status = None
+        self._cold_storage_days = None
+        self._custom_storage_sql_methods = None
+        self._detail_status = None
+        self._hot_storage_days = None
+        self._instance_id = None
+        self._instance_status = None
+        self._sql_analysis_fun_status = None
+        self._sql_retention_day = None
         self.discriminator = None
+
+        if archive_storage_days is not None:
+            self.archive_storage_days = archive_storage_days
+        if business_status is not None:
+            self.business_status = business_status
+        if cold_storage_days is not None:
+            self.cold_storage_days = cold_storage_days
+        if custom_storage_sql_methods is not None:
+            self.custom_storage_sql_methods = custom_storage_sql_methods
+        if detail_status is not None:
+            self.detail_status = detail_status
+        if hot_storage_days is not None:
+            self.hot_storage_days = hot_storage_days
+        if instance_id is not None:
+            self.instance_id = instance_id
+        if instance_status is not None:
+            self.instance_status = instance_status
+        if sql_analysis_fun_status is not None:
+            self.sql_analysis_fun_status = sql_analysis_fun_status
+        if sql_retention_day is not None:
+            self.sql_retention_day = sql_retention_day
+
+    @property
+    def archive_storage_days(self):
+        """Gets the archive_storage_days of this DescribeFullSqlStatusResponse.  # noqa: E501
+
+
+        :return: The archive_storage_days of this DescribeFullSqlStatusResponse.  # noqa: E501
+        :rtype: int
+        """
+        return self._archive_storage_days
+
+    @archive_storage_days.setter
+    def archive_storage_days(self, archive_storage_days):
+        """Sets the archive_storage_days of this DescribeFullSqlStatusResponse.
+
+
+        :param archive_storage_days: The archive_storage_days of this DescribeFullSqlStatusResponse.  # noqa: E501
+        :type: int
+        """
+
+        self._archive_storage_days = archive_storage_days
+
+    @property
+    def business_status(self):
+        """Gets the business_status of this DescribeFullSqlStatusResponse.  # noqa: E501
+
+
+        :return: The business_status of this DescribeFullSqlStatusResponse.  # noqa: E501
+        :rtype: str
+        """
+        return self._business_status
+
+    @business_status.setter
+    def business_status(self, business_status):
+        """Sets the business_status of this DescribeFullSqlStatusResponse.
+
+
+        :param business_status: The business_status of this DescribeFullSqlStatusResponse.  # noqa: E501
+        :type: str
+        """
+
+        self._business_status = business_status
+
+    @property
+    def cold_storage_days(self):
+        """Gets the cold_storage_days of this DescribeFullSqlStatusResponse.  # noqa: E501
+
+
+        :return: The cold_storage_days of this DescribeFullSqlStatusResponse.  # noqa: E501
+        :rtype: int
+        """
+        return self._cold_storage_days
+
+    @cold_storage_days.setter
+    def cold_storage_days(self, cold_storage_days):
+        """Sets the cold_storage_days of this DescribeFullSqlStatusResponse.
+
+
+        :param cold_storage_days: The cold_storage_days of this DescribeFullSqlStatusResponse.  # noqa: E501
+        :type: int
+        """
+
+        self._cold_storage_days = cold_storage_days
+
+    @property
+    def custom_storage_sql_methods(self):
+        """Gets the custom_storage_sql_methods of this DescribeFullSqlStatusResponse.  # noqa: E501
+
+
+        :return: The custom_storage_sql_methods of this DescribeFullSqlStatusResponse.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._custom_storage_sql_methods
+
+    @custom_storage_sql_methods.setter
+    def custom_storage_sql_methods(self, custom_storage_sql_methods):
+        """Sets the custom_storage_sql_methods of this DescribeFullSqlStatusResponse.
+
+
+        :param custom_storage_sql_methods: The custom_storage_sql_methods of this DescribeFullSqlStatusResponse.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._custom_storage_sql_methods = custom_storage_sql_methods
+
+    @property
+    def detail_status(self):
+        """Gets the detail_status of this DescribeFullSqlStatusResponse.  # noqa: E501
+
+
+        :return: The detail_status of this DescribeFullSqlStatusResponse.  # noqa: E501
+        :rtype: str
+        """
+        return self._detail_status
+
+    @detail_status.setter
+    def detail_status(self, detail_status):
+        """Sets the detail_status of this DescribeFullSqlStatusResponse.
+
+
+        :param detail_status: The detail_status of this DescribeFullSqlStatusResponse.  # noqa: E501
+        :type: str
+        """
+
+        self._detail_status = detail_status
+
+    @property
+    def hot_storage_days(self):
+        """Gets the hot_storage_days of this DescribeFullSqlStatusResponse.  # noqa: E501
+
+
+        :return: The hot_storage_days of this DescribeFullSqlStatusResponse.  # noqa: E501
+        :rtype: int
+        """
+        return self._hot_storage_days
+
+    @hot_storage_days.setter
+    def hot_storage_days(self, hot_storage_days):
+        """Sets the hot_storage_days of this DescribeFullSqlStatusResponse.
+
+
+        :param hot_storage_days: The hot_storage_days of this DescribeFullSqlStatusResponse.  # noqa: E501
+        :type: int
+        """
+
+        self._hot_storage_days = hot_storage_days
+
+    @property
+    def instance_id(self):
+        """Gets the instance_id of this DescribeFullSqlStatusResponse.  # noqa: E501
+
+
+        :return: The instance_id of this DescribeFullSqlStatusResponse.  # noqa: E501
+        :rtype: str
+        """
+        return self._instance_id
+
+    @instance_id.setter
+    def instance_id(self, instance_id):
+        """Sets the instance_id of this DescribeFullSqlStatusResponse.
+
+
+        :param instance_id: The instance_id of this DescribeFullSqlStatusResponse.  # noqa: E501
+        :type: str
+        """
+
+        self._instance_id = instance_id
+
+    @property
+    def instance_status(self):
+        """Gets the instance_status of this DescribeFullSqlStatusResponse.  # noqa: E501
+
+
+        :return: The instance_status of this DescribeFullSqlStatusResponse.  # noqa: E501
+        :rtype: str
+        """
+        return self._instance_status
+
+    @instance_status.setter
+    def instance_status(self, instance_status):
+        """Sets the instance_status of this DescribeFullSqlStatusResponse.
+
+
+        :param instance_status: The instance_status of this DescribeFullSqlStatusResponse.  # noqa: E501
+        :type: str
+        """
+
+        self._instance_status = instance_status
+
+    @property
+    def sql_analysis_fun_status(self):
+        """Gets the sql_analysis_fun_status of this DescribeFullSqlStatusResponse.  # noqa: E501
+
+
+        :return: The sql_analysis_fun_status of this DescribeFullSqlStatusResponse.  # noqa: E501
+        :rtype: str
+        """
+        return self._sql_analysis_fun_status
+
+    @sql_analysis_fun_status.setter
+    def sql_analysis_fun_status(self, sql_analysis_fun_status):
+        """Sets the sql_analysis_fun_status of this DescribeFullSqlStatusResponse.
+
+
+        :param sql_analysis_fun_status: The sql_analysis_fun_status of this DescribeFullSqlStatusResponse.  # noqa: E501
+        :type: str
+        """
+
+        self._sql_analysis_fun_status = sql_analysis_fun_status
+
+    @property
+    def sql_retention_day(self):
+        """Gets the sql_retention_day of this DescribeFullSqlStatusResponse.  # noqa: E501
+
+
+        :return: The sql_retention_day of this DescribeFullSqlStatusResponse.  # noqa: E501
+        :rtype: int
+        """
+        return self._sql_retention_day
+
+    @sql_retention_day.setter
+    def sql_retention_day(self, sql_retention_day):
+        """Sets the sql_retention_day of this DescribeFullSqlStatusResponse.
+
+
+        :param sql_retention_day: The sql_retention_day of this DescribeFullSqlStatusResponse.  # noqa: E501
+        :type: int
+        """
+
+        self._sql_retention_day = sql_retention_day
 
     def to_dict(self):
         """Returns the model properties as a dict"""
