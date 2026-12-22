@@ -33,7 +33,7 @@ class ChargeSpecForUpdateNacosRegistryInput(object):
                             and the value is json key in definition.
     """
     swagger_types = {
-        'auto_renew': 'bool',
+        'auto_renew': 'int',
         'charge_type': 'str',
         'period': 'int',
         'period_unit': 'str'
@@ -73,7 +73,7 @@ class ChargeSpecForUpdateNacosRegistryInput(object):
 
 
         :return: The auto_renew of this ChargeSpecForUpdateNacosRegistryInput.  # noqa: E501
-        :rtype: bool
+        :rtype: int
         """
         return self._auto_renew
 
@@ -83,7 +83,7 @@ class ChargeSpecForUpdateNacosRegistryInput(object):
 
 
         :param auto_renew: The auto_renew of this ChargeSpecForUpdateNacosRegistryInput.  # noqa: E501
-        :type: bool
+        :type: int
         """
 
         self._auto_renew = auto_renew

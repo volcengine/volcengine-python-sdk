@@ -35,18 +35,16 @@ class FilterForListNacosRegistriesInput(object):
     swagger_types = {
         'id': 'list[str]',
         'name': 'str',
-        'status': 'list[str]',
-        'vpc_id': 'str'
+        'status': 'list[str]'
     }
 
     attribute_map = {
         'id': 'Id',
         'name': 'Name',
-        'status': 'Status',
-        'vpc_id': 'VpcId'
+        'status': 'Status'
     }
 
-    def __init__(self, id=None, name=None, status=None, vpc_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, id=None, name=None, status=None, _configuration=None):  # noqa: E501
         """FilterForListNacosRegistriesInput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -55,7 +53,6 @@ class FilterForListNacosRegistriesInput(object):
         self._id = None
         self._name = None
         self._status = None
-        self._vpc_id = None
         self.discriminator = None
 
         if id is not None:
@@ -64,8 +61,6 @@ class FilterForListNacosRegistriesInput(object):
             self.name = name
         if status is not None:
             self.status = status
-        if vpc_id is not None:
-            self.vpc_id = vpc_id
 
     @property
     def id(self):
@@ -129,27 +124,6 @@ class FilterForListNacosRegistriesInput(object):
         """
 
         self._status = status
-
-    @property
-    def vpc_id(self):
-        """Gets the vpc_id of this FilterForListNacosRegistriesInput.  # noqa: E501
-
-
-        :return: The vpc_id of this FilterForListNacosRegistriesInput.  # noqa: E501
-        :rtype: str
-        """
-        return self._vpc_id
-
-    @vpc_id.setter
-    def vpc_id(self, vpc_id):
-        """Sets the vpc_id of this FilterForListNacosRegistriesInput.
-
-
-        :param vpc_id: The vpc_id of this FilterForListNacosRegistriesInput.  # noqa: E501
-        :type: str
-        """
-
-        self._vpc_id = vpc_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""
