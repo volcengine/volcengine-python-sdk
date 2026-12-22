@@ -425,6 +425,10 @@ def construct_type(*, value: object, type_: object) -> object:
 
     If the given value does not match the expected type then it is returned as-is.
     """
+    # Native floats already match; avoid typing reflection for each embedding coordinate.
+    if type_ is float and type(value) is float:
+        return value
+
     # we allow `object` as the input type because otherwise, passing things like
     # `Literal['value']` will be reported as a type error by type checkers
     type_ = cast("type[object]", type_)
