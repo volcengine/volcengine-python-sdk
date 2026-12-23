@@ -35,16 +35,16 @@ class UpdateMonitorTaskConfigResponse(object):
     swagger_types = {
         'modify_at': 'int',
         'task_id': 'int',
-        'version': 'str'
+        'version_info': 'str'
     }
 
     attribute_map = {
         'modify_at': 'ModifyAt',
         'task_id': 'TaskID',
-        'version': 'Version'
+        'version_info': 'versionInfo'
     }
 
-    def __init__(self, modify_at=None, task_id=None, version=None, _configuration=None):  # noqa: E501
+    def __init__(self, modify_at=None, task_id=None, version_info=None, _configuration=None):  # noqa: E501
         """UpdateMonitorTaskConfigResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -52,15 +52,15 @@ class UpdateMonitorTaskConfigResponse(object):
 
         self._modify_at = None
         self._task_id = None
-        self._version = None
+        self._version_info = None
         self.discriminator = None
 
         if modify_at is not None:
             self.modify_at = modify_at
         if task_id is not None:
             self.task_id = task_id
-        if version is not None:
-            self.version = version
+        if version_info is not None:
+            self.version_info = version_info
 
     @property
     def modify_at(self):
@@ -105,25 +105,25 @@ class UpdateMonitorTaskConfigResponse(object):
         self._task_id = task_id
 
     @property
-    def version(self):
-        """Gets the version of this UpdateMonitorTaskConfigResponse.  # noqa: E501
+    def version_info(self):
+        """Gets the version_info of this UpdateMonitorTaskConfigResponse.  # noqa: E501
 
 
-        :return: The version of this UpdateMonitorTaskConfigResponse.  # noqa: E501
+        :return: The version_info of this UpdateMonitorTaskConfigResponse.  # noqa: E501
         :rtype: str
         """
-        return self._version
+        return self._version_info
 
-    @version.setter
-    def version(self, version):
-        """Sets the version of this UpdateMonitorTaskConfigResponse.
+    @version_info.setter
+    def version_info(self, version_info):
+        """Sets the version_info of this UpdateMonitorTaskConfigResponse.
 
 
-        :param version: The version of this UpdateMonitorTaskConfigResponse.  # noqa: E501
+        :param version_info: The version_info of this UpdateMonitorTaskConfigResponse.  # noqa: E501
         :type: str
         """
 
-        self._version = version
+        self._version_info = version_info
 
     def to_dict(self):
         """Returns the model properties as a dict"""
