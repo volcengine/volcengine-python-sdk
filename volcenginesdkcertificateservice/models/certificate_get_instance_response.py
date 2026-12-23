@@ -44,18 +44,21 @@ class CertificateGetInstanceResponse(object):
         'instance_type': 'str',
         'is_certificate_revoked': 'bool',
         'is_certificate_sm': 'bool',
+        'multi_domain_instance_conf': 'MultiDomainInstanceConfForCertificateGetInstanceOutput',
         'not_after': 'str',
         'not_before': 'str',
         'order_brand': 'str',
         'order_organization_id': 'str',
         'order_period': 'int',
         'order_plan': 'str',
+        'order_validity_days': 'int',
         'project_name': 'str',
         'san': 'list[str]',
         'source_id': 'str',
         'status': 'str',
         'tag': 'str',
-        'tags': 'list[TagForCertificateGetInstanceOutput]'
+        'tags': 'list[TagForCertificateGetInstanceOutput]',
+        'validation_type': 'str'
     }
 
     attribute_map = {
@@ -70,21 +73,24 @@ class CertificateGetInstanceResponse(object):
         'instance_type': 'InstanceType',
         'is_certificate_revoked': 'IsCertificateRevoked',
         'is_certificate_sm': 'IsCertificateSm',
+        'multi_domain_instance_conf': 'MultiDomainInstanceConf',
         'not_after': 'NotAfter',
         'not_before': 'NotBefore',
         'order_brand': 'OrderBrand',
         'order_organization_id': 'OrderOrganizationId',
         'order_period': 'OrderPeriod',
         'order_plan': 'OrderPlan',
+        'order_validity_days': 'OrderValidityDays',
         'project_name': 'ProjectName',
         'san': 'San',
         'source_id': 'SourceId',
         'status': 'Status',
         'tag': 'Tag',
-        'tags': 'Tags'
+        'tags': 'Tags',
+        'validation_type': 'ValidationType'
     }
 
-    def __init__(self, account_id=None, certificate_detail=None, certificate_domain_type=None, common_name=None, created_time=None, encryption_certificate_detail=None, instance_id=None, instance_level=None, instance_type=None, is_certificate_revoked=None, is_certificate_sm=None, not_after=None, not_before=None, order_brand=None, order_organization_id=None, order_period=None, order_plan=None, project_name=None, san=None, source_id=None, status=None, tag=None, tags=None, _configuration=None):  # noqa: E501
+    def __init__(self, account_id=None, certificate_detail=None, certificate_domain_type=None, common_name=None, created_time=None, encryption_certificate_detail=None, instance_id=None, instance_level=None, instance_type=None, is_certificate_revoked=None, is_certificate_sm=None, multi_domain_instance_conf=None, not_after=None, not_before=None, order_brand=None, order_organization_id=None, order_period=None, order_plan=None, order_validity_days=None, project_name=None, san=None, source_id=None, status=None, tag=None, tags=None, validation_type=None, _configuration=None):  # noqa: E501
         """CertificateGetInstanceResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -101,18 +107,21 @@ class CertificateGetInstanceResponse(object):
         self._instance_type = None
         self._is_certificate_revoked = None
         self._is_certificate_sm = None
+        self._multi_domain_instance_conf = None
         self._not_after = None
         self._not_before = None
         self._order_brand = None
         self._order_organization_id = None
         self._order_period = None
         self._order_plan = None
+        self._order_validity_days = None
         self._project_name = None
         self._san = None
         self._source_id = None
         self._status = None
         self._tag = None
         self._tags = None
+        self._validation_type = None
         self.discriminator = None
 
         if account_id is not None:
@@ -137,6 +146,8 @@ class CertificateGetInstanceResponse(object):
             self.is_certificate_revoked = is_certificate_revoked
         if is_certificate_sm is not None:
             self.is_certificate_sm = is_certificate_sm
+        if multi_domain_instance_conf is not None:
+            self.multi_domain_instance_conf = multi_domain_instance_conf
         if not_after is not None:
             self.not_after = not_after
         if not_before is not None:
@@ -149,6 +160,8 @@ class CertificateGetInstanceResponse(object):
             self.order_period = order_period
         if order_plan is not None:
             self.order_plan = order_plan
+        if order_validity_days is not None:
+            self.order_validity_days = order_validity_days
         if project_name is not None:
             self.project_name = project_name
         if san is not None:
@@ -161,6 +174,8 @@ class CertificateGetInstanceResponse(object):
             self.tag = tag
         if tags is not None:
             self.tags = tags
+        if validation_type is not None:
+            self.validation_type = validation_type
 
     @property
     def account_id(self):
@@ -394,6 +409,27 @@ class CertificateGetInstanceResponse(object):
         self._is_certificate_sm = is_certificate_sm
 
     @property
+    def multi_domain_instance_conf(self):
+        """Gets the multi_domain_instance_conf of this CertificateGetInstanceResponse.  # noqa: E501
+
+
+        :return: The multi_domain_instance_conf of this CertificateGetInstanceResponse.  # noqa: E501
+        :rtype: MultiDomainInstanceConfForCertificateGetInstanceOutput
+        """
+        return self._multi_domain_instance_conf
+
+    @multi_domain_instance_conf.setter
+    def multi_domain_instance_conf(self, multi_domain_instance_conf):
+        """Sets the multi_domain_instance_conf of this CertificateGetInstanceResponse.
+
+
+        :param multi_domain_instance_conf: The multi_domain_instance_conf of this CertificateGetInstanceResponse.  # noqa: E501
+        :type: MultiDomainInstanceConfForCertificateGetInstanceOutput
+        """
+
+        self._multi_domain_instance_conf = multi_domain_instance_conf
+
+    @property
     def not_after(self):
         """Gets the not_after of this CertificateGetInstanceResponse.  # noqa: E501
 
@@ -520,6 +556,27 @@ class CertificateGetInstanceResponse(object):
         self._order_plan = order_plan
 
     @property
+    def order_validity_days(self):
+        """Gets the order_validity_days of this CertificateGetInstanceResponse.  # noqa: E501
+
+
+        :return: The order_validity_days of this CertificateGetInstanceResponse.  # noqa: E501
+        :rtype: int
+        """
+        return self._order_validity_days
+
+    @order_validity_days.setter
+    def order_validity_days(self, order_validity_days):
+        """Sets the order_validity_days of this CertificateGetInstanceResponse.
+
+
+        :param order_validity_days: The order_validity_days of this CertificateGetInstanceResponse.  # noqa: E501
+        :type: int
+        """
+
+        self._order_validity_days = order_validity_days
+
+    @property
     def project_name(self):
         """Gets the project_name of this CertificateGetInstanceResponse.  # noqa: E501
 
@@ -644,6 +701,27 @@ class CertificateGetInstanceResponse(object):
         """
 
         self._tags = tags
+
+    @property
+    def validation_type(self):
+        """Gets the validation_type of this CertificateGetInstanceResponse.  # noqa: E501
+
+
+        :return: The validation_type of this CertificateGetInstanceResponse.  # noqa: E501
+        :rtype: str
+        """
+        return self._validation_type
+
+    @validation_type.setter
+    def validation_type(self, validation_type):
+        """Sets the validation_type of this CertificateGetInstanceResponse.
+
+
+        :param validation_type: The validation_type of this CertificateGetInstanceResponse.  # noqa: E501
+        :type: str
+        """
+
+        self._validation_type = validation_type
 
     def to_dict(self):
         """Returns the model properties as a dict"""

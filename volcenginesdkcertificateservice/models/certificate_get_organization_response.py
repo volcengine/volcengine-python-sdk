@@ -48,7 +48,8 @@ class CertificateGetOrganizationResponse(object):
         'project_name': 'str',
         'province': 'str',
         'tag': 'str',
-        'tags': 'list[TagForCertificateGetOrganizationOutput]'
+        'tags': 'list[TagForCertificateGetOrganizationOutput]',
+        'type': 'str'
     }
 
     attribute_map = {
@@ -67,10 +68,11 @@ class CertificateGetOrganizationResponse(object):
         'project_name': 'ProjectName',
         'province': 'Province',
         'tag': 'Tag',
-        'tags': 'Tags'
+        'tags': 'Tags',
+        'type': 'Type'
     }
 
-    def __init__(self, account=None, address=None, business_license_no=None, city=None, contact=None, country=None, created_time=None, department=None, email=None, name=None, organization_id=None, postal_code=None, project_name=None, province=None, tag=None, tags=None, _configuration=None):  # noqa: E501
+    def __init__(self, account=None, address=None, business_license_no=None, city=None, contact=None, country=None, created_time=None, department=None, email=None, name=None, organization_id=None, postal_code=None, project_name=None, province=None, tag=None, tags=None, type=None, _configuration=None):  # noqa: E501
         """CertificateGetOrganizationResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -92,6 +94,7 @@ class CertificateGetOrganizationResponse(object):
         self._province = None
         self._tag = None
         self._tags = None
+        self._type = None
         self.discriminator = None
 
         if account is not None:
@@ -126,6 +129,8 @@ class CertificateGetOrganizationResponse(object):
             self.tag = tag
         if tags is not None:
             self.tags = tags
+        if type is not None:
+            self.type = type
 
     @property
     def account(self):
@@ -462,6 +467,27 @@ class CertificateGetOrganizationResponse(object):
         """
 
         self._tags = tags
+
+    @property
+    def type(self):
+        """Gets the type of this CertificateGetOrganizationResponse.  # noqa: E501
+
+
+        :return: The type of this CertificateGetOrganizationResponse.  # noqa: E501
+        :rtype: str
+        """
+        return self._type
+
+    @type.setter
+    def type(self, type):
+        """Sets the type of this CertificateGetOrganizationResponse.
+
+
+        :param type: The type of this CertificateGetOrganizationResponse.  # noqa: E501
+        :type: str
+        """
+
+        self._type = type
 
     def to_dict(self):
         """Returns the model properties as a dict"""
