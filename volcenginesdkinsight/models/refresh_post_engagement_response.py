@@ -35,8 +35,8 @@ class RefreshPostEngagementResponse(object):
     swagger_types = {
         'created_at': 'int',
         'items': 'list[ItemForRefreshPostEngagementOutput]',
+        'not_submitted_count': 'int',
         'refresh_id': 'str',
-        'skipped_count': 'int',
         'submitted_count': 'int',
         'total_count': 'int'
     }
@@ -44,13 +44,13 @@ class RefreshPostEngagementResponse(object):
     attribute_map = {
         'created_at': 'CreatedAt',
         'items': 'Items',
+        'not_submitted_count': 'NotSubmittedCount',
         'refresh_id': 'RefreshID',
-        'skipped_count': 'SkippedCount',
         'submitted_count': 'SubmittedCount',
         'total_count': 'TotalCount'
     }
 
-    def __init__(self, created_at=None, items=None, refresh_id=None, skipped_count=None, submitted_count=None, total_count=None, _configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, items=None, not_submitted_count=None, refresh_id=None, submitted_count=None, total_count=None, _configuration=None):  # noqa: E501
         """RefreshPostEngagementResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -58,8 +58,8 @@ class RefreshPostEngagementResponse(object):
 
         self._created_at = None
         self._items = None
+        self._not_submitted_count = None
         self._refresh_id = None
-        self._skipped_count = None
         self._submitted_count = None
         self._total_count = None
         self.discriminator = None
@@ -68,10 +68,10 @@ class RefreshPostEngagementResponse(object):
             self.created_at = created_at
         if items is not None:
             self.items = items
+        if not_submitted_count is not None:
+            self.not_submitted_count = not_submitted_count
         if refresh_id is not None:
             self.refresh_id = refresh_id
-        if skipped_count is not None:
-            self.skipped_count = skipped_count
         if submitted_count is not None:
             self.submitted_count = submitted_count
         if total_count is not None:
@@ -120,6 +120,27 @@ class RefreshPostEngagementResponse(object):
         self._items = items
 
     @property
+    def not_submitted_count(self):
+        """Gets the not_submitted_count of this RefreshPostEngagementResponse.  # noqa: E501
+
+
+        :return: The not_submitted_count of this RefreshPostEngagementResponse.  # noqa: E501
+        :rtype: int
+        """
+        return self._not_submitted_count
+
+    @not_submitted_count.setter
+    def not_submitted_count(self, not_submitted_count):
+        """Sets the not_submitted_count of this RefreshPostEngagementResponse.
+
+
+        :param not_submitted_count: The not_submitted_count of this RefreshPostEngagementResponse.  # noqa: E501
+        :type: int
+        """
+
+        self._not_submitted_count = not_submitted_count
+
+    @property
     def refresh_id(self):
         """Gets the refresh_id of this RefreshPostEngagementResponse.  # noqa: E501
 
@@ -139,27 +160,6 @@ class RefreshPostEngagementResponse(object):
         """
 
         self._refresh_id = refresh_id
-
-    @property
-    def skipped_count(self):
-        """Gets the skipped_count of this RefreshPostEngagementResponse.  # noqa: E501
-
-
-        :return: The skipped_count of this RefreshPostEngagementResponse.  # noqa: E501
-        :rtype: int
-        """
-        return self._skipped_count
-
-    @skipped_count.setter
-    def skipped_count(self, skipped_count):
-        """Sets the skipped_count of this RefreshPostEngagementResponse.
-
-
-        :param skipped_count: The skipped_count of this RefreshPostEngagementResponse.  # noqa: E501
-        :type: int
-        """
-
-        self._skipped_count = skipped_count
 
     @property
     def submitted_count(self):
