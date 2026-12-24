@@ -34,6 +34,7 @@ class CreateNacosRegistryRequest(object):
     """
     swagger_types = {
         'charge_spec': 'ChargeSpecForCreateNacosRegistryInput',
+        'deletion_protection_enabled': 'bool',
         'env': 'list[EnvForCreateNacosRegistryInput]',
         'instance_spec': 'str',
         'monitor_spec': 'MonitorSpecForCreateNacosRegistryInput',
@@ -47,6 +48,7 @@ class CreateNacosRegistryRequest(object):
 
     attribute_map = {
         'charge_spec': 'ChargeSpec',
+        'deletion_protection_enabled': 'DeletionProtectionEnabled',
         'env': 'Env',
         'instance_spec': 'InstanceSpec',
         'monitor_spec': 'MonitorSpec',
@@ -58,13 +60,14 @@ class CreateNacosRegistryRequest(object):
         'tags': 'Tags'
     }
 
-    def __init__(self, charge_spec=None, env=None, instance_spec=None, monitor_spec=None, name=None, network_spec=None, project_name=None, registry_version=None, replicas=None, tags=None, _configuration=None):  # noqa: E501
+    def __init__(self, charge_spec=None, deletion_protection_enabled=None, env=None, instance_spec=None, monitor_spec=None, name=None, network_spec=None, project_name=None, registry_version=None, replicas=None, tags=None, _configuration=None):  # noqa: E501
         """CreateNacosRegistryRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
         self._charge_spec = None
+        self._deletion_protection_enabled = None
         self._env = None
         self._instance_spec = None
         self._monitor_spec = None
@@ -78,6 +81,8 @@ class CreateNacosRegistryRequest(object):
 
         if charge_spec is not None:
             self.charge_spec = charge_spec
+        if deletion_protection_enabled is not None:
+            self.deletion_protection_enabled = deletion_protection_enabled
         if env is not None:
             self.env = env
         self.instance_spec = instance_spec
@@ -113,6 +118,27 @@ class CreateNacosRegistryRequest(object):
         """
 
         self._charge_spec = charge_spec
+
+    @property
+    def deletion_protection_enabled(self):
+        """Gets the deletion_protection_enabled of this CreateNacosRegistryRequest.  # noqa: E501
+
+
+        :return: The deletion_protection_enabled of this CreateNacosRegistryRequest.  # noqa: E501
+        :rtype: bool
+        """
+        return self._deletion_protection_enabled
+
+    @deletion_protection_enabled.setter
+    def deletion_protection_enabled(self, deletion_protection_enabled):
+        """Sets the deletion_protection_enabled of this CreateNacosRegistryRequest.
+
+
+        :param deletion_protection_enabled: The deletion_protection_enabled of this CreateNacosRegistryRequest.  # noqa: E501
+        :type: bool
+        """
+
+        self._deletion_protection_enabled = deletion_protection_enabled
 
     @property
     def env(self):

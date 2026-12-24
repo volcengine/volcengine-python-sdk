@@ -33,24 +33,29 @@ class UpdateNacosRegistryResponse(object):
                             and the value is json key in definition.
     """
     swagger_types = {
-        'id': 'str'
+        'id': 'str',
+        'tags': 'list[TagForUpdateNacosRegistryOutput]'
     }
 
     attribute_map = {
-        'id': 'Id'
+        'id': 'Id',
+        'tags': 'Tags'
     }
 
-    def __init__(self, id=None, _configuration=None):  # noqa: E501
+    def __init__(self, id=None, tags=None, _configuration=None):  # noqa: E501
         """UpdateNacosRegistryResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
         self._id = None
+        self._tags = None
         self.discriminator = None
 
         if id is not None:
             self.id = id
+        if tags is not None:
+            self.tags = tags
 
     @property
     def id(self):
@@ -72,6 +77,27 @@ class UpdateNacosRegistryResponse(object):
         """
 
         self._id = id
+
+    @property
+    def tags(self):
+        """Gets the tags of this UpdateNacosRegistryResponse.  # noqa: E501
+
+
+        :return: The tags of this UpdateNacosRegistryResponse.  # noqa: E501
+        :rtype: list[TagForUpdateNacosRegistryOutput]
+        """
+        return self._tags
+
+    @tags.setter
+    def tags(self, tags):
+        """Sets the tags of this UpdateNacosRegistryResponse.
+
+
+        :param tags: The tags of this UpdateNacosRegistryResponse.  # noqa: E501
+        :type: list[TagForUpdateNacosRegistryOutput]
+        """
+
+        self._tags = tags
 
     def to_dict(self):
         """Returns the model properties as a dict"""
