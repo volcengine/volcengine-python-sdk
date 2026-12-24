@@ -45,6 +45,7 @@ class CertificateGetInstanceListRequest(object):
         'page_size': 'int',
         'project_name': 'str',
         'status': 'list[str]',
+        'subscription_id': 'str',
         'tag': 'str',
         'tag_filters': 'list[TagFilterForCertificateGetInstanceListInput]'
     }
@@ -62,11 +63,12 @@ class CertificateGetInstanceListRequest(object):
         'page_size': 'PageSize',
         'project_name': 'ProjectName',
         'status': 'Status',
+        'subscription_id': 'SubscriptionId',
         'tag': 'Tag',
         'tag_filters': 'TagFilters'
     }
 
-    def __init__(self, certificate_expire_after=None, certificate_expire_before=None, common_name=None, domain=None, instance_ids=None, instance_type=None, is_revoked=None, is_valid=None, page_number=None, page_size=None, project_name=None, status=None, tag=None, tag_filters=None, _configuration=None):  # noqa: E501
+    def __init__(self, certificate_expire_after=None, certificate_expire_before=None, common_name=None, domain=None, instance_ids=None, instance_type=None, is_revoked=None, is_valid=None, page_number=None, page_size=None, project_name=None, status=None, subscription_id=None, tag=None, tag_filters=None, _configuration=None):  # noqa: E501
         """CertificateGetInstanceListRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -84,6 +86,7 @@ class CertificateGetInstanceListRequest(object):
         self._page_size = None
         self._project_name = None
         self._status = None
+        self._subscription_id = None
         self._tag = None
         self._tag_filters = None
         self.discriminator = None
@@ -112,6 +115,8 @@ class CertificateGetInstanceListRequest(object):
             self.project_name = project_name
         if status is not None:
             self.status = status
+        if subscription_id is not None:
+            self.subscription_id = subscription_id
         if tag is not None:
             self.tag = tag
         if tag_filters is not None:
@@ -383,6 +388,27 @@ class CertificateGetInstanceListRequest(object):
             )
 
         self._status = status
+
+    @property
+    def subscription_id(self):
+        """Gets the subscription_id of this CertificateGetInstanceListRequest.  # noqa: E501
+
+
+        :return: The subscription_id of this CertificateGetInstanceListRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._subscription_id
+
+    @subscription_id.setter
+    def subscription_id(self, subscription_id):
+        """Sets the subscription_id of this CertificateGetInstanceListRequest.
+
+
+        :param subscription_id: The subscription_id of this CertificateGetInstanceListRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._subscription_id = subscription_id
 
     @property
     def tag(self):

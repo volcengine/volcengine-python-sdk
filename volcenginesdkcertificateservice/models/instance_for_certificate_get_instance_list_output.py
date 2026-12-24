@@ -48,6 +48,7 @@ class InstanceForCertificateGetInstanceListOutput(object):
         'not_before': 'str',
         'order_brand': 'str',
         'order_period': 'int',
+        'order_validity_days': 'int',
         'project_name': 'str',
         'san': 'list[str]',
         'source_id': 'str',
@@ -72,6 +73,7 @@ class InstanceForCertificateGetInstanceListOutput(object):
         'not_before': 'NotBefore',
         'order_brand': 'OrderBrand',
         'order_period': 'OrderPeriod',
+        'order_validity_days': 'OrderValidityDays',
         'project_name': 'ProjectName',
         'san': 'San',
         'source_id': 'SourceId',
@@ -80,7 +82,7 @@ class InstanceForCertificateGetInstanceListOutput(object):
         'tags': 'Tags'
     }
 
-    def __init__(self, account_id=None, certificate_domain_type=None, certificate_key_algorithm=None, common_name=None, created_time=None, instance_id=None, instance_level=None, instance_type=None, is_certificate_revoked=None, is_certificate_sm=None, issuer=None, not_after=None, not_before=None, order_brand=None, order_period=None, project_name=None, san=None, source_id=None, status=None, tag=None, tags=None, _configuration=None):  # noqa: E501
+    def __init__(self, account_id=None, certificate_domain_type=None, certificate_key_algorithm=None, common_name=None, created_time=None, instance_id=None, instance_level=None, instance_type=None, is_certificate_revoked=None, is_certificate_sm=None, issuer=None, not_after=None, not_before=None, order_brand=None, order_period=None, order_validity_days=None, project_name=None, san=None, source_id=None, status=None, tag=None, tags=None, _configuration=None):  # noqa: E501
         """InstanceForCertificateGetInstanceListOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -101,6 +103,7 @@ class InstanceForCertificateGetInstanceListOutput(object):
         self._not_before = None
         self._order_brand = None
         self._order_period = None
+        self._order_validity_days = None
         self._project_name = None
         self._san = None
         self._source_id = None
@@ -139,6 +142,8 @@ class InstanceForCertificateGetInstanceListOutput(object):
             self.order_brand = order_brand
         if order_period is not None:
             self.order_period = order_period
+        if order_validity_days is not None:
+            self.order_validity_days = order_validity_days
         if project_name is not None:
             self.project_name = project_name
         if san is not None:
@@ -466,6 +471,27 @@ class InstanceForCertificateGetInstanceListOutput(object):
         """
 
         self._order_period = order_period
+
+    @property
+    def order_validity_days(self):
+        """Gets the order_validity_days of this InstanceForCertificateGetInstanceListOutput.  # noqa: E501
+
+
+        :return: The order_validity_days of this InstanceForCertificateGetInstanceListOutput.  # noqa: E501
+        :rtype: int
+        """
+        return self._order_validity_days
+
+    @order_validity_days.setter
+    def order_validity_days(self, order_validity_days):
+        """Sets the order_validity_days of this InstanceForCertificateGetInstanceListOutput.
+
+
+        :param order_validity_days: The order_validity_days of this InstanceForCertificateGetInstanceListOutput.  # noqa: E501
+        :type: int
+        """
+
+        self._order_validity_days = order_validity_days
 
     @property
     def project_name(self):
