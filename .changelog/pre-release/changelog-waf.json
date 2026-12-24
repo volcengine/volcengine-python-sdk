@@ -1,8 +1,0 @@
-{
-  "actions": [
-    "CreateVolcWafServicesByBytePlusCDN"
-  ],
-  "description": "WAF: 修改 CreateVolcWafServicesByBytePlusCDN",
-  "modules": "service/waf",
-  "type": "breaking-change"
-}

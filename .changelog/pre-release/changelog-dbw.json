@@ -1,9 +1,0 @@
-{
-  "actions": [
-    "DescribeFullSqlStatus",
-    "DescribeSqlAuditStatus"
-  ],
-  "description": "DBW: 修改 DescribeFullSqlStatus, DescribeSqlAuditStatus",
-  "modules": "service/dbw",
-  "type": "feature"
-}
