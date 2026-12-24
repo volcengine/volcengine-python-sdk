@@ -1,0 +1,10 @@
+{
+  "actions": [
+    "CreateNatProxyRule",
+    "ModifyNatProxyAttributes",
+    "ModifyNatProxyRuleAttributes"
+  ],
+  "description": "NATGATEWAY: 修改 CreateNatProxyRule, ModifyNatProxyAttributes, ModifyNatProxyRuleAttributes",
+  "modules": "service/natgateway",
+  "type": "feature"
+}

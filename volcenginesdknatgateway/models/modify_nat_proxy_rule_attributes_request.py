@@ -79,7 +79,8 @@ class ModifyNatProxyRuleAttributesRequest(object):
             self.domain_patterns = domain_patterns
         if egress_type is not None:
             self.egress_type = egress_type
-        self.eip_ids = eip_ids
+        if eip_ids is not None:
+            self.eip_ids = eip_ids
         if priority is not None:
             self.priority = priority
         if proxy_rule_action is not None:
@@ -171,8 +172,6 @@ class ModifyNatProxyRuleAttributesRequest(object):
         :param eip_ids: The eip_ids of this ModifyNatProxyRuleAttributesRequest.  # noqa: E501
         :type: str
         """
-        if self._configuration.client_side_validation and eip_ids is None:
-            raise ValueError("Invalid value for `eip_ids`, must not be `None`")  # noqa: E501
 
         self._eip_ids = eip_ids
 
