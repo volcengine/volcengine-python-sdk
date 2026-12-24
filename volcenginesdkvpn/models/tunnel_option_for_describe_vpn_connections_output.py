@@ -36,11 +36,12 @@ class TunnelOptionForDescribeVpnConnectionsOutput(object):
         'connect_status': 'str',
         'customer_gateway_id': 'str',
         'dpd_action': 'str',
+        'dpd_mode': 'str',
         'ike_config': 'IkeConfigForDescribeVpnConnectionsOutput',
         'ipsec_config': 'IpsecConfigForDescribeVpnConnectionsOutput',
         'nat_traversal': 'bool',
         'role': 'str',
-        'tunnel_bgp_info': 'BgpInfoForDescribeVpnConnectionsOutput',
+        'tunnel_bgp_info': 'TunnelBgpInfoForDescribeVpnConnectionsOutput',
         'tunnel_id': 'str'
     }
 
@@ -48,6 +49,7 @@ class TunnelOptionForDescribeVpnConnectionsOutput(object):
         'connect_status': 'ConnectStatus',
         'customer_gateway_id': 'CustomerGatewayId',
         'dpd_action': 'DpdAction',
+        'dpd_mode': 'DpdMode',
         'ike_config': 'IkeConfig',
         'ipsec_config': 'IpsecConfig',
         'nat_traversal': 'NatTraversal',
@@ -56,7 +58,7 @@ class TunnelOptionForDescribeVpnConnectionsOutput(object):
         'tunnel_id': 'TunnelId'
     }
 
-    def __init__(self, connect_status=None, customer_gateway_id=None, dpd_action=None, ike_config=None, ipsec_config=None, nat_traversal=None, role=None, tunnel_bgp_info=None, tunnel_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, connect_status=None, customer_gateway_id=None, dpd_action=None, dpd_mode=None, ike_config=None, ipsec_config=None, nat_traversal=None, role=None, tunnel_bgp_info=None, tunnel_id=None, _configuration=None):  # noqa: E501
         """TunnelOptionForDescribeVpnConnectionsOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -65,6 +67,7 @@ class TunnelOptionForDescribeVpnConnectionsOutput(object):
         self._connect_status = None
         self._customer_gateway_id = None
         self._dpd_action = None
+        self._dpd_mode = None
         self._ike_config = None
         self._ipsec_config = None
         self._nat_traversal = None
@@ -79,6 +82,8 @@ class TunnelOptionForDescribeVpnConnectionsOutput(object):
             self.customer_gateway_id = customer_gateway_id
         if dpd_action is not None:
             self.dpd_action = dpd_action
+        if dpd_mode is not None:
+            self.dpd_mode = dpd_mode
         if ike_config is not None:
             self.ike_config = ike_config
         if ipsec_config is not None:
@@ -154,6 +159,27 @@ class TunnelOptionForDescribeVpnConnectionsOutput(object):
         """
 
         self._dpd_action = dpd_action
+
+    @property
+    def dpd_mode(self):
+        """Gets the dpd_mode of this TunnelOptionForDescribeVpnConnectionsOutput.  # noqa: E501
+
+
+        :return: The dpd_mode of this TunnelOptionForDescribeVpnConnectionsOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._dpd_mode
+
+    @dpd_mode.setter
+    def dpd_mode(self, dpd_mode):
+        """Sets the dpd_mode of this TunnelOptionForDescribeVpnConnectionsOutput.
+
+
+        :param dpd_mode: The dpd_mode of this TunnelOptionForDescribeVpnConnectionsOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._dpd_mode = dpd_mode
 
     @property
     def ike_config(self):
@@ -245,7 +271,7 @@ class TunnelOptionForDescribeVpnConnectionsOutput(object):
 
 
         :return: The tunnel_bgp_info of this TunnelOptionForDescribeVpnConnectionsOutput.  # noqa: E501
-        :rtype: BgpInfoForDescribeVpnConnectionsOutput
+        :rtype: TunnelBgpInfoForDescribeVpnConnectionsOutput
         """
         return self._tunnel_bgp_info
 
@@ -255,7 +281,7 @@ class TunnelOptionForDescribeVpnConnectionsOutput(object):
 
 
         :param tunnel_bgp_info: The tunnel_bgp_info of this TunnelOptionForDescribeVpnConnectionsOutput.  # noqa: E501
-        :type: BgpInfoForDescribeVpnConnectionsOutput
+        :type: TunnelBgpInfoForDescribeVpnConnectionsOutput
         """
 
         self._tunnel_bgp_info = tunnel_bgp_info

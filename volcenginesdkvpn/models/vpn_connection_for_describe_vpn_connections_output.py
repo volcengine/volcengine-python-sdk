@@ -38,12 +38,14 @@ class VpnConnectionForDescribeVpnConnectionsOutput(object):
         'attach_type': 'str',
         'bgp_info': 'BgpInfoForDescribeVpnConnectionsOutput',
         'business_status': 'str',
+        'cdt_enabled': 'bool',
         'connect_status': 'str',
         'creation_time': 'str',
         'customer_gateway_id': 'str',
         'deleted_time': 'str',
         'description': 'str',
         'dpd_action': 'str',
+        'dpd_mode': 'str',
         'dual_tunnel_enabled': 'bool',
         'enable_tunnels_bgp': 'bool',
         'health_checkers': 'list[HealthCheckerForDescribeVpnConnectionsOutput]',
@@ -77,12 +79,14 @@ class VpnConnectionForDescribeVpnConnectionsOutput(object):
         'attach_type': 'AttachType',
         'bgp_info': 'BgpInfo',
         'business_status': 'BusinessStatus',
+        'cdt_enabled': 'CdtEnabled',
         'connect_status': 'ConnectStatus',
         'creation_time': 'CreationTime',
         'customer_gateway_id': 'CustomerGatewayId',
         'deleted_time': 'DeletedTime',
         'description': 'Description',
         'dpd_action': 'DpdAction',
+        'dpd_mode': 'DpdMode',
         'dual_tunnel_enabled': 'DualTunnelEnabled',
         'enable_tunnels_bgp': 'EnableTunnelsBgp',
         'health_checkers': 'HealthCheckers',
@@ -110,7 +114,7 @@ class VpnConnectionForDescribeVpnConnectionsOutput(object):
         'zone_id': 'ZoneId'
     }
 
-    def __init__(self, account_id=None, attach_status=None, attach_type=None, bgp_info=None, business_status=None, connect_status=None, creation_time=None, customer_gateway_id=None, deleted_time=None, description=None, dpd_action=None, dual_tunnel_enabled=None, enable_tunnels_bgp=None, health_checkers=None, ike_config=None, ip_address=None, ipsec_config=None, is_blocked=None, local_subnet=None, log_enabled=None, nat_traversal=None, negotiate_instantly=None, overdue_time=None, project_name=None, remote_subnet=None, request_id=None, spec=None, status=None, tags=None, transit_router_id=None, tunnel_options=None, update_time=None, vpn_connection_id=None, vpn_connection_name=None, vpn_gateway_id=None, zone_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, account_id=None, attach_status=None, attach_type=None, bgp_info=None, business_status=None, cdt_enabled=None, connect_status=None, creation_time=None, customer_gateway_id=None, deleted_time=None, description=None, dpd_action=None, dpd_mode=None, dual_tunnel_enabled=None, enable_tunnels_bgp=None, health_checkers=None, ike_config=None, ip_address=None, ipsec_config=None, is_blocked=None, local_subnet=None, log_enabled=None, nat_traversal=None, negotiate_instantly=None, overdue_time=None, project_name=None, remote_subnet=None, request_id=None, spec=None, status=None, tags=None, transit_router_id=None, tunnel_options=None, update_time=None, vpn_connection_id=None, vpn_connection_name=None, vpn_gateway_id=None, zone_id=None, _configuration=None):  # noqa: E501
         """VpnConnectionForDescribeVpnConnectionsOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -121,12 +125,14 @@ class VpnConnectionForDescribeVpnConnectionsOutput(object):
         self._attach_type = None
         self._bgp_info = None
         self._business_status = None
+        self._cdt_enabled = None
         self._connect_status = None
         self._creation_time = None
         self._customer_gateway_id = None
         self._deleted_time = None
         self._description = None
         self._dpd_action = None
+        self._dpd_mode = None
         self._dual_tunnel_enabled = None
         self._enable_tunnels_bgp = None
         self._health_checkers = None
@@ -164,6 +170,8 @@ class VpnConnectionForDescribeVpnConnectionsOutput(object):
             self.bgp_info = bgp_info
         if business_status is not None:
             self.business_status = business_status
+        if cdt_enabled is not None:
+            self.cdt_enabled = cdt_enabled
         if connect_status is not None:
             self.connect_status = connect_status
         if creation_time is not None:
@@ -176,6 +184,8 @@ class VpnConnectionForDescribeVpnConnectionsOutput(object):
             self.description = description
         if dpd_action is not None:
             self.dpd_action = dpd_action
+        if dpd_mode is not None:
+            self.dpd_mode = dpd_mode
         if dual_tunnel_enabled is not None:
             self.dual_tunnel_enabled = dual_tunnel_enabled
         if enable_tunnels_bgp is not None:
@@ -333,6 +343,27 @@ class VpnConnectionForDescribeVpnConnectionsOutput(object):
         self._business_status = business_status
 
     @property
+    def cdt_enabled(self):
+        """Gets the cdt_enabled of this VpnConnectionForDescribeVpnConnectionsOutput.  # noqa: E501
+
+
+        :return: The cdt_enabled of this VpnConnectionForDescribeVpnConnectionsOutput.  # noqa: E501
+        :rtype: bool
+        """
+        return self._cdt_enabled
+
+    @cdt_enabled.setter
+    def cdt_enabled(self, cdt_enabled):
+        """Sets the cdt_enabled of this VpnConnectionForDescribeVpnConnectionsOutput.
+
+
+        :param cdt_enabled: The cdt_enabled of this VpnConnectionForDescribeVpnConnectionsOutput.  # noqa: E501
+        :type: bool
+        """
+
+        self._cdt_enabled = cdt_enabled
+
+    @property
     def connect_status(self):
         """Gets the connect_status of this VpnConnectionForDescribeVpnConnectionsOutput.  # noqa: E501
 
@@ -457,6 +488,27 @@ class VpnConnectionForDescribeVpnConnectionsOutput(object):
         """
 
         self._dpd_action = dpd_action
+
+    @property
+    def dpd_mode(self):
+        """Gets the dpd_mode of this VpnConnectionForDescribeVpnConnectionsOutput.  # noqa: E501
+
+
+        :return: The dpd_mode of this VpnConnectionForDescribeVpnConnectionsOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._dpd_mode
+
+    @dpd_mode.setter
+    def dpd_mode(self, dpd_mode):
+        """Sets the dpd_mode of this VpnConnectionForDescribeVpnConnectionsOutput.
+
+
+        :param dpd_mode: The dpd_mode of this VpnConnectionForDescribeVpnConnectionsOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._dpd_mode = dpd_mode
 
     @property
     def dual_tunnel_enabled(self):
