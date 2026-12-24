@@ -39,6 +39,7 @@ class DescribeImagesRequest(object):
         'instance_type_id': 'str',
         'is_lts': 'bool',
         'is_support_cloud_init': 'bool',
+        'lifecycle_status': 'list[str]',
         'max_results': 'int',
         'next_token': 'str',
         'os_type': 'str',
@@ -56,6 +57,7 @@ class DescribeImagesRequest(object):
         'instance_type_id': 'InstanceTypeId',
         'is_lts': 'IsLTS',
         'is_support_cloud_init': 'IsSupportCloudInit',
+        'lifecycle_status': 'LifecycleStatus',
         'max_results': 'MaxResults',
         'next_token': 'NextToken',
         'os_type': 'OsType',
@@ -66,7 +68,7 @@ class DescribeImagesRequest(object):
         'visibility': 'Visibility'
     }
 
-    def __init__(self, image_ids=None, image_name=None, image_status=None, instance_type_id=None, is_lts=None, is_support_cloud_init=None, max_results=None, next_token=None, os_type=None, platform=None, project_name=None, status=None, tag_filters=None, visibility=None, _configuration=None):  # noqa: E501
+    def __init__(self, image_ids=None, image_name=None, image_status=None, instance_type_id=None, is_lts=None, is_support_cloud_init=None, lifecycle_status=None, max_results=None, next_token=None, os_type=None, platform=None, project_name=None, status=None, tag_filters=None, visibility=None, _configuration=None):  # noqa: E501
         """DescribeImagesRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -78,6 +80,7 @@ class DescribeImagesRequest(object):
         self._instance_type_id = None
         self._is_lts = None
         self._is_support_cloud_init = None
+        self._lifecycle_status = None
         self._max_results = None
         self._next_token = None
         self._os_type = None
@@ -100,6 +103,8 @@ class DescribeImagesRequest(object):
             self.is_lts = is_lts
         if is_support_cloud_init is not None:
             self.is_support_cloud_init = is_support_cloud_init
+        if lifecycle_status is not None:
+            self.lifecycle_status = lifecycle_status
         if max_results is not None:
             self.max_results = max_results
         if next_token is not None:
@@ -242,6 +247,27 @@ class DescribeImagesRequest(object):
         """
 
         self._is_support_cloud_init = is_support_cloud_init
+
+    @property
+    def lifecycle_status(self):
+        """Gets the lifecycle_status of this DescribeImagesRequest.  # noqa: E501
+
+
+        :return: The lifecycle_status of this DescribeImagesRequest.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._lifecycle_status
+
+    @lifecycle_status.setter
+    def lifecycle_status(self, lifecycle_status):
+        """Sets the lifecycle_status of this DescribeImagesRequest.
+
+
+        :param lifecycle_status: The lifecycle_status of this DescribeImagesRequest.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._lifecycle_status = lifecycle_status
 
     @property
     def max_results(self):

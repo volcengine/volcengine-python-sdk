@@ -38,7 +38,8 @@ class NetworkForDescribeInstanceTypesOutput(object):
         'maximum_network_interfaces': 'int',
         'maximum_private_ipv4_addresses_per_network_interface': 'int',
         'maximum_queues_per_network_interface': 'int',
-        'maximum_throughput_kpps': 'int'
+        'maximum_throughput_kpps': 'int',
+        'vrdma_cross_s2_bandwidth_mbps': 'int'
     }
 
     attribute_map = {
@@ -47,10 +48,11 @@ class NetworkForDescribeInstanceTypesOutput(object):
         'maximum_network_interfaces': 'MaximumNetworkInterfaces',
         'maximum_private_ipv4_addresses_per_network_interface': 'MaximumPrivateIpv4AddressesPerNetworkInterface',
         'maximum_queues_per_network_interface': 'MaximumQueuesPerNetworkInterface',
-        'maximum_throughput_kpps': 'MaximumThroughputKpps'
+        'maximum_throughput_kpps': 'MaximumThroughputKpps',
+        'vrdma_cross_s2_bandwidth_mbps': 'VrdmaCrossS2BandwidthMbps'
     }
 
-    def __init__(self, baseline_bandwidth_mbps=None, maximum_bandwidth_mbps=None, maximum_network_interfaces=None, maximum_private_ipv4_addresses_per_network_interface=None, maximum_queues_per_network_interface=None, maximum_throughput_kpps=None, _configuration=None):  # noqa: E501
+    def __init__(self, baseline_bandwidth_mbps=None, maximum_bandwidth_mbps=None, maximum_network_interfaces=None, maximum_private_ipv4_addresses_per_network_interface=None, maximum_queues_per_network_interface=None, maximum_throughput_kpps=None, vrdma_cross_s2_bandwidth_mbps=None, _configuration=None):  # noqa: E501
         """NetworkForDescribeInstanceTypesOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -62,6 +64,7 @@ class NetworkForDescribeInstanceTypesOutput(object):
         self._maximum_private_ipv4_addresses_per_network_interface = None
         self._maximum_queues_per_network_interface = None
         self._maximum_throughput_kpps = None
+        self._vrdma_cross_s2_bandwidth_mbps = None
         self.discriminator = None
 
         if baseline_bandwidth_mbps is not None:
@@ -76,6 +79,8 @@ class NetworkForDescribeInstanceTypesOutput(object):
             self.maximum_queues_per_network_interface = maximum_queues_per_network_interface
         if maximum_throughput_kpps is not None:
             self.maximum_throughput_kpps = maximum_throughput_kpps
+        if vrdma_cross_s2_bandwidth_mbps is not None:
+            self.vrdma_cross_s2_bandwidth_mbps = vrdma_cross_s2_bandwidth_mbps
 
     @property
     def baseline_bandwidth_mbps(self):
@@ -202,6 +207,27 @@ class NetworkForDescribeInstanceTypesOutput(object):
         """
 
         self._maximum_throughput_kpps = maximum_throughput_kpps
+
+    @property
+    def vrdma_cross_s2_bandwidth_mbps(self):
+        """Gets the vrdma_cross_s2_bandwidth_mbps of this NetworkForDescribeInstanceTypesOutput.  # noqa: E501
+
+
+        :return: The vrdma_cross_s2_bandwidth_mbps of this NetworkForDescribeInstanceTypesOutput.  # noqa: E501
+        :rtype: int
+        """
+        return self._vrdma_cross_s2_bandwidth_mbps
+
+    @vrdma_cross_s2_bandwidth_mbps.setter
+    def vrdma_cross_s2_bandwidth_mbps(self, vrdma_cross_s2_bandwidth_mbps):
+        """Sets the vrdma_cross_s2_bandwidth_mbps of this NetworkForDescribeInstanceTypesOutput.
+
+
+        :param vrdma_cross_s2_bandwidth_mbps: The vrdma_cross_s2_bandwidth_mbps of this NetworkForDescribeInstanceTypesOutput.  # noqa: E501
+        :type: int
+        """
+
+        self._vrdma_cross_s2_bandwidth_mbps = vrdma_cross_s2_bandwidth_mbps
 
     def to_dict(self):
         """Returns the model properties as a dict"""
