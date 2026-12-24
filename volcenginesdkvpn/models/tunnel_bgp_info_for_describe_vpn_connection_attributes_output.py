@@ -33,7 +33,6 @@ class TunnelBgpInfoForDescribeVpnConnectionAttributesOutput(object):
                             and the value is json key in definition.
     """
     swagger_types = {
-        'enable_bgp': 'bool',
         'local_asn': 'int',
         'local_bgp_ip': 'str',
         'peer_asn': 'int',
@@ -43,7 +42,6 @@ class TunnelBgpInfoForDescribeVpnConnectionAttributesOutput(object):
     }
 
     attribute_map = {
-        'enable_bgp': 'EnableBgp',
         'local_asn': 'LocalAsn',
         'local_bgp_ip': 'LocalBgpIp',
         'peer_asn': 'PeerAsn',
@@ -52,13 +50,12 @@ class TunnelBgpInfoForDescribeVpnConnectionAttributesOutput(object):
         'tunnel_cidr': 'TunnelCidr'
     }
 
-    def __init__(self, enable_bgp=None, local_asn=None, local_bgp_ip=None, peer_asn=None, peer_bgp_ip=None, session_status=None, tunnel_cidr=None, _configuration=None):  # noqa: E501
+    def __init__(self, local_asn=None, local_bgp_ip=None, peer_asn=None, peer_bgp_ip=None, session_status=None, tunnel_cidr=None, _configuration=None):  # noqa: E501
         """TunnelBgpInfoForDescribeVpnConnectionAttributesOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
-        self._enable_bgp = None
         self._local_asn = None
         self._local_bgp_ip = None
         self._peer_asn = None
@@ -67,8 +64,6 @@ class TunnelBgpInfoForDescribeVpnConnectionAttributesOutput(object):
         self._tunnel_cidr = None
         self.discriminator = None
 
-        if enable_bgp is not None:
-            self.enable_bgp = enable_bgp
         if local_asn is not None:
             self.local_asn = local_asn
         if local_bgp_ip is not None:
@@ -81,27 +76,6 @@ class TunnelBgpInfoForDescribeVpnConnectionAttributesOutput(object):
             self.session_status = session_status
         if tunnel_cidr is not None:
             self.tunnel_cidr = tunnel_cidr
-
-    @property
-    def enable_bgp(self):
-        """Gets the enable_bgp of this TunnelBgpInfoForDescribeVpnConnectionAttributesOutput.  # noqa: E501
-
-
-        :return: The enable_bgp of this TunnelBgpInfoForDescribeVpnConnectionAttributesOutput.  # noqa: E501
-        :rtype: bool
-        """
-        return self._enable_bgp
-
-    @enable_bgp.setter
-    def enable_bgp(self, enable_bgp):
-        """Sets the enable_bgp of this TunnelBgpInfoForDescribeVpnConnectionAttributesOutput.
-
-
-        :param enable_bgp: The enable_bgp of this TunnelBgpInfoForDescribeVpnConnectionAttributesOutput.  # noqa: E501
-        :type: bool
-        """
-
-        self._enable_bgp = enable_bgp
 
     @property
     def local_asn(self):

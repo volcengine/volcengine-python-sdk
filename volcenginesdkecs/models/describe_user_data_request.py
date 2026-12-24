@@ -33,23 +33,28 @@ class DescribeUserDataRequest(object):
                             and the value is json key in definition.
     """
     swagger_types = {
-        'instance_id': 'str'
+        'instance_id': 'str',
+        'scheduled_instance_id': 'str'
     }
 
     attribute_map = {
-        'instance_id': 'InstanceId'
+        'instance_id': 'InstanceId',
+        'scheduled_instance_id': 'ScheduledInstanceId'
     }
 
-    def __init__(self, instance_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, instance_id=None, scheduled_instance_id=None, _configuration=None):  # noqa: E501
         """DescribeUserDataRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
         self._instance_id = None
+        self._scheduled_instance_id = None
         self.discriminator = None
 
         self.instance_id = instance_id
+        if scheduled_instance_id is not None:
+            self.scheduled_instance_id = scheduled_instance_id
 
     @property
     def instance_id(self):
@@ -73,6 +78,27 @@ class DescribeUserDataRequest(object):
             raise ValueError("Invalid value for `instance_id`, must not be `None`")  # noqa: E501
 
         self._instance_id = instance_id
+
+    @property
+    def scheduled_instance_id(self):
+        """Gets the scheduled_instance_id of this DescribeUserDataRequest.  # noqa: E501
+
+
+        :return: The scheduled_instance_id of this DescribeUserDataRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._scheduled_instance_id
+
+    @scheduled_instance_id.setter
+    def scheduled_instance_id(self, scheduled_instance_id):
+        """Sets the scheduled_instance_id of this DescribeUserDataRequest.
+
+
+        :param scheduled_instance_id: The scheduled_instance_id of this DescribeUserDataRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._scheduled_instance_id = scheduled_instance_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

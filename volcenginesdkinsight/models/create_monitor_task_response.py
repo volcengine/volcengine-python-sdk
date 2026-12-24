@@ -36,17 +36,17 @@ class CreateMonitorTaskResponse(object):
         'created_at': 'int',
         'task_id': 'int',
         'task_status': 'int',
-        'version': 'str'
+        'version_info': 'str'
     }
 
     attribute_map = {
         'created_at': 'CreatedAt',
         'task_id': 'TaskID',
         'task_status': 'TaskStatus',
-        'version': 'Version'
+        'version_info': 'versionInfo'
     }
 
-    def __init__(self, created_at=None, task_id=None, task_status=None, version=None, _configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, task_id=None, task_status=None, version_info=None, _configuration=None):  # noqa: E501
         """CreateMonitorTaskResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -55,7 +55,7 @@ class CreateMonitorTaskResponse(object):
         self._created_at = None
         self._task_id = None
         self._task_status = None
-        self._version = None
+        self._version_info = None
         self.discriminator = None
 
         if created_at is not None:
@@ -64,8 +64,8 @@ class CreateMonitorTaskResponse(object):
             self.task_id = task_id
         if task_status is not None:
             self.task_status = task_status
-        if version is not None:
-            self.version = version
+        if version_info is not None:
+            self.version_info = version_info
 
     @property
     def created_at(self):
@@ -131,25 +131,25 @@ class CreateMonitorTaskResponse(object):
         self._task_status = task_status
 
     @property
-    def version(self):
-        """Gets the version of this CreateMonitorTaskResponse.  # noqa: E501
+    def version_info(self):
+        """Gets the version_info of this CreateMonitorTaskResponse.  # noqa: E501
 
 
-        :return: The version of this CreateMonitorTaskResponse.  # noqa: E501
+        :return: The version_info of this CreateMonitorTaskResponse.  # noqa: E501
         :rtype: str
         """
-        return self._version
+        return self._version_info
 
-    @version.setter
-    def version(self, version):
-        """Sets the version of this CreateMonitorTaskResponse.
+    @version_info.setter
+    def version_info(self, version_info):
+        """Sets the version_info of this CreateMonitorTaskResponse.
 
 
-        :param version: The version of this CreateMonitorTaskResponse.  # noqa: E501
+        :param version_info: The version_info of this CreateMonitorTaskResponse.  # noqa: E501
         :type: str
         """
 
-        self._version = version
+        self._version_info = version_info
 
     def to_dict(self):
         """Returns the model properties as a dict"""

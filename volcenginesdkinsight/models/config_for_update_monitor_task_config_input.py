@@ -37,7 +37,7 @@ class ConfigForUpdateMonitorTaskConfigInput(object):
         'authors': 'list[AuthorForUpdateMonitorTaskConfigInput]',
         'exclude_keywords': 'list[str]',
         'judge': 'JudgeForUpdateMonitorTaskConfigInput',
-        'keywords': 'list[KeywordForUpdateMonitorTaskConfigInput]',
+        'keyword_groups': 'list[KeywordGroupForUpdateMonitorTaskConfigInput]',
         'monitor_scope': 'MonitorScopeForUpdateMonitorTaskConfigInput',
         'relevance_rule': 'str'
     }
@@ -47,12 +47,12 @@ class ConfigForUpdateMonitorTaskConfigInput(object):
         'authors': 'Authors',
         'exclude_keywords': 'ExcludeKeywords',
         'judge': 'Judge',
-        'keywords': 'Keywords',
+        'keyword_groups': 'KeywordGroups',
         'monitor_scope': 'MonitorScope',
         'relevance_rule': 'RelevanceRule'
     }
 
-    def __init__(self, aim=None, authors=None, exclude_keywords=None, judge=None, keywords=None, monitor_scope=None, relevance_rule=None, _configuration=None):  # noqa: E501
+    def __init__(self, aim=None, authors=None, exclude_keywords=None, judge=None, keyword_groups=None, monitor_scope=None, relevance_rule=None, _configuration=None):  # noqa: E501
         """ConfigForUpdateMonitorTaskConfigInput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -62,7 +62,7 @@ class ConfigForUpdateMonitorTaskConfigInput(object):
         self._authors = None
         self._exclude_keywords = None
         self._judge = None
-        self._keywords = None
+        self._keyword_groups = None
         self._monitor_scope = None
         self._relevance_rule = None
         self.discriminator = None
@@ -75,8 +75,8 @@ class ConfigForUpdateMonitorTaskConfigInput(object):
             self.exclude_keywords = exclude_keywords
         if judge is not None:
             self.judge = judge
-        if keywords is not None:
-            self.keywords = keywords
+        if keyword_groups is not None:
+            self.keyword_groups = keyword_groups
         if monitor_scope is not None:
             self.monitor_scope = monitor_scope
         if relevance_rule is not None:
@@ -170,25 +170,25 @@ class ConfigForUpdateMonitorTaskConfigInput(object):
         self._judge = judge
 
     @property
-    def keywords(self):
-        """Gets the keywords of this ConfigForUpdateMonitorTaskConfigInput.  # noqa: E501
+    def keyword_groups(self):
+        """Gets the keyword_groups of this ConfigForUpdateMonitorTaskConfigInput.  # noqa: E501
 
 
-        :return: The keywords of this ConfigForUpdateMonitorTaskConfigInput.  # noqa: E501
-        :rtype: list[KeywordForUpdateMonitorTaskConfigInput]
+        :return: The keyword_groups of this ConfigForUpdateMonitorTaskConfigInput.  # noqa: E501
+        :rtype: list[KeywordGroupForUpdateMonitorTaskConfigInput]
         """
-        return self._keywords
+        return self._keyword_groups
 
-    @keywords.setter
-    def keywords(self, keywords):
-        """Sets the keywords of this ConfigForUpdateMonitorTaskConfigInput.
+    @keyword_groups.setter
+    def keyword_groups(self, keyword_groups):
+        """Sets the keyword_groups of this ConfigForUpdateMonitorTaskConfigInput.
 
 
-        :param keywords: The keywords of this ConfigForUpdateMonitorTaskConfigInput.  # noqa: E501
-        :type: list[KeywordForUpdateMonitorTaskConfigInput]
+        :param keyword_groups: The keyword_groups of this ConfigForUpdateMonitorTaskConfigInput.  # noqa: E501
+        :type: list[KeywordGroupForUpdateMonitorTaskConfigInput]
         """
 
-        self._keywords = keywords
+        self._keyword_groups = keyword_groups
 
     @property
     def monitor_scope(self):

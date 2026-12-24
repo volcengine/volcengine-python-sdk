@@ -36,17 +36,17 @@ class UpdateMonitorTaskConfigRequest(object):
         'client_token': 'str',
         'config': 'ConfigForUpdateMonitorTaskConfigInput',
         'task_id': 'int',
-        'version': 'str'
+        'version_info': 'str'
     }
 
     attribute_map = {
         'client_token': 'ClientToken',
         'config': 'Config',
         'task_id': 'TaskID',
-        'version': 'Version'
+        'version_info': 'versionInfo'
     }
 
-    def __init__(self, client_token=None, config=None, task_id=None, version=None, _configuration=None):  # noqa: E501
+    def __init__(self, client_token=None, config=None, task_id=None, version_info=None, _configuration=None):  # noqa: E501
         """UpdateMonitorTaskConfigRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -55,15 +55,15 @@ class UpdateMonitorTaskConfigRequest(object):
         self._client_token = None
         self._config = None
         self._task_id = None
-        self._version = None
+        self._version_info = None
         self.discriminator = None
 
         self.client_token = client_token
         if config is not None:
             self.config = config
         self.task_id = task_id
-        if version is not None:
-            self.version = version
+        if version_info is not None:
+            self.version_info = version_info
 
     @property
     def client_token(self):
@@ -136,28 +136,28 @@ class UpdateMonitorTaskConfigRequest(object):
         self._task_id = task_id
 
     @property
-    def version(self):
-        """Gets the version of this UpdateMonitorTaskConfigRequest.  # noqa: E501
+    def version_info(self):
+        """Gets the version_info of this UpdateMonitorTaskConfigRequest.  # noqa: E501
 
 
-        :return: The version of this UpdateMonitorTaskConfigRequest.  # noqa: E501
+        :return: The version_info of this UpdateMonitorTaskConfigRequest.  # noqa: E501
         :rtype: str
         """
-        return self._version
+        return self._version_info
 
-    @version.setter
-    def version(self, version):
-        """Sets the version of this UpdateMonitorTaskConfigRequest.
+    @version_info.setter
+    def version_info(self, version_info):
+        """Sets the version_info of this UpdateMonitorTaskConfigRequest.
 
 
-        :param version: The version of this UpdateMonitorTaskConfigRequest.  # noqa: E501
+        :param version_info: The version_info of this UpdateMonitorTaskConfigRequest.  # noqa: E501
         :type: str
         """
         if (self._configuration.client_side_validation and
-                version is not None and len(version) > 128):
-            raise ValueError("Invalid value for `version`, length must be less than or equal to `128`")  # noqa: E501
+                version_info is not None and len(version_info) > 128):
+            raise ValueError("Invalid value for `version_info`, length must be less than or equal to `128`")  # noqa: E501
 
-        self._version = version
+        self._version_info = version_info
 
     def to_dict(self):
         """Returns the model properties as a dict"""

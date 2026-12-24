@@ -33,17 +33,175 @@ class DescribeSqlAuditStatusResponse(object):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'business_status': 'str',
+        'capabilities_flags': 'CapabilitiesFlagsForDescribeSqlAuditStatusOutput',
+        'instance_id': 'str',
+        'instance_status': 'str',
+        'sql_analysis_fun_status': 'str',
+        'func_status': 'str'
     }
 
     attribute_map = {
+        'business_status': 'BusinessStatus',
+        'capabilities_flags': 'CapabilitiesFlags',
+        'instance_id': 'InstanceID',
+        'instance_status': 'InstanceStatus',
+        'sql_analysis_fun_status': 'SqlAnalysisFunStatus',
+        'func_status': 'funcStatus'
     }
 
-    def __init__(self, _configuration=None):  # noqa: E501
+    def __init__(self, business_status=None, capabilities_flags=None, instance_id=None, instance_status=None, sql_analysis_fun_status=None, func_status=None, _configuration=None):  # noqa: E501
         """DescribeSqlAuditStatusResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
+
+        self._business_status = None
+        self._capabilities_flags = None
+        self._instance_id = None
+        self._instance_status = None
+        self._sql_analysis_fun_status = None
+        self._func_status = None
         self.discriminator = None
+
+        if business_status is not None:
+            self.business_status = business_status
+        if capabilities_flags is not None:
+            self.capabilities_flags = capabilities_flags
+        if instance_id is not None:
+            self.instance_id = instance_id
+        if instance_status is not None:
+            self.instance_status = instance_status
+        if sql_analysis_fun_status is not None:
+            self.sql_analysis_fun_status = sql_analysis_fun_status
+        if func_status is not None:
+            self.func_status = func_status
+
+    @property
+    def business_status(self):
+        """Gets the business_status of this DescribeSqlAuditStatusResponse.  # noqa: E501
+
+
+        :return: The business_status of this DescribeSqlAuditStatusResponse.  # noqa: E501
+        :rtype: str
+        """
+        return self._business_status
+
+    @business_status.setter
+    def business_status(self, business_status):
+        """Sets the business_status of this DescribeSqlAuditStatusResponse.
+
+
+        :param business_status: The business_status of this DescribeSqlAuditStatusResponse.  # noqa: E501
+        :type: str
+        """
+
+        self._business_status = business_status
+
+    @property
+    def capabilities_flags(self):
+        """Gets the capabilities_flags of this DescribeSqlAuditStatusResponse.  # noqa: E501
+
+
+        :return: The capabilities_flags of this DescribeSqlAuditStatusResponse.  # noqa: E501
+        :rtype: CapabilitiesFlagsForDescribeSqlAuditStatusOutput
+        """
+        return self._capabilities_flags
+
+    @capabilities_flags.setter
+    def capabilities_flags(self, capabilities_flags):
+        """Sets the capabilities_flags of this DescribeSqlAuditStatusResponse.
+
+
+        :param capabilities_flags: The capabilities_flags of this DescribeSqlAuditStatusResponse.  # noqa: E501
+        :type: CapabilitiesFlagsForDescribeSqlAuditStatusOutput
+        """
+
+        self._capabilities_flags = capabilities_flags
+
+    @property
+    def instance_id(self):
+        """Gets the instance_id of this DescribeSqlAuditStatusResponse.  # noqa: E501
+
+
+        :return: The instance_id of this DescribeSqlAuditStatusResponse.  # noqa: E501
+        :rtype: str
+        """
+        return self._instance_id
+
+    @instance_id.setter
+    def instance_id(self, instance_id):
+        """Sets the instance_id of this DescribeSqlAuditStatusResponse.
+
+
+        :param instance_id: The instance_id of this DescribeSqlAuditStatusResponse.  # noqa: E501
+        :type: str
+        """
+
+        self._instance_id = instance_id
+
+    @property
+    def instance_status(self):
+        """Gets the instance_status of this DescribeSqlAuditStatusResponse.  # noqa: E501
+
+
+        :return: The instance_status of this DescribeSqlAuditStatusResponse.  # noqa: E501
+        :rtype: str
+        """
+        return self._instance_status
+
+    @instance_status.setter
+    def instance_status(self, instance_status):
+        """Sets the instance_status of this DescribeSqlAuditStatusResponse.
+
+
+        :param instance_status: The instance_status of this DescribeSqlAuditStatusResponse.  # noqa: E501
+        :type: str
+        """
+
+        self._instance_status = instance_status
+
+    @property
+    def sql_analysis_fun_status(self):
+        """Gets the sql_analysis_fun_status of this DescribeSqlAuditStatusResponse.  # noqa: E501
+
+
+        :return: The sql_analysis_fun_status of this DescribeSqlAuditStatusResponse.  # noqa: E501
+        :rtype: str
+        """
+        return self._sql_analysis_fun_status
+
+    @sql_analysis_fun_status.setter
+    def sql_analysis_fun_status(self, sql_analysis_fun_status):
+        """Sets the sql_analysis_fun_status of this DescribeSqlAuditStatusResponse.
+
+
+        :param sql_analysis_fun_status: The sql_analysis_fun_status of this DescribeSqlAuditStatusResponse.  # noqa: E501
+        :type: str
+        """
+
+        self._sql_analysis_fun_status = sql_analysis_fun_status
+
+    @property
+    def func_status(self):
+        """Gets the func_status of this DescribeSqlAuditStatusResponse.  # noqa: E501
+
+
+        :return: The func_status of this DescribeSqlAuditStatusResponse.  # noqa: E501
+        :rtype: str
+        """
+        return self._func_status
+
+    @func_status.setter
+    def func_status(self, func_status):
+        """Sets the func_status of this DescribeSqlAuditStatusResponse.
+
+
+        :param func_status: The func_status of this DescribeSqlAuditStatusResponse.  # noqa: E501
+        :type: str
+        """
+
+        self._func_status = func_status
 
     def to_dict(self):
         """Returns the model properties as a dict"""

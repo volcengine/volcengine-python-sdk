@@ -37,6 +37,7 @@ class OrderInfoForListNacosRegistriesOutput(object):
         'charge_type': 'str',
         'expired_time': 'str',
         'instance_nos': 'str',
+        'renew_type': 'int',
         'status': 'str'
     }
 
@@ -45,10 +46,11 @@ class OrderInfoForListNacosRegistriesOutput(object):
         'charge_type': 'ChargeType',
         'expired_time': 'ExpiredTime',
         'instance_nos': 'InstanceNos',
+        'renew_type': 'RenewType',
         'status': 'Status'
     }
 
-    def __init__(self, auto_renew=None, charge_type=None, expired_time=None, instance_nos=None, status=None, _configuration=None):  # noqa: E501
+    def __init__(self, auto_renew=None, charge_type=None, expired_time=None, instance_nos=None, renew_type=None, status=None, _configuration=None):  # noqa: E501
         """OrderInfoForListNacosRegistriesOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -58,6 +60,7 @@ class OrderInfoForListNacosRegistriesOutput(object):
         self._charge_type = None
         self._expired_time = None
         self._instance_nos = None
+        self._renew_type = None
         self._status = None
         self.discriminator = None
 
@@ -69,6 +72,8 @@ class OrderInfoForListNacosRegistriesOutput(object):
             self.expired_time = expired_time
         if instance_nos is not None:
             self.instance_nos = instance_nos
+        if renew_type is not None:
+            self.renew_type = renew_type
         if status is not None:
             self.status = status
 
@@ -155,6 +160,27 @@ class OrderInfoForListNacosRegistriesOutput(object):
         """
 
         self._instance_nos = instance_nos
+
+    @property
+    def renew_type(self):
+        """Gets the renew_type of this OrderInfoForListNacosRegistriesOutput.  # noqa: E501
+
+
+        :return: The renew_type of this OrderInfoForListNacosRegistriesOutput.  # noqa: E501
+        :rtype: int
+        """
+        return self._renew_type
+
+    @renew_type.setter
+    def renew_type(self, renew_type):
+        """Sets the renew_type of this OrderInfoForListNacosRegistriesOutput.
+
+
+        :param renew_type: The renew_type of this OrderInfoForListNacosRegistriesOutput.  # noqa: E501
+        :type: int
+        """
+
+        self._renew_type = renew_type
 
     @property
     def status(self):

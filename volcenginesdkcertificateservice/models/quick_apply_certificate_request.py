@@ -36,6 +36,7 @@ class QuickApplyCertificateRequest(object):
         'common_name': 'str',
         'csr': 'str',
         'key_alg': 'str',
+        'key_size': 'int',
         'organization_id': 'str',
         'plan': 'str',
         'private_key': 'str',
@@ -50,6 +51,7 @@ class QuickApplyCertificateRequest(object):
         'common_name': 'CommonName',
         'csr': 'Csr',
         'key_alg': 'KeyAlg',
+        'key_size': 'KeySize',
         'organization_id': 'OrganizationId',
         'plan': 'Plan',
         'private_key': 'PrivateKey',
@@ -60,7 +62,7 @@ class QuickApplyCertificateRequest(object):
         'validation_type': 'ValidationType'
     }
 
-    def __init__(self, common_name=None, csr=None, key_alg=None, organization_id=None, plan=None, private_key=None, project_name=None, san=None, tag=None, tags=None, validation_type=None, _configuration=None):  # noqa: E501
+    def __init__(self, common_name=None, csr=None, key_alg=None, key_size=None, organization_id=None, plan=None, private_key=None, project_name=None, san=None, tag=None, tags=None, validation_type=None, _configuration=None):  # noqa: E501
         """QuickApplyCertificateRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -69,6 +71,7 @@ class QuickApplyCertificateRequest(object):
         self._common_name = None
         self._csr = None
         self._key_alg = None
+        self._key_size = None
         self._organization_id = None
         self._plan = None
         self._private_key = None
@@ -85,6 +88,8 @@ class QuickApplyCertificateRequest(object):
             self.csr = csr
         if key_alg is not None:
             self.key_alg = key_alg
+        if key_size is not None:
+            self.key_size = key_size
         self.organization_id = organization_id
         self.plan = plan
         if private_key is not None:
@@ -168,6 +173,27 @@ class QuickApplyCertificateRequest(object):
             )
 
         self._key_alg = key_alg
+
+    @property
+    def key_size(self):
+        """Gets the key_size of this QuickApplyCertificateRequest.  # noqa: E501
+
+
+        :return: The key_size of this QuickApplyCertificateRequest.  # noqa: E501
+        :rtype: int
+        """
+        return self._key_size
+
+    @key_size.setter
+    def key_size(self, key_size):
+        """Sets the key_size of this QuickApplyCertificateRequest.
+
+
+        :param key_size: The key_size of this QuickApplyCertificateRequest.  # noqa: E501
+        :type: int
+        """
+
+        self._key_size = key_size
 
     @property
     def organization_id(self):

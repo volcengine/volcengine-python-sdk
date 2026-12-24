@@ -38,6 +38,7 @@ class DescribeVpnGatewayAttributesResponse(object):
         'bandwidth': 'int',
         'billing_type': 'int',
         'business_status': 'str',
+        'cdt_enabled': 'bool',
         'connection_count': 'int',
         'creation_time': 'str',
         'deleted_time': 'str',
@@ -74,6 +75,7 @@ class DescribeVpnGatewayAttributesResponse(object):
         'bandwidth': 'Bandwidth',
         'billing_type': 'BillingType',
         'business_status': 'BusinessStatus',
+        'cdt_enabled': 'CdtEnabled',
         'connection_count': 'ConnectionCount',
         'creation_time': 'CreationTime',
         'deleted_time': 'DeletedTime',
@@ -104,7 +106,7 @@ class DescribeVpnGatewayAttributesResponse(object):
         'vpn_gateway_name': 'VpnGatewayName'
     }
 
-    def __init__(self, account_id=None, asn=None, bandwidth=None, billing_type=None, business_status=None, connection_count=None, creation_time=None, deleted_time=None, description=None, dual_tunnel_enabled=None, expired_time=None, ip_address=None, ip_stack_type=None, ip_version=None, ipsec_enabled=None, is_blocked=None, lock_reason=None, overdue_time=None, project_name=None, request_id=None, route_count=None, secondary_ip_address=None, secondary_subnet_id=None, ssl_enabled=None, ssl_max_connection=None, ssl_max_connections=None, status=None, subnet_id=None, tags=None, update_time=None, vpc_id=None, vpn_gateway_id=None, vpn_gateway_name=None, _configuration=None):  # noqa: E501
+    def __init__(self, account_id=None, asn=None, bandwidth=None, billing_type=None, business_status=None, cdt_enabled=None, connection_count=None, creation_time=None, deleted_time=None, description=None, dual_tunnel_enabled=None, expired_time=None, ip_address=None, ip_stack_type=None, ip_version=None, ipsec_enabled=None, is_blocked=None, lock_reason=None, overdue_time=None, project_name=None, request_id=None, route_count=None, secondary_ip_address=None, secondary_subnet_id=None, ssl_enabled=None, ssl_max_connection=None, ssl_max_connections=None, status=None, subnet_id=None, tags=None, update_time=None, vpc_id=None, vpn_gateway_id=None, vpn_gateway_name=None, _configuration=None):  # noqa: E501
         """DescribeVpnGatewayAttributesResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -115,6 +117,7 @@ class DescribeVpnGatewayAttributesResponse(object):
         self._bandwidth = None
         self._billing_type = None
         self._business_status = None
+        self._cdt_enabled = None
         self._connection_count = None
         self._creation_time = None
         self._deleted_time = None
@@ -155,6 +158,8 @@ class DescribeVpnGatewayAttributesResponse(object):
             self.billing_type = billing_type
         if business_status is not None:
             self.business_status = business_status
+        if cdt_enabled is not None:
+            self.cdt_enabled = cdt_enabled
         if connection_count is not None:
             self.connection_count = connection_count
         if creation_time is not None:
@@ -316,6 +321,27 @@ class DescribeVpnGatewayAttributesResponse(object):
         """
 
         self._business_status = business_status
+
+    @property
+    def cdt_enabled(self):
+        """Gets the cdt_enabled of this DescribeVpnGatewayAttributesResponse.  # noqa: E501
+
+
+        :return: The cdt_enabled of this DescribeVpnGatewayAttributesResponse.  # noqa: E501
+        :rtype: bool
+        """
+        return self._cdt_enabled
+
+    @cdt_enabled.setter
+    def cdt_enabled(self, cdt_enabled):
+        """Sets the cdt_enabled of this DescribeVpnGatewayAttributesResponse.
+
+
+        :param cdt_enabled: The cdt_enabled of this DescribeVpnGatewayAttributesResponse.  # noqa: E501
+        :type: bool
+        """
+
+        self._cdt_enabled = cdt_enabled
 
     @property
     def connection_count(self):

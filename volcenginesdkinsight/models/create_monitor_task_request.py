@@ -36,17 +36,17 @@ class CreateMonitorTaskRequest(object):
         'client_token': 'str',
         'config': 'ConfigForCreateMonitorTaskInput',
         'name': 'str',
-        'version': 'str'
+        'version_info': 'str'
     }
 
     attribute_map = {
         'client_token': 'ClientToken',
         'config': 'Config',
         'name': 'Name',
-        'version': 'Version'
+        'version_info': 'versionInfo'
     }
 
-    def __init__(self, client_token=None, config=None, name=None, version=None, _configuration=None):  # noqa: E501
+    def __init__(self, client_token=None, config=None, name=None, version_info=None, _configuration=None):  # noqa: E501
         """CreateMonitorTaskRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -55,15 +55,15 @@ class CreateMonitorTaskRequest(object):
         self._client_token = None
         self._config = None
         self._name = None
-        self._version = None
+        self._version_info = None
         self.discriminator = None
 
         self.client_token = client_token
         if config is not None:
             self.config = config
         self.name = name
-        if version is not None:
-            self.version = version
+        if version_info is not None:
+            self.version_info = version_info
 
     @property
     def client_token(self):
@@ -133,34 +133,37 @@ class CreateMonitorTaskRequest(object):
         if self._configuration.client_side_validation and name is None:
             raise ValueError("Invalid value for `name`, must not be `None`")  # noqa: E501
         if (self._configuration.client_side_validation and
-                name is not None and len(name) > 254):
-            raise ValueError("Invalid value for `name`, length must be less than or equal to `254`")  # noqa: E501
+                name is not None and len(name) > 128):
+            raise ValueError("Invalid value for `name`, length must be less than or equal to `128`")  # noqa: E501
+        if (self._configuration.client_side_validation and
+                name is not None and len(name) < 1):
+            raise ValueError("Invalid value for `name`, length must be greater than or equal to `1`")  # noqa: E501
 
         self._name = name
 
     @property
-    def version(self):
-        """Gets the version of this CreateMonitorTaskRequest.  # noqa: E501
+    def version_info(self):
+        """Gets the version_info of this CreateMonitorTaskRequest.  # noqa: E501
 
 
-        :return: The version of this CreateMonitorTaskRequest.  # noqa: E501
+        :return: The version_info of this CreateMonitorTaskRequest.  # noqa: E501
         :rtype: str
         """
-        return self._version
+        return self._version_info
 
-    @version.setter
-    def version(self, version):
-        """Sets the version of this CreateMonitorTaskRequest.
+    @version_info.setter
+    def version_info(self, version_info):
+        """Sets the version_info of this CreateMonitorTaskRequest.
 
 
-        :param version: The version of this CreateMonitorTaskRequest.  # noqa: E501
+        :param version_info: The version_info of this CreateMonitorTaskRequest.  # noqa: E501
         :type: str
         """
         if (self._configuration.client_side_validation and
-                version is not None and len(version) > 128):
-            raise ValueError("Invalid value for `version`, length must be less than or equal to `128`")  # noqa: E501
+                version_info is not None and len(version_info) > 128):
+            raise ValueError("Invalid value for `version_info`, length must be less than or equal to `128`")  # noqa: E501
 
-        self._version = version
+        self._version_info = version_info
 
     def to_dict(self):
         """Returns the model properties as a dict"""

@@ -33,50 +33,50 @@ class EnvForUpdateNacosRegistryInput(object):
                             and the value is json key in definition.
     """
     swagger_types = {
-        'key': 'str',
+        'name': 'str',
         'value': 'str'
     }
 
     attribute_map = {
-        'key': 'Key',
+        'name': 'Name',
         'value': 'Value'
     }
 
-    def __init__(self, key=None, value=None, _configuration=None):  # noqa: E501
+    def __init__(self, name=None, value=None, _configuration=None):  # noqa: E501
         """EnvForUpdateNacosRegistryInput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
-        self._key = None
+        self._name = None
         self._value = None
         self.discriminator = None
 
-        if key is not None:
-            self.key = key
+        if name is not None:
+            self.name = name
         if value is not None:
             self.value = value
 
     @property
-    def key(self):
-        """Gets the key of this EnvForUpdateNacosRegistryInput.  # noqa: E501
+    def name(self):
+        """Gets the name of this EnvForUpdateNacosRegistryInput.  # noqa: E501
 
 
-        :return: The key of this EnvForUpdateNacosRegistryInput.  # noqa: E501
+        :return: The name of this EnvForUpdateNacosRegistryInput.  # noqa: E501
         :rtype: str
         """
-        return self._key
+        return self._name
 
-    @key.setter
-    def key(self, key):
-        """Sets the key of this EnvForUpdateNacosRegistryInput.
+    @name.setter
+    def name(self, name):
+        """Sets the name of this EnvForUpdateNacosRegistryInput.
 
 
-        :param key: The key of this EnvForUpdateNacosRegistryInput.  # noqa: E501
+        :param name: The name of this EnvForUpdateNacosRegistryInput.  # noqa: E501
         :type: str
         """
 
-        self._key = key
+        self._name = name
 
     @property
     def value(self):

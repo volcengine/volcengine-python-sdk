@@ -77,8 +77,10 @@ class CreateNatProxyRuleRequest(object):
             self.description = description
         if domain_patterns is not None:
             self.domain_patterns = domain_patterns
-        self.egress_type = egress_type
-        self.eip_ids = eip_ids
+        if egress_type is not None:
+            self.egress_type = egress_type
+        if eip_ids is not None:
+            self.eip_ids = eip_ids
         self.nat_gateway_id = nat_gateway_id
         self.priority = priority
         self.proxy_rule_action = proxy_rule_action
@@ -147,8 +149,6 @@ class CreateNatProxyRuleRequest(object):
         :param egress_type: The egress_type of this CreateNatProxyRuleRequest.  # noqa: E501
         :type: str
         """
-        if self._configuration.client_side_validation and egress_type is None:
-            raise ValueError("Invalid value for `egress_type`, must not be `None`")  # noqa: E501
 
         self._egress_type = egress_type
 
@@ -170,8 +170,6 @@ class CreateNatProxyRuleRequest(object):
         :param eip_ids: The eip_ids of this CreateNatProxyRuleRequest.  # noqa: E501
         :type: str
         """
-        if self._configuration.client_side_validation and eip_ids is None:
-            raise ValueError("Invalid value for `eip_ids`, must not be `None`")  # noqa: E501
 
         self._eip_ids = eip_ids
 

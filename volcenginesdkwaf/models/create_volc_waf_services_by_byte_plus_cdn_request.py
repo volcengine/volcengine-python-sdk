@@ -37,7 +37,7 @@ class CreateVolcWafServicesByBytePlusCDNRequest(object):
         'project_follow': 'int',
         'project_name': 'str',
         'tls_enable': 'int',
-        'tls_field_config': 'TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput',
+        'tls_fields_config': 'TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput',
         'waf_instance_id': 'str'
     }
 
@@ -46,11 +46,11 @@ class CreateVolcWafServicesByBytePlusCDNRequest(object):
         'project_follow': 'ProjectFollow',
         'project_name': 'ProjectName',
         'tls_enable': 'TLSEnable',
-        'tls_field_config': 'TLSFieldConfig',
+        'tls_fields_config': 'TLSFieldsConfig',
         'waf_instance_id': 'WAFInstanceID'
     }
 
-    def __init__(self, domains=None, project_follow=None, project_name=None, tls_enable=None, tls_field_config=None, waf_instance_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, domains=None, project_follow=None, project_name=None, tls_enable=None, tls_fields_config=None, waf_instance_id=None, _configuration=None):  # noqa: E501
         """CreateVolcWafServicesByBytePlusCDNRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -60,7 +60,7 @@ class CreateVolcWafServicesByBytePlusCDNRequest(object):
         self._project_follow = None
         self._project_name = None
         self._tls_enable = None
-        self._tls_field_config = None
+        self._tls_fields_config = None
         self._waf_instance_id = None
         self.discriminator = None
 
@@ -72,8 +72,8 @@ class CreateVolcWafServicesByBytePlusCDNRequest(object):
             self.project_name = project_name
         if tls_enable is not None:
             self.tls_enable = tls_enable
-        if tls_field_config is not None:
-            self.tls_field_config = tls_field_config
+        if tls_fields_config is not None:
+            self.tls_fields_config = tls_fields_config
         if waf_instance_id is not None:
             self.waf_instance_id = waf_instance_id
 
@@ -162,25 +162,25 @@ class CreateVolcWafServicesByBytePlusCDNRequest(object):
         self._tls_enable = tls_enable
 
     @property
-    def tls_field_config(self):
-        """Gets the tls_field_config of this CreateVolcWafServicesByBytePlusCDNRequest.  # noqa: E501
+    def tls_fields_config(self):
+        """Gets the tls_fields_config of this CreateVolcWafServicesByBytePlusCDNRequest.  # noqa: E501
 
 
-        :return: The tls_field_config of this CreateVolcWafServicesByBytePlusCDNRequest.  # noqa: E501
-        :rtype: TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput
+        :return: The tls_fields_config of this CreateVolcWafServicesByBytePlusCDNRequest.  # noqa: E501
+        :rtype: TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput
         """
-        return self._tls_field_config
+        return self._tls_fields_config
 
-    @tls_field_config.setter
-    def tls_field_config(self, tls_field_config):
-        """Sets the tls_field_config of this CreateVolcWafServicesByBytePlusCDNRequest.
+    @tls_fields_config.setter
+    def tls_fields_config(self, tls_fields_config):
+        """Sets the tls_fields_config of this CreateVolcWafServicesByBytePlusCDNRequest.
 
 
-        :param tls_field_config: The tls_field_config of this CreateVolcWafServicesByBytePlusCDNRequest.  # noqa: E501
-        :type: TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput
+        :param tls_fields_config: The tls_fields_config of this CreateVolcWafServicesByBytePlusCDNRequest.  # noqa: E501
+        :type: TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput
         """
 
-        self._tls_field_config = tls_field_config
+        self._tls_fields_config = tls_fields_config
 
     @property
     def waf_instance_id(self):

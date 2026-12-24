@@ -36,7 +36,7 @@ class NacosRegistryForGetNacosRegistryOutput(object):
         'account': 'int',
         'component_status': 'list[ComponentStatusForGetNacosRegistryOutput]',
         'create_time': 'str',
-        'description': 'str',
+        'deletion_protection_enabled': 'bool',
         'env': 'list[EnvForGetNacosRegistryOutput]',
         'id': 'str',
         'instance_spec': 'str',
@@ -60,7 +60,7 @@ class NacosRegistryForGetNacosRegistryOutput(object):
         'account': 'Account',
         'component_status': 'ComponentStatus',
         'create_time': 'CreateTime',
-        'description': 'Description',
+        'deletion_protection_enabled': 'DeletionProtectionEnabled',
         'env': 'Env',
         'id': 'Id',
         'instance_spec': 'InstanceSpec',
@@ -80,7 +80,7 @@ class NacosRegistryForGetNacosRegistryOutput(object):
         'version': 'Version'
     }
 
-    def __init__(self, account=None, component_status=None, create_time=None, description=None, env=None, id=None, instance_spec=None, monitor_spec=None, name=None, network_spec=None, order_info=None, private_address=None, project_name=None, public_address=None, region=None, release_version=None, replicas=None, rsa_info=None, status=None, tags=None, version=None, _configuration=None):  # noqa: E501
+    def __init__(self, account=None, component_status=None, create_time=None, deletion_protection_enabled=None, env=None, id=None, instance_spec=None, monitor_spec=None, name=None, network_spec=None, order_info=None, private_address=None, project_name=None, public_address=None, region=None, release_version=None, replicas=None, rsa_info=None, status=None, tags=None, version=None, _configuration=None):  # noqa: E501
         """NacosRegistryForGetNacosRegistryOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -89,7 +89,7 @@ class NacosRegistryForGetNacosRegistryOutput(object):
         self._account = None
         self._component_status = None
         self._create_time = None
-        self._description = None
+        self._deletion_protection_enabled = None
         self._env = None
         self._id = None
         self._instance_spec = None
@@ -115,8 +115,8 @@ class NacosRegistryForGetNacosRegistryOutput(object):
             self.component_status = component_status
         if create_time is not None:
             self.create_time = create_time
-        if description is not None:
-            self.description = description
+        if deletion_protection_enabled is not None:
+            self.deletion_protection_enabled = deletion_protection_enabled
         if env is not None:
             self.env = env
         if id is not None:
@@ -216,25 +216,25 @@ class NacosRegistryForGetNacosRegistryOutput(object):
         self._create_time = create_time
 
     @property
-    def description(self):
-        """Gets the description of this NacosRegistryForGetNacosRegistryOutput.  # noqa: E501
+    def deletion_protection_enabled(self):
+        """Gets the deletion_protection_enabled of this NacosRegistryForGetNacosRegistryOutput.  # noqa: E501
 
 
-        :return: The description of this NacosRegistryForGetNacosRegistryOutput.  # noqa: E501
-        :rtype: str
+        :return: The deletion_protection_enabled of this NacosRegistryForGetNacosRegistryOutput.  # noqa: E501
+        :rtype: bool
         """
-        return self._description
+        return self._deletion_protection_enabled
 
-    @description.setter
-    def description(self, description):
-        """Sets the description of this NacosRegistryForGetNacosRegistryOutput.
+    @deletion_protection_enabled.setter
+    def deletion_protection_enabled(self, deletion_protection_enabled):
+        """Sets the deletion_protection_enabled of this NacosRegistryForGetNacosRegistryOutput.
 
 
-        :param description: The description of this NacosRegistryForGetNacosRegistryOutput.  # noqa: E501
-        :type: str
+        :param deletion_protection_enabled: The deletion_protection_enabled of this NacosRegistryForGetNacosRegistryOutput.  # noqa: E501
+        :type: bool
         """
 
-        self._description = description
+        self._deletion_protection_enabled = deletion_protection_enabled
 
     @property
     def env(self):

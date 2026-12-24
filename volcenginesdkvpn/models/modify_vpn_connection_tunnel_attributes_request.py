@@ -36,6 +36,7 @@ class ModifyVpnConnectionTunnelAttributesRequest(object):
         'bgp_config': 'BGPConfigForModifyVpnConnectionTunnelAttributesInput',
         'customer_gateway_id': 'str',
         'dpd_action': 'str',
+        'dpd_mode': 'str',
         'ike_config': 'IkeConfigForModifyVpnConnectionTunnelAttributesInput',
         'ipsec_config': 'IpsecConfigForModifyVpnConnectionTunnelAttributesInput',
         'nat_traversal': 'bool',
@@ -47,6 +48,7 @@ class ModifyVpnConnectionTunnelAttributesRequest(object):
         'bgp_config': 'BGPConfig',
         'customer_gateway_id': 'CustomerGatewayId',
         'dpd_action': 'DpdAction',
+        'dpd_mode': 'DpdMode',
         'ike_config': 'IkeConfig',
         'ipsec_config': 'IpsecConfig',
         'nat_traversal': 'NatTraversal',
@@ -54,7 +56,7 @@ class ModifyVpnConnectionTunnelAttributesRequest(object):
         'vpn_connection_id': 'VpnConnectionId'
     }
 
-    def __init__(self, bgp_config=None, customer_gateway_id=None, dpd_action=None, ike_config=None, ipsec_config=None, nat_traversal=None, tunnel_id=None, vpn_connection_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, bgp_config=None, customer_gateway_id=None, dpd_action=None, dpd_mode=None, ike_config=None, ipsec_config=None, nat_traversal=None, tunnel_id=None, vpn_connection_id=None, _configuration=None):  # noqa: E501
         """ModifyVpnConnectionTunnelAttributesRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -63,6 +65,7 @@ class ModifyVpnConnectionTunnelAttributesRequest(object):
         self._bgp_config = None
         self._customer_gateway_id = None
         self._dpd_action = None
+        self._dpd_mode = None
         self._ike_config = None
         self._ipsec_config = None
         self._nat_traversal = None
@@ -76,6 +79,8 @@ class ModifyVpnConnectionTunnelAttributesRequest(object):
             self.customer_gateway_id = customer_gateway_id
         if dpd_action is not None:
             self.dpd_action = dpd_action
+        if dpd_mode is not None:
+            self.dpd_mode = dpd_mode
         if ike_config is not None:
             self.ike_config = ike_config
         if ipsec_config is not None:
@@ -154,6 +159,27 @@ class ModifyVpnConnectionTunnelAttributesRequest(object):
             )
 
         self._dpd_action = dpd_action
+
+    @property
+    def dpd_mode(self):
+        """Gets the dpd_mode of this ModifyVpnConnectionTunnelAttributesRequest.  # noqa: E501
+
+
+        :return: The dpd_mode of this ModifyVpnConnectionTunnelAttributesRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._dpd_mode
+
+    @dpd_mode.setter
+    def dpd_mode(self, dpd_mode):
+        """Sets the dpd_mode of this ModifyVpnConnectionTunnelAttributesRequest.
+
+
+        :param dpd_mode: The dpd_mode of this ModifyVpnConnectionTunnelAttributesRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._dpd_mode = dpd_mode
 
     @property
     def ike_config(self):

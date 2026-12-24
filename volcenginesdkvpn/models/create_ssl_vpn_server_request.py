@@ -40,11 +40,16 @@ class CreateSslVpnServerRequest(object):
         'client_token': 'str',
         'compress': 'bool',
         'description': 'str',
+        'dns_domain': 'str',
+        'dns_server_ip_addresses': 'list[str]',
         'local_subnets': 'list[str]',
+        'log_enabled': 'bool',
         'port': 'int',
         'project_name': 'str',
         'protocol': 'str',
+        'saml_data': 'str',
         'ssl_vpn_server_name': 'str',
+        'sso_auth_enabled': 'bool',
         'tags': 'list[TagForCreateSslVpnServerInput]',
         'vpn_gateway_id': 'str'
     }
@@ -57,16 +62,21 @@ class CreateSslVpnServerRequest(object):
         'client_token': 'ClientToken',
         'compress': 'Compress',
         'description': 'Description',
+        'dns_domain': 'DnsDomain',
+        'dns_server_ip_addresses': 'DnsServerIpAddresses',
         'local_subnets': 'LocalSubnets',
+        'log_enabled': 'LogEnabled',
         'port': 'Port',
         'project_name': 'ProjectName',
         'protocol': 'Protocol',
+        'saml_data': 'SamlData',
         'ssl_vpn_server_name': 'SslVpnServerName',
+        'sso_auth_enabled': 'SsoAuthEnabled',
         'tags': 'Tags',
         'vpn_gateway_id': 'VpnGatewayId'
     }
 
-    def __init__(self, auth=None, cipher=None, client_cert_session_policy=None, client_ip_pool=None, client_token=None, compress=None, description=None, local_subnets=None, port=None, project_name=None, protocol=None, ssl_vpn_server_name=None, tags=None, vpn_gateway_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, auth=None, cipher=None, client_cert_session_policy=None, client_ip_pool=None, client_token=None, compress=None, description=None, dns_domain=None, dns_server_ip_addresses=None, local_subnets=None, log_enabled=None, port=None, project_name=None, protocol=None, saml_data=None, ssl_vpn_server_name=None, sso_auth_enabled=None, tags=None, vpn_gateway_id=None, _configuration=None):  # noqa: E501
         """CreateSslVpnServerRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -79,11 +89,16 @@ class CreateSslVpnServerRequest(object):
         self._client_token = None
         self._compress = None
         self._description = None
+        self._dns_domain = None
+        self._dns_server_ip_addresses = None
         self._local_subnets = None
+        self._log_enabled = None
         self._port = None
         self._project_name = None
         self._protocol = None
+        self._saml_data = None
         self._ssl_vpn_server_name = None
+        self._sso_auth_enabled = None
         self._tags = None
         self._vpn_gateway_id = None
         self.discriminator = None
@@ -101,16 +116,26 @@ class CreateSslVpnServerRequest(object):
             self.compress = compress
         if description is not None:
             self.description = description
+        if dns_domain is not None:
+            self.dns_domain = dns_domain
+        if dns_server_ip_addresses is not None:
+            self.dns_server_ip_addresses = dns_server_ip_addresses
         if local_subnets is not None:
             self.local_subnets = local_subnets
+        if log_enabled is not None:
+            self.log_enabled = log_enabled
         if port is not None:
             self.port = port
         if project_name is not None:
             self.project_name = project_name
         if protocol is not None:
             self.protocol = protocol
+        if saml_data is not None:
+            self.saml_data = saml_data
         if ssl_vpn_server_name is not None:
             self.ssl_vpn_server_name = ssl_vpn_server_name
+        if sso_auth_enabled is not None:
+            self.sso_auth_enabled = sso_auth_enabled
         if tags is not None:
             self.tags = tags
         self.vpn_gateway_id = vpn_gateway_id
@@ -286,6 +311,48 @@ class CreateSslVpnServerRequest(object):
         self._description = description
 
     @property
+    def dns_domain(self):
+        """Gets the dns_domain of this CreateSslVpnServerRequest.  # noqa: E501
+
+
+        :return: The dns_domain of this CreateSslVpnServerRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._dns_domain
+
+    @dns_domain.setter
+    def dns_domain(self, dns_domain):
+        """Sets the dns_domain of this CreateSslVpnServerRequest.
+
+
+        :param dns_domain: The dns_domain of this CreateSslVpnServerRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._dns_domain = dns_domain
+
+    @property
+    def dns_server_ip_addresses(self):
+        """Gets the dns_server_ip_addresses of this CreateSslVpnServerRequest.  # noqa: E501
+
+
+        :return: The dns_server_ip_addresses of this CreateSslVpnServerRequest.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._dns_server_ip_addresses
+
+    @dns_server_ip_addresses.setter
+    def dns_server_ip_addresses(self, dns_server_ip_addresses):
+        """Sets the dns_server_ip_addresses of this CreateSslVpnServerRequest.
+
+
+        :param dns_server_ip_addresses: The dns_server_ip_addresses of this CreateSslVpnServerRequest.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._dns_server_ip_addresses = dns_server_ip_addresses
+
+    @property
     def local_subnets(self):
         """Gets the local_subnets of this CreateSslVpnServerRequest.  # noqa: E501
 
@@ -305,6 +372,27 @@ class CreateSslVpnServerRequest(object):
         """
 
         self._local_subnets = local_subnets
+
+    @property
+    def log_enabled(self):
+        """Gets the log_enabled of this CreateSslVpnServerRequest.  # noqa: E501
+
+
+        :return: The log_enabled of this CreateSslVpnServerRequest.  # noqa: E501
+        :rtype: bool
+        """
+        return self._log_enabled
+
+    @log_enabled.setter
+    def log_enabled(self, log_enabled):
+        """Sets the log_enabled of this CreateSslVpnServerRequest.
+
+
+        :param log_enabled: The log_enabled of this CreateSslVpnServerRequest.  # noqa: E501
+        :type: bool
+        """
+
+        self._log_enabled = log_enabled
 
     @property
     def port(self):
@@ -377,6 +465,27 @@ class CreateSslVpnServerRequest(object):
         self._protocol = protocol
 
     @property
+    def saml_data(self):
+        """Gets the saml_data of this CreateSslVpnServerRequest.  # noqa: E501
+
+
+        :return: The saml_data of this CreateSslVpnServerRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._saml_data
+
+    @saml_data.setter
+    def saml_data(self, saml_data):
+        """Sets the saml_data of this CreateSslVpnServerRequest.
+
+
+        :param saml_data: The saml_data of this CreateSslVpnServerRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._saml_data = saml_data
+
+    @property
     def ssl_vpn_server_name(self):
         """Gets the ssl_vpn_server_name of this CreateSslVpnServerRequest.  # noqa: E501
 
@@ -396,6 +505,27 @@ class CreateSslVpnServerRequest(object):
         """
 
         self._ssl_vpn_server_name = ssl_vpn_server_name
+
+    @property
+    def sso_auth_enabled(self):
+        """Gets the sso_auth_enabled of this CreateSslVpnServerRequest.  # noqa: E501
+
+
+        :return: The sso_auth_enabled of this CreateSslVpnServerRequest.  # noqa: E501
+        :rtype: bool
+        """
+        return self._sso_auth_enabled
+
+    @sso_auth_enabled.setter
+    def sso_auth_enabled(self, sso_auth_enabled):
+        """Sets the sso_auth_enabled of this CreateSslVpnServerRequest.
+
+
+        :param sso_auth_enabled: The sso_auth_enabled of this CreateSslVpnServerRequest.  # noqa: E501
+        :type: bool
+        """
+
+        self._sso_auth_enabled = sso_auth_enabled
 
     @property
     def tags(self):
