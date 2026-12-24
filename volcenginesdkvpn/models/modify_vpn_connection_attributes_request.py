@@ -33,7 +33,7 @@ class ModifyVpnConnectionAttributesRequest(object):
                             and the value is json key in definition.
     """
     swagger_types = {
-        'bgp_config': 'ConvertBgpConfigForModifyVpnConnectionAttributesInput',
+        'bgp_config': 'BgpConfigForModifyVpnConnectionAttributesInput',
         'customer_gateway_id': 'str',
         'description': 'str',
         'dpd_action': 'str',
@@ -137,7 +137,7 @@ class ModifyVpnConnectionAttributesRequest(object):
 
 
         :return: The bgp_config of this ModifyVpnConnectionAttributesRequest.  # noqa: E501
-        :rtype: ConvertBgpConfigForModifyVpnConnectionAttributesInput
+        :rtype: BgpConfigForModifyVpnConnectionAttributesInput
         """
         return self._bgp_config
 
@@ -147,7 +147,7 @@ class ModifyVpnConnectionAttributesRequest(object):
 
 
         :param bgp_config: The bgp_config of this ModifyVpnConnectionAttributesRequest.  # noqa: E501
-        :type: ConvertBgpConfigForModifyVpnConnectionAttributesInput
+        :type: BgpConfigForModifyVpnConnectionAttributesInput
         """
 
         self._bgp_config = bgp_config

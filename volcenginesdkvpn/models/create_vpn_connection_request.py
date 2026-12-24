@@ -34,7 +34,7 @@ class CreateVpnConnectionRequest(object):
     """
     swagger_types = {
         'attach_type': 'str',
-        'bgp_config': 'BgpConfigForCreateVpnConnectionInput',
+        'bgp_config': 'ConvertBgpConfigForCreateVpnConnectionInput',
         'client_token': 'str',
         'customer_gateway_id': 'str',
         'description': 'str',
@@ -186,7 +186,7 @@ class CreateVpnConnectionRequest(object):
 
 
         :return: The bgp_config of this CreateVpnConnectionRequest.  # noqa: E501
-        :rtype: BgpConfigForCreateVpnConnectionInput
+        :rtype: ConvertBgpConfigForCreateVpnConnectionInput
         """
         return self._bgp_config
 
@@ -196,7 +196,7 @@ class CreateVpnConnectionRequest(object):
 
 
         :param bgp_config: The bgp_config of this CreateVpnConnectionRequest.  # noqa: E501
-        :type: BgpConfigForCreateVpnConnectionInput
+        :type: ConvertBgpConfigForCreateVpnConnectionInput
         """
 
         self._bgp_config = bgp_config

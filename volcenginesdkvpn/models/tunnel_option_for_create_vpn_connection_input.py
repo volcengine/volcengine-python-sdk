@@ -33,7 +33,7 @@ class TunnelOptionForCreateVpnConnectionInput(object):
                             and the value is json key in definition.
     """
     swagger_types = {
-        'bgp_config': 'ConvertBGPConfigForCreateVpnConnectionInput',
+        'bgp_config': 'BGPConfigForCreateVpnConnectionInput',
         'customer_gateway_id': 'str',
         'dpd_action': 'str',
         'dpd_mode': 'str',
@@ -93,7 +93,7 @@ class TunnelOptionForCreateVpnConnectionInput(object):
 
 
         :return: The bgp_config of this TunnelOptionForCreateVpnConnectionInput.  # noqa: E501
-        :rtype: ConvertBGPConfigForCreateVpnConnectionInput
+        :rtype: BGPConfigForCreateVpnConnectionInput
         """
         return self._bgp_config
 
@@ -103,7 +103,7 @@ class TunnelOptionForCreateVpnConnectionInput(object):
 
 
         :param bgp_config: The bgp_config of this TunnelOptionForCreateVpnConnectionInput.  # noqa: E501
-        :type: ConvertBGPConfigForCreateVpnConnectionInput
+        :type: BGPConfigForCreateVpnConnectionInput
         """
 
         self._bgp_config = bgp_config
