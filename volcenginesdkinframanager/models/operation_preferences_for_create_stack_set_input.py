@@ -146,6 +146,12 @@ class OperationPreferencesForCreateStackSetInput(object):
         :param max_concurrent_count: The max_concurrent_count of this OperationPreferencesForCreateStackSetInput.  # noqa: E501
         :type: int
         """
+        if (self._configuration.client_side_validation and
+                max_concurrent_count is not None and max_concurrent_count > 100):  # noqa: E501
+            raise ValueError("Invalid value for `max_concurrent_count`, must be a value less than or equal to `100`")  # noqa: E501
+        if (self._configuration.client_side_validation and
+                max_concurrent_count is not None and max_concurrent_count < 1):  # noqa: E501
+            raise ValueError("Invalid value for `max_concurrent_count`, must be a value greater than or equal to `1`")  # noqa: E501
 
         self._max_concurrent_count = max_concurrent_count
 

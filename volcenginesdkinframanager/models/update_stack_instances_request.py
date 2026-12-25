@@ -40,6 +40,7 @@ class UpdateStackInstancesRequest(object):
         'regions': 'list[str]',
         'stack_set_id': 'str',
         'timeout_in_minutes': 'int',
+        'use_previous_variables': 'bool',
         'variable_overrides': 'list[VariableOverrideForUpdateStackInstancesInput]'
     }
 
@@ -51,10 +52,11 @@ class UpdateStackInstancesRequest(object):
         'regions': 'Regions',
         'stack_set_id': 'StackSetID',
         'timeout_in_minutes': 'TimeoutInMinutes',
+        'use_previous_variables': 'UsePreviousVariables',
         'variable_overrides': 'VariableOverrides'
     }
 
-    def __init__(self, account_ids=None, deployment_targets=None, disable_rollback=None, operation_preferences=None, regions=None, stack_set_id=None, timeout_in_minutes=None, variable_overrides=None, _configuration=None):  # noqa: E501
+    def __init__(self, account_ids=None, deployment_targets=None, disable_rollback=None, operation_preferences=None, regions=None, stack_set_id=None, timeout_in_minutes=None, use_previous_variables=None, variable_overrides=None, _configuration=None):  # noqa: E501
         """UpdateStackInstancesRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -67,6 +69,7 @@ class UpdateStackInstancesRequest(object):
         self._regions = None
         self._stack_set_id = None
         self._timeout_in_minutes = None
+        self._use_previous_variables = None
         self._variable_overrides = None
         self.discriminator = None
 
@@ -83,6 +86,8 @@ class UpdateStackInstancesRequest(object):
         self.stack_set_id = stack_set_id
         if timeout_in_minutes is not None:
             self.timeout_in_minutes = timeout_in_minutes
+        if use_previous_variables is not None:
+            self.use_previous_variables = use_previous_variables
         if variable_overrides is not None:
             self.variable_overrides = variable_overrides
 
@@ -240,6 +245,27 @@ class UpdateStackInstancesRequest(object):
             raise ValueError("Invalid value for `timeout_in_minutes`, must be a value greater than or equal to `10`")  # noqa: E501
 
         self._timeout_in_minutes = timeout_in_minutes
+
+    @property
+    def use_previous_variables(self):
+        """Gets the use_previous_variables of this UpdateStackInstancesRequest.  # noqa: E501
+
+
+        :return: The use_previous_variables of this UpdateStackInstancesRequest.  # noqa: E501
+        :rtype: bool
+        """
+        return self._use_previous_variables
+
+    @use_previous_variables.setter
+    def use_previous_variables(self, use_previous_variables):
+        """Sets the use_previous_variables of this UpdateStackInstancesRequest.
+
+
+        :param use_previous_variables: The use_previous_variables of this UpdateStackInstancesRequest.  # noqa: E501
+        :type: bool
+        """
+
+        self._use_previous_variables = use_previous_variables
 
     @property
     def variable_overrides(self):

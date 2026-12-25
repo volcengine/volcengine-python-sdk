@@ -36,6 +36,7 @@ class CreateExecutionPlanRequest(object):
         'description': 'str',
         'engine_version': 'str',
         'execution_plan_name': 'str',
+        'mode': 'str',
         'module_id': 'str',
         'module_version': 'int',
         'stack_id': 'str',
@@ -43,6 +44,7 @@ class CreateExecutionPlanRequest(object):
         'template_path': 'str',
         'template_url': 'str',
         'template_version': 'int',
+        'use_previous_variables': 'bool',
         'variables': 'list[VariableForCreateExecutionPlanInput]'
     }
 
@@ -50,6 +52,7 @@ class CreateExecutionPlanRequest(object):
         'description': 'Description',
         'engine_version': 'EngineVersion',
         'execution_plan_name': 'ExecutionPlanName',
+        'mode': 'Mode',
         'module_id': 'ModuleID',
         'module_version': 'ModuleVersion',
         'stack_id': 'StackID',
@@ -57,10 +60,11 @@ class CreateExecutionPlanRequest(object):
         'template_path': 'TemplatePath',
         'template_url': 'TemplateURL',
         'template_version': 'TemplateVersion',
+        'use_previous_variables': 'UsePreviousVariables',
         'variables': 'Variables'
     }
 
-    def __init__(self, description=None, engine_version=None, execution_plan_name=None, module_id=None, module_version=None, stack_id=None, template_id=None, template_path=None, template_url=None, template_version=None, variables=None, _configuration=None):  # noqa: E501
+    def __init__(self, description=None, engine_version=None, execution_plan_name=None, mode=None, module_id=None, module_version=None, stack_id=None, template_id=None, template_path=None, template_url=None, template_version=None, use_previous_variables=None, variables=None, _configuration=None):  # noqa: E501
         """CreateExecutionPlanRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -69,6 +73,7 @@ class CreateExecutionPlanRequest(object):
         self._description = None
         self._engine_version = None
         self._execution_plan_name = None
+        self._mode = None
         self._module_id = None
         self._module_version = None
         self._stack_id = None
@@ -76,13 +81,17 @@ class CreateExecutionPlanRequest(object):
         self._template_path = None
         self._template_url = None
         self._template_version = None
+        self._use_previous_variables = None
         self._variables = None
         self.discriminator = None
 
         if description is not None:
             self.description = description
-        self.engine_version = engine_version
+        if engine_version is not None:
+            self.engine_version = engine_version
         self.execution_plan_name = execution_plan_name
+        if mode is not None:
+            self.mode = mode
         if module_id is not None:
             self.module_id = module_id
         if module_version is not None:
@@ -96,6 +105,8 @@ class CreateExecutionPlanRequest(object):
             self.template_url = template_url
         if template_version is not None:
             self.template_version = template_version
+        if use_previous_variables is not None:
+            self.use_previous_variables = use_previous_variables
         if variables is not None:
             self.variables = variables
 
@@ -141,8 +152,6 @@ class CreateExecutionPlanRequest(object):
         :param engine_version: The engine_version of this CreateExecutionPlanRequest.  # noqa: E501
         :type: str
         """
-        if self._configuration.client_side_validation and engine_version is None:
-            raise ValueError("Invalid value for `engine_version`, must not be `None`")  # noqa: E501
         allowed_values = ["terraform-1.5.7", "tofu-1.6.3", "tofu-1.7.10", "tofu-1.8.11", "tofu-1.9.4", "tofu-1.10.10", "tofu-1.11.8"]  # noqa: E501
         if (self._configuration.client_side_validation and
                 engine_version not in allowed_values):
@@ -181,6 +190,34 @@ class CreateExecutionPlanRequest(object):
             raise ValueError("Invalid value for `execution_plan_name`, length must be greater than or equal to `1`")  # noqa: E501
 
         self._execution_plan_name = execution_plan_name
+
+    @property
+    def mode(self):
+        """Gets the mode of this CreateExecutionPlanRequest.  # noqa: E501
+
+
+        :return: The mode of this CreateExecutionPlanRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._mode
+
+    @mode.setter
+    def mode(self, mode):
+        """Sets the mode of this CreateExecutionPlanRequest.
+
+
+        :param mode: The mode of this CreateExecutionPlanRequest.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["Normal", "RefreshOnly"]  # noqa: E501
+        if (self._configuration.client_side_validation and
+                mode not in allowed_values):
+            raise ValueError(
+                "Invalid value for `mode` ({0}), must be one of {1}"  # noqa: E501
+                .format(mode, allowed_values)
+            )
+
+        self._mode = mode
 
     @property
     def module_id(self):
@@ -348,6 +385,27 @@ class CreateExecutionPlanRequest(object):
             raise ValueError("Invalid value for `template_version`, must be a value greater than or equal to `1`")  # noqa: E501
 
         self._template_version = template_version
+
+    @property
+    def use_previous_variables(self):
+        """Gets the use_previous_variables of this CreateExecutionPlanRequest.  # noqa: E501
+
+
+        :return: The use_previous_variables of this CreateExecutionPlanRequest.  # noqa: E501
+        :rtype: bool
+        """
+        return self._use_previous_variables
+
+    @use_previous_variables.setter
+    def use_previous_variables(self, use_previous_variables):
+        """Sets the use_previous_variables of this CreateExecutionPlanRequest.
+
+
+        :param use_previous_variables: The use_previous_variables of this CreateExecutionPlanRequest.  # noqa: E501
+        :type: bool
+        """
+
+        self._use_previous_variables = use_previous_variables
 
     @property
     def variables(self):

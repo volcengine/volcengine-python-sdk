@@ -48,6 +48,7 @@ class UpdateStackSetRequest(object):
         'template_path': 'str',
         'template_url': 'str',
         'template_version': 'int',
+        'use_previous_variables': 'bool',
         'variables': 'list[VariableForUpdateStackSetInput]'
     }
 
@@ -67,10 +68,11 @@ class UpdateStackSetRequest(object):
         'template_path': 'TemplatePath',
         'template_url': 'TemplateURL',
         'template_version': 'TemplateVersion',
+        'use_previous_variables': 'UsePreviousVariables',
         'variables': 'Variables'
     }
 
-    def __init__(self, administration_role_name=None, auto_deployment=None, description=None, engine_version=None, execution_role_name=None, module_id=None, module_version=None, operation_preferences=None, parallelism=None, source_stack_trn=None, stack_set_id=None, template_id=None, template_path=None, template_url=None, template_version=None, variables=None, _configuration=None):  # noqa: E501
+    def __init__(self, administration_role_name=None, auto_deployment=None, description=None, engine_version=None, execution_role_name=None, module_id=None, module_version=None, operation_preferences=None, parallelism=None, source_stack_trn=None, stack_set_id=None, template_id=None, template_path=None, template_url=None, template_version=None, use_previous_variables=None, variables=None, _configuration=None):  # noqa: E501
         """UpdateStackSetRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -91,6 +93,7 @@ class UpdateStackSetRequest(object):
         self._template_path = None
         self._template_url = None
         self._template_version = None
+        self._use_previous_variables = None
         self._variables = None
         self.discriminator = None
 
@@ -123,6 +126,8 @@ class UpdateStackSetRequest(object):
             self.template_url = template_url
         if template_version is not None:
             self.template_version = template_version
+        if use_previous_variables is not None:
+            self.use_previous_variables = use_previous_variables
         if variables is not None:
             self.variables = variables
 
@@ -479,6 +484,27 @@ class UpdateStackSetRequest(object):
             raise ValueError("Invalid value for `template_version`, must be a value greater than or equal to `1`")  # noqa: E501
 
         self._template_version = template_version
+
+    @property
+    def use_previous_variables(self):
+        """Gets the use_previous_variables of this UpdateStackSetRequest.  # noqa: E501
+
+
+        :return: The use_previous_variables of this UpdateStackSetRequest.  # noqa: E501
+        :rtype: bool
+        """
+        return self._use_previous_variables
+
+    @use_previous_variables.setter
+    def use_previous_variables(self, use_previous_variables):
+        """Sets the use_previous_variables of this UpdateStackSetRequest.
+
+
+        :param use_previous_variables: The use_previous_variables of this UpdateStackSetRequest.  # noqa: E501
+        :type: bool
+        """
+
+        self._use_previous_variables = use_previous_variables
 
     @property
     def variables(self):
