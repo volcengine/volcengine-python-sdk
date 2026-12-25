@@ -39,6 +39,7 @@ class CreateTriggerRequest(object):
         'parameters': 'list[ParameterForCreateTriggerInput]',
         'pipeline_id': 'str',
         'resources': 'list[ResourceForCreateTriggerInput]',
+        'sources': 'list[SourceForCreateTriggerInput]',
         'type': 'str',
         'workspace_id': 'str'
     }
@@ -50,22 +51,24 @@ class CreateTriggerRequest(object):
         'parameters': 'Parameters',
         'pipeline_id': 'PipelineId',
         'resources': 'Resources',
+        'sources': 'Sources',
         'type': 'Type',
         'workspace_id': 'WorkspaceId'
     }
 
-    def __init__(self, configuration=None, description=None, name=None, parameters=None, pipeline_id=None, resources=None, type=None, workspace_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, configuration=None, description=None, name=None, parameters=None, pipeline_id=None, resources=None, sources=None, type=None, workspace_id=None, _configuration=None):  # noqa: E501
         """CreateTriggerRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
-        self._configuration_property = None
+        self._configuration = None
         self._description = None
         self._name = None
         self._parameters = None
         self._pipeline_id = None
         self._resources = None
+        self._sources = None
         self._type = None
         self._workspace_id = None
         self.discriminator = None
@@ -80,6 +83,8 @@ class CreateTriggerRequest(object):
         self.pipeline_id = pipeline_id
         if resources is not None:
             self.resources = resources
+        if sources is not None:
+            self.sources = sources
         self.type = type
         self.workspace_id = workspace_id
 
@@ -91,7 +96,7 @@ class CreateTriggerRequest(object):
         :return: The configuration of this CreateTriggerRequest.  # noqa: E501
         :rtype: ConfigurationForCreateTriggerInput
         """
-        return self._configuration_property
+        return self._configuration
 
     @configuration.setter
     def configuration(self, configuration):
@@ -102,7 +107,7 @@ class CreateTriggerRequest(object):
         :type: ConfigurationForCreateTriggerInput
         """
 
-        self._configuration_property = configuration
+        self._configuration = configuration
 
     @property
     def description(self):
@@ -212,6 +217,27 @@ class CreateTriggerRequest(object):
         """
 
         self._resources = resources
+
+    @property
+    def sources(self):
+        """Gets the sources of this CreateTriggerRequest.  # noqa: E501
+
+
+        :return: The sources of this CreateTriggerRequest.  # noqa: E501
+        :rtype: list[SourceForCreateTriggerInput]
+        """
+        return self._sources
+
+    @sources.setter
+    def sources(self, sources):
+        """Sets the sources of this CreateTriggerRequest.
+
+
+        :param sources: The sources of this CreateTriggerRequest.  # noqa: E501
+        :type: list[SourceForCreateTriggerInput]
+        """
+
+        self._sources = sources
 
     @property
     def type(self):

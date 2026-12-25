@@ -34,15 +34,17 @@ class FilterForListPipelinesInput(object):
     """
     swagger_types = {
         'ids': 'list[str]',
-        'name': 'str'
+        'name': 'str',
+        'pipeline_group_id': 'str'
     }
 
     attribute_map = {
         'ids': 'Ids',
-        'name': 'Name'
+        'name': 'Name',
+        'pipeline_group_id': 'PipelineGroupId'
     }
 
-    def __init__(self, ids=None, name=None, _configuration=None):  # noqa: E501
+    def __init__(self, ids=None, name=None, pipeline_group_id=None, _configuration=None):  # noqa: E501
         """FilterForListPipelinesInput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -50,12 +52,15 @@ class FilterForListPipelinesInput(object):
 
         self._ids = None
         self._name = None
+        self._pipeline_group_id = None
         self.discriminator = None
 
         if ids is not None:
             self.ids = ids
         if name is not None:
             self.name = name
+        if pipeline_group_id is not None:
+            self.pipeline_group_id = pipeline_group_id
 
     @property
     def ids(self):
@@ -98,6 +103,27 @@ class FilterForListPipelinesInput(object):
         """
 
         self._name = name
+
+    @property
+    def pipeline_group_id(self):
+        """Gets the pipeline_group_id of this FilterForListPipelinesInput.  # noqa: E501
+
+
+        :return: The pipeline_group_id of this FilterForListPipelinesInput.  # noqa: E501
+        :rtype: str
+        """
+        return self._pipeline_group_id
+
+    @pipeline_group_id.setter
+    def pipeline_group_id(self, pipeline_group_id):
+        """Sets the pipeline_group_id of this FilterForListPipelinesInput.
+
+
+        :param pipeline_group_id: The pipeline_group_id of this FilterForListPipelinesInput.  # noqa: E501
+        :type: str
+        """
+
+        self._pipeline_group_id = pipeline_group_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

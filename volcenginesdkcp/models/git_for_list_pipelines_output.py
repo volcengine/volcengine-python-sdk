@@ -33,24 +33,76 @@ class GitForListPipelinesOutput(object):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'branching_model': 'bool',
+        'clone_depth': 'int',
         'default_branch': 'str'
     }
 
     attribute_map = {
+        'branching_model': 'BranchingModel',
+        'clone_depth': 'CloneDepth',
         'default_branch': 'DefaultBranch'
     }
 
-    def __init__(self, default_branch=None, _configuration=None):  # noqa: E501
+    def __init__(self, branching_model=None, clone_depth=None, default_branch=None, _configuration=None):  # noqa: E501
         """GitForListPipelinesOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
+        self._branching_model = None
+        self._clone_depth = None
         self._default_branch = None
         self.discriminator = None
 
+        if branching_model is not None:
+            self.branching_model = branching_model
+        if clone_depth is not None:
+            self.clone_depth = clone_depth
         if default_branch is not None:
             self.default_branch = default_branch
+
+    @property
+    def branching_model(self):
+        """Gets the branching_model of this GitForListPipelinesOutput.  # noqa: E501
+
+
+        :return: The branching_model of this GitForListPipelinesOutput.  # noqa: E501
+        :rtype: bool
+        """
+        return self._branching_model
+
+    @branching_model.setter
+    def branching_model(self, branching_model):
+        """Sets the branching_model of this GitForListPipelinesOutput.
+
+
+        :param branching_model: The branching_model of this GitForListPipelinesOutput.  # noqa: E501
+        :type: bool
+        """
+
+        self._branching_model = branching_model
+
+    @property
+    def clone_depth(self):
+        """Gets the clone_depth of this GitForListPipelinesOutput.  # noqa: E501
+
+
+        :return: The clone_depth of this GitForListPipelinesOutput.  # noqa: E501
+        :rtype: int
+        """
+        return self._clone_depth
+
+    @clone_depth.setter
+    def clone_depth(self, clone_depth):
+        """Sets the clone_depth of this GitForListPipelinesOutput.
+
+
+        :param clone_depth: The clone_depth of this GitForListPipelinesOutput.  # noqa: E501
+        :type: int
+        """
+
+        self._clone_depth = clone_depth
 
     @property
     def default_branch(self):
