@@ -48,7 +48,7 @@ class ResourceForCreatePipelineInput(object):
             _configuration = Configuration()
         self._configuration = _configuration
 
-        self._configuration = None
+        self._configuration_property = None
         self._id = None
         self.discriminator = None
 
@@ -65,7 +65,7 @@ class ResourceForCreatePipelineInput(object):
         :return: The configuration of this ResourceForCreatePipelineInput.  # noqa: E501
         :rtype: ConfigurationForCreatePipelineInput
         """
-        return self._configuration
+        return self._configuration_property
 
     @configuration.setter
     def configuration(self, configuration):
@@ -76,7 +76,7 @@ class ResourceForCreatePipelineInput(object):
         :type: ConfigurationForCreatePipelineInput
         """
 
-        self._configuration = configuration
+        self._configuration_property = configuration
 
     @property
     def id(self):
