@@ -44,6 +44,7 @@ class GetUserProvisioningResponse(object):
         'principal_type': 'str',
         'provision_status': 'str',
         'target_id': 'str',
+        'target_name': 'str',
         'updated_time': 'str',
         'user_provisioning_id': 'str'
     }
@@ -60,11 +61,12 @@ class GetUserProvisioningResponse(object):
         'principal_type': 'PrincipalType',
         'provision_status': 'ProvisionStatus',
         'target_id': 'TargetId',
+        'target_name': 'TargetName',
         'updated_time': 'UpdatedTime',
         'user_provisioning_id': 'UserProvisioningId'
     }
 
-    def __init__(self, created_time=None, deletion_strategy=None, description=None, duplication_strategy=None, duplication_suffix=None, identity_source_strategy=None, principal_id=None, principal_name=None, principal_type=None, provision_status=None, target_id=None, updated_time=None, user_provisioning_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, created_time=None, deletion_strategy=None, description=None, duplication_strategy=None, duplication_suffix=None, identity_source_strategy=None, principal_id=None, principal_name=None, principal_type=None, provision_status=None, target_id=None, target_name=None, updated_time=None, user_provisioning_id=None, _configuration=None):  # noqa: E501
         """GetUserProvisioningResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -81,6 +83,7 @@ class GetUserProvisioningResponse(object):
         self._principal_type = None
         self._provision_status = None
         self._target_id = None
+        self._target_name = None
         self._updated_time = None
         self._user_provisioning_id = None
         self.discriminator = None
@@ -107,6 +110,8 @@ class GetUserProvisioningResponse(object):
             self.provision_status = provision_status
         if target_id is not None:
             self.target_id = target_id
+        if target_name is not None:
+            self.target_name = target_name
         if updated_time is not None:
             self.updated_time = updated_time
         if user_provisioning_id is not None:
@@ -342,6 +347,27 @@ class GetUserProvisioningResponse(object):
         """
 
         self._target_id = target_id
+
+    @property
+    def target_name(self):
+        """Gets the target_name of this GetUserProvisioningResponse.  # noqa: E501
+
+
+        :return: The target_name of this GetUserProvisioningResponse.  # noqa: E501
+        :rtype: str
+        """
+        return self._target_name
+
+    @target_name.setter
+    def target_name(self, target_name):
+        """Sets the target_name of this GetUserProvisioningResponse.
+
+
+        :param target_name: The target_name of this GetUserProvisioningResponse.  # noqa: E501
+        :type: str
+        """
+
+        self._target_name = target_name
 
     @property
     def updated_time(self):

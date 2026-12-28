@@ -36,6 +36,7 @@ class InstanceForGetServiceStatusOutput(object):
         'created_time': 'str',
         'instance_id': 'str',
         'instance_name': 'str',
+        'instance_type': 'str',
         'region': 'str',
         'status': 'str'
     }
@@ -44,11 +45,12 @@ class InstanceForGetServiceStatusOutput(object):
         'created_time': 'CreatedTime',
         'instance_id': 'InstanceId',
         'instance_name': 'InstanceName',
+        'instance_type': 'InstanceType',
         'region': 'Region',
         'status': 'Status'
     }
 
-    def __init__(self, created_time=None, instance_id=None, instance_name=None, region=None, status=None, _configuration=None):  # noqa: E501
+    def __init__(self, created_time=None, instance_id=None, instance_name=None, instance_type=None, region=None, status=None, _configuration=None):  # noqa: E501
         """InstanceForGetServiceStatusOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -57,6 +59,7 @@ class InstanceForGetServiceStatusOutput(object):
         self._created_time = None
         self._instance_id = None
         self._instance_name = None
+        self._instance_type = None
         self._region = None
         self._status = None
         self.discriminator = None
@@ -67,6 +70,8 @@ class InstanceForGetServiceStatusOutput(object):
             self.instance_id = instance_id
         if instance_name is not None:
             self.instance_name = instance_name
+        if instance_type is not None:
+            self.instance_type = instance_type
         if region is not None:
             self.region = region
         if status is not None:
@@ -134,6 +139,27 @@ class InstanceForGetServiceStatusOutput(object):
         """
 
         self._instance_name = instance_name
+
+    @property
+    def instance_type(self):
+        """Gets the instance_type of this InstanceForGetServiceStatusOutput.  # noqa: E501
+
+
+        :return: The instance_type of this InstanceForGetServiceStatusOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._instance_type
+
+    @instance_type.setter
+    def instance_type(self, instance_type):
+        """Sets the instance_type of this InstanceForGetServiceStatusOutput.
+
+
+        :param instance_type: The instance_type of this InstanceForGetServiceStatusOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._instance_type = instance_type
 
     @property
     def region(self):
