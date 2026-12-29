@@ -33,24 +33,50 @@ class DescribeInstancesResponse(object):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'instances': 'list[InstanceForDescribeInstancesOutput]',
         'total': 'int'
     }
 
     attribute_map = {
+        'instances': 'Instances',
         'total': 'Total'
     }
 
-    def __init__(self, total=None, _configuration=None):  # noqa: E501
+    def __init__(self, instances=None, total=None, _configuration=None):  # noqa: E501
         """DescribeInstancesResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
+        self._instances = None
         self._total = None
         self.discriminator = None
 
+        if instances is not None:
+            self.instances = instances
         if total is not None:
             self.total = total
+
+    @property
+    def instances(self):
+        """Gets the instances of this DescribeInstancesResponse.  # noqa: E501
+
+
+        :return: The instances of this DescribeInstancesResponse.  # noqa: E501
+        :rtype: list[InstanceForDescribeInstancesOutput]
+        """
+        return self._instances
+
+    @instances.setter
+    def instances(self, instances):
+        """Sets the instances of this DescribeInstancesResponse.
+
+
+        :param instances: The instances of this DescribeInstancesResponse.  # noqa: E501
+        :type: list[InstanceForDescribeInstancesOutput]
+        """
+
+        self._instances = instances
 
     @property
     def total(self):
