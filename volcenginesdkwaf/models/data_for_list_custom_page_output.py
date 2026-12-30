@@ -50,6 +50,7 @@ class DataForListCustomPageOutput(object):
         'page_mode': 'int',
         'policy': 'int',
         'redirect_url': 'str',
+        'render': 'int',
         'rule_tag': 'str',
         'update_time': 'str',
         'url': 'str'
@@ -73,12 +74,13 @@ class DataForListCustomPageOutput(object):
         'page_mode': 'PageMode',
         'policy': 'Policy',
         'redirect_url': 'RedirectUrl',
+        'render': 'Render',
         'rule_tag': 'RuleTag',
         'update_time': 'UpdateTime',
         'url': 'Url'
     }
 
-    def __init__(self, accurate=None, advanced=None, body=None, client_ip=None, code=None, content_type=None, description=None, enable=None, group_id=None, header=None, host=None, id=None, isolation_id=None, name=None, page_mode=None, policy=None, redirect_url=None, rule_tag=None, update_time=None, url=None, _configuration=None):  # noqa: E501
+    def __init__(self, accurate=None, advanced=None, body=None, client_ip=None, code=None, content_type=None, description=None, enable=None, group_id=None, header=None, host=None, id=None, isolation_id=None, name=None, page_mode=None, policy=None, redirect_url=None, render=None, rule_tag=None, update_time=None, url=None, _configuration=None):  # noqa: E501
         """DataForListCustomPageOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -101,6 +103,7 @@ class DataForListCustomPageOutput(object):
         self._page_mode = None
         self._policy = None
         self._redirect_url = None
+        self._render = None
         self._rule_tag = None
         self._update_time = None
         self._url = None
@@ -140,6 +143,8 @@ class DataForListCustomPageOutput(object):
             self.policy = policy
         if redirect_url is not None:
             self.redirect_url = redirect_url
+        if render is not None:
+            self.render = render
         if rule_tag is not None:
             self.rule_tag = rule_tag
         if update_time is not None:
@@ -503,6 +508,27 @@ class DataForListCustomPageOutput(object):
         """
 
         self._redirect_url = redirect_url
+
+    @property
+    def render(self):
+        """Gets the render of this DataForListCustomPageOutput.  # noqa: E501
+
+
+        :return: The render of this DataForListCustomPageOutput.  # noqa: E501
+        :rtype: int
+        """
+        return self._render
+
+    @render.setter
+    def render(self, render):
+        """Sets the render of this DataForListCustomPageOutput.
+
+
+        :param render: The render of this DataForListCustomPageOutput.  # noqa: E501
+        :type: int
+        """
+
+        self._render = render
 
     @property
     def rule_tag(self):

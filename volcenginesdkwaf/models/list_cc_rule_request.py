@@ -35,30 +35,36 @@ class ListCCRuleRequest(object):
     swagger_types = {
         'cc_type': 'list[int]',
         'host': 'str',
+        'order_by_priority': 'str',
         'page': 'int',
         'page_size': 'int',
         'path_order_by': 'str',
         'project_name': 'str',
         'rule_name': 'str',
         'rule_tag': 'str',
+        'time_order_by': 'str',
         'url': 'str',
+        'view_mode': 'str',
         'waf_instance_id': 'str'
     }
 
     attribute_map = {
         'cc_type': 'CCType',
         'host': 'Host',
+        'order_by_priority': 'OrderByPriority',
         'page': 'Page',
         'page_size': 'PageSize',
         'path_order_by': 'PathOrderBy',
         'project_name': 'ProjectName',
         'rule_name': 'RuleName',
         'rule_tag': 'RuleTag',
+        'time_order_by': 'TimeOrderBy',
         'url': 'Url',
+        'view_mode': 'ViewMode',
         'waf_instance_id': 'WAFInstanceID'
     }
 
-    def __init__(self, cc_type=None, host=None, page=None, page_size=None, path_order_by=None, project_name=None, rule_name=None, rule_tag=None, url=None, waf_instance_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, cc_type=None, host=None, order_by_priority=None, page=None, page_size=None, path_order_by=None, project_name=None, rule_name=None, rule_tag=None, time_order_by=None, url=None, view_mode=None, waf_instance_id=None, _configuration=None):  # noqa: E501
         """ListCCRuleRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -66,19 +72,24 @@ class ListCCRuleRequest(object):
 
         self._cc_type = None
         self._host = None
+        self._order_by_priority = None
         self._page = None
         self._page_size = None
         self._path_order_by = None
         self._project_name = None
         self._rule_name = None
         self._rule_tag = None
+        self._time_order_by = None
         self._url = None
+        self._view_mode = None
         self._waf_instance_id = None
         self.discriminator = None
 
         if cc_type is not None:
             self.cc_type = cc_type
         self.host = host
+        if order_by_priority is not None:
+            self.order_by_priority = order_by_priority
         if page is not None:
             self.page = page
         if page_size is not None:
@@ -91,8 +102,12 @@ class ListCCRuleRequest(object):
             self.rule_name = rule_name
         if rule_tag is not None:
             self.rule_tag = rule_tag
+        if time_order_by is not None:
+            self.time_order_by = time_order_by
         if url is not None:
             self.url = url
+        if view_mode is not None:
+            self.view_mode = view_mode
         if waf_instance_id is not None:
             self.waf_instance_id = waf_instance_id
 
@@ -139,6 +154,34 @@ class ListCCRuleRequest(object):
             raise ValueError("Invalid value for `host`, must not be `None`")  # noqa: E501
 
         self._host = host
+
+    @property
+    def order_by_priority(self):
+        """Gets the order_by_priority of this ListCCRuleRequest.  # noqa: E501
+
+
+        :return: The order_by_priority of this ListCCRuleRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._order_by_priority
+
+    @order_by_priority.setter
+    def order_by_priority(self, order_by_priority):
+        """Sets the order_by_priority of this ListCCRuleRequest.
+
+
+        :param order_by_priority: The order_by_priority of this ListCCRuleRequest.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["ASC", "DESC"]  # noqa: E501
+        if (self._configuration.client_side_validation and
+                order_by_priority not in allowed_values):
+            raise ValueError(
+                "Invalid value for `order_by_priority` ({0}), must be one of {1}"  # noqa: E501
+                .format(order_by_priority, allowed_values)
+            )
+
+        self._order_by_priority = order_by_priority
 
     @property
     def page(self):
@@ -274,6 +317,34 @@ class ListCCRuleRequest(object):
         self._rule_tag = rule_tag
 
     @property
+    def time_order_by(self):
+        """Gets the time_order_by of this ListCCRuleRequest.  # noqa: E501
+
+
+        :return: The time_order_by of this ListCCRuleRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._time_order_by
+
+    @time_order_by.setter
+    def time_order_by(self, time_order_by):
+        """Sets the time_order_by of this ListCCRuleRequest.
+
+
+        :param time_order_by: The time_order_by of this ListCCRuleRequest.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["ASC", "DESC"]  # noqa: E501
+        if (self._configuration.client_side_validation and
+                time_order_by not in allowed_values):
+            raise ValueError(
+                "Invalid value for `time_order_by` ({0}), must be one of {1}"  # noqa: E501
+                .format(time_order_by, allowed_values)
+            )
+
+        self._time_order_by = time_order_by
+
+    @property
     def url(self):
         """Gets the url of this ListCCRuleRequest.  # noqa: E501
 
@@ -293,6 +364,34 @@ class ListCCRuleRequest(object):
         """
 
         self._url = url
+
+    @property
+    def view_mode(self):
+        """Gets the view_mode of this ListCCRuleRequest.  # noqa: E501
+
+
+        :return: The view_mode of this ListCCRuleRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._view_mode
+
+    @view_mode.setter
+    def view_mode(self, view_mode):
+        """Sets the view_mode of this ListCCRuleRequest.
+
+
+        :param view_mode: The view_mode of this ListCCRuleRequest.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["group_legacy", "priority_flat"]  # noqa: E501
+        if (self._configuration.client_side_validation and
+                view_mode not in allowed_values):
+            raise ValueError(
+                "Invalid value for `view_mode` ({0}), must be one of {1}"  # noqa: E501
+                .format(view_mode, allowed_values)
+            )
+
+        self._view_mode = view_mode
 
     @property
     def waf_instance_id(self):

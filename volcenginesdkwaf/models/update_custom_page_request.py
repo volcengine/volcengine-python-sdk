@@ -47,9 +47,9 @@ class UpdateCustomPageRequest(object):
         'name': 'str',
         'page_mode': 'int',
         'policy': 'int',
-        'prefix_switch': 'int',
         'project_name': 'str',
         'redirect_url': 'str',
+        'render': 'int',
         'url': 'str',
         'waf_instance_id': 'str'
     }
@@ -69,14 +69,14 @@ class UpdateCustomPageRequest(object):
         'name': 'Name',
         'page_mode': 'PageMode',
         'policy': 'Policy',
-        'prefix_switch': 'PrefixSwitch',
         'project_name': 'ProjectName',
         'redirect_url': 'RedirectUrl',
+        'render': 'Render',
         'url': 'Url',
         'waf_instance_id': 'WAFInstanceID'
     }
 
-    def __init__(self, accurate=None, advanced=None, body=None, client_ip=None, code=None, content_type=None, description=None, enable=None, group_id=None, host=None, id=None, name=None, page_mode=None, policy=None, prefix_switch=None, project_name=None, redirect_url=None, url=None, waf_instance_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, accurate=None, advanced=None, body=None, client_ip=None, code=None, content_type=None, description=None, enable=None, group_id=None, host=None, id=None, name=None, page_mode=None, policy=None, project_name=None, redirect_url=None, render=None, url=None, waf_instance_id=None, _configuration=None):  # noqa: E501
         """UpdateCustomPageRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -96,9 +96,9 @@ class UpdateCustomPageRequest(object):
         self._name = None
         self._page_mode = None
         self._policy = None
-        self._prefix_switch = None
         self._project_name = None
         self._redirect_url = None
+        self._render = None
         self._url = None
         self._waf_instance_id = None
         self.discriminator = None
@@ -124,12 +124,12 @@ class UpdateCustomPageRequest(object):
         self.name = name
         self.page_mode = page_mode
         self.policy = policy
-        if prefix_switch is not None:
-            self.prefix_switch = prefix_switch
         if project_name is not None:
             self.project_name = project_name
         if redirect_url is not None:
             self.redirect_url = redirect_url
+        if render is not None:
+            self.render = render
         self.url = url
         if waf_instance_id is not None:
             self.waf_instance_id = waf_instance_id
@@ -443,27 +443,6 @@ class UpdateCustomPageRequest(object):
         self._policy = policy
 
     @property
-    def prefix_switch(self):
-        """Gets the prefix_switch of this UpdateCustomPageRequest.  # noqa: E501
-
-
-        :return: The prefix_switch of this UpdateCustomPageRequest.  # noqa: E501
-        :rtype: int
-        """
-        return self._prefix_switch
-
-    @prefix_switch.setter
-    def prefix_switch(self, prefix_switch):
-        """Sets the prefix_switch of this UpdateCustomPageRequest.
-
-
-        :param prefix_switch: The prefix_switch of this UpdateCustomPageRequest.  # noqa: E501
-        :type: int
-        """
-
-        self._prefix_switch = prefix_switch
-
-    @property
     def project_name(self):
         """Gets the project_name of this UpdateCustomPageRequest.  # noqa: E501
 
@@ -504,6 +483,27 @@ class UpdateCustomPageRequest(object):
         """
 
         self._redirect_url = redirect_url
+
+    @property
+    def render(self):
+        """Gets the render of this UpdateCustomPageRequest.  # noqa: E501
+
+
+        :return: The render of this UpdateCustomPageRequest.  # noqa: E501
+        :rtype: int
+        """
+        return self._render
+
+    @render.setter
+    def render(self, render):
+        """Sets the render of this UpdateCustomPageRequest.
+
+
+        :param render: The render of this UpdateCustomPageRequest.  # noqa: E501
+        :type: int
+        """
+
+        self._render = render
 
     @property
     def url(self):

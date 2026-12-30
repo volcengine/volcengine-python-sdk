@@ -48,6 +48,7 @@ class RuleForListCCRuleOutput(object):
         'id': 'int',
         'name': 'str',
         'path_threshold': 'int',
+        'priority': 'int',
         'rule_priority': 'int',
         'rule_tag': 'str',
         'single_threshold': 'int',
@@ -75,6 +76,7 @@ class RuleForListCCRuleOutput(object):
         'id': 'Id',
         'name': 'Name',
         'path_threshold': 'PathThreshold',
+        'priority': 'Priority',
         'rule_priority': 'RulePriority',
         'rule_tag': 'RuleTag',
         'single_threshold': 'SingleThreshold',
@@ -86,7 +88,7 @@ class RuleForListCCRuleOutput(object):
         'ws_cdn_unit': 'WSCdnUnit'
     }
 
-    def __init__(self, accurate_group=None, accurate_group_priority=None, cc_type=None, count_time=None, cron_confs=None, cron_enable=None, custom_response_page_id=None, effect_time=None, enable=None, exemption_time=None, field=None, host=None, id=None, name=None, path_threshold=None, rule_priority=None, rule_tag=None, single_threshold=None, update_time=None, url=None, ws_cdn_byte_threshold=None, ws_cdn_enable=None, ws_cdn_frame_threshold=None, ws_cdn_unit=None, _configuration=None):  # noqa: E501
+    def __init__(self, accurate_group=None, accurate_group_priority=None, cc_type=None, count_time=None, cron_confs=None, cron_enable=None, custom_response_page_id=None, effect_time=None, enable=None, exemption_time=None, field=None, host=None, id=None, name=None, path_threshold=None, priority=None, rule_priority=None, rule_tag=None, single_threshold=None, update_time=None, url=None, ws_cdn_byte_threshold=None, ws_cdn_enable=None, ws_cdn_frame_threshold=None, ws_cdn_unit=None, _configuration=None):  # noqa: E501
         """RuleForListCCRuleOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -107,6 +109,7 @@ class RuleForListCCRuleOutput(object):
         self._id = None
         self._name = None
         self._path_threshold = None
+        self._priority = None
         self._rule_priority = None
         self._rule_tag = None
         self._single_threshold = None
@@ -148,6 +151,8 @@ class RuleForListCCRuleOutput(object):
             self.name = name
         if path_threshold is not None:
             self.path_threshold = path_threshold
+        if priority is not None:
+            self.priority = priority
         if rule_priority is not None:
             self.rule_priority = rule_priority
         if rule_tag is not None:
@@ -481,6 +486,27 @@ class RuleForListCCRuleOutput(object):
         """
 
         self._path_threshold = path_threshold
+
+    @property
+    def priority(self):
+        """Gets the priority of this RuleForListCCRuleOutput.  # noqa: E501
+
+
+        :return: The priority of this RuleForListCCRuleOutput.  # noqa: E501
+        :rtype: int
+        """
+        return self._priority
+
+    @priority.setter
+    def priority(self, priority):
+        """Sets the priority of this RuleForListCCRuleOutput.
+
+
+        :param priority: The priority of this RuleForListCCRuleOutput.  # noqa: E501
+        :type: int
+        """
+
+        self._priority = priority
 
     @property
     def rule_priority(self):

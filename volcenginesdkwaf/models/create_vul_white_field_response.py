@@ -33,24 +33,50 @@ class CreateVulWhiteFieldResponse(object):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'id_list': 'list[int]',
         'id': 'int'
     }
 
     attribute_map = {
+        'id_list': 'IDList',
         'id': 'Id'
     }
 
-    def __init__(self, id=None, _configuration=None):  # noqa: E501
+    def __init__(self, id_list=None, id=None, _configuration=None):  # noqa: E501
         """CreateVulWhiteFieldResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
+        self._id_list = None
         self._id = None
         self.discriminator = None
 
+        if id_list is not None:
+            self.id_list = id_list
         if id is not None:
             self.id = id
+
+    @property
+    def id_list(self):
+        """Gets the id_list of this CreateVulWhiteFieldResponse.  # noqa: E501
+
+
+        :return: The id_list of this CreateVulWhiteFieldResponse.  # noqa: E501
+        :rtype: list[int]
+        """
+        return self._id_list
+
+    @id_list.setter
+    def id_list(self, id_list):
+        """Sets the id_list of this CreateVulWhiteFieldResponse.
+
+
+        :param id_list: The id_list of this CreateVulWhiteFieldResponse.  # noqa: E501
+        :type: list[int]
+        """
+
+        self._id_list = id_list
 
     @property
     def id(self):

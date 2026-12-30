@@ -42,6 +42,7 @@ class UpdateVulWhiteFieldRequest(object):
         'id': 'int',
         'name': 'str',
         'project_name': 'str',
+        'rule_id_list': 'list[str]',
         'waf_instance_id': 'str'
     }
 
@@ -55,10 +56,11 @@ class UpdateVulWhiteFieldRequest(object):
         'id': 'ID',
         'name': 'Name',
         'project_name': 'ProjectName',
+        'rule_id_list': 'RuleIDList',
         'waf_instance_id': 'WAFInstanceID'
     }
 
-    def __init__(self, enable=None, field_area=None, field_list=None, host=None, host_add_type=None, host_list=None, id=None, name=None, project_name=None, waf_instance_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, enable=None, field_area=None, field_list=None, host=None, host_add_type=None, host_list=None, id=None, name=None, project_name=None, rule_id_list=None, waf_instance_id=None, _configuration=None):  # noqa: E501
         """UpdateVulWhiteFieldRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -73,11 +75,13 @@ class UpdateVulWhiteFieldRequest(object):
         self._id = None
         self._name = None
         self._project_name = None
+        self._rule_id_list = None
         self._waf_instance_id = None
         self.discriminator = None
 
         self.enable = enable
-        self.field_area = field_area
+        if field_area is not None:
+            self.field_area = field_area
         if field_list is not None:
             self.field_list = field_list
         if host is not None:
@@ -90,6 +94,8 @@ class UpdateVulWhiteFieldRequest(object):
         self.name = name
         if project_name is not None:
             self.project_name = project_name
+        if rule_id_list is not None:
+            self.rule_id_list = rule_id_list
         if waf_instance_id is not None:
             self.waf_instance_id = waf_instance_id
 
@@ -134,8 +140,13 @@ class UpdateVulWhiteFieldRequest(object):
         :param field_area: The field_area of this UpdateVulWhiteFieldRequest.  # noqa: E501
         :type: str
         """
-        if self._configuration.client_side_validation and field_area is None:
-            raise ValueError("Invalid value for `field_area`, must not be `None`")  # noqa: E501
+        allowed_values = ["url", "args", "headers", "cookies", "bodydetail", "bodyparam", "body", "bodyjson", "bodyxml"]  # noqa: E501
+        if (self._configuration.client_side_validation and
+                field_area not in allowed_values):
+            raise ValueError(
+                "Invalid value for `field_area` ({0}), must be one of {1}"  # noqa: E501
+                .format(field_area, allowed_values)
+            )
 
         self._field_area = field_area
 
@@ -289,6 +300,27 @@ class UpdateVulWhiteFieldRequest(object):
         """
 
         self._project_name = project_name
+
+    @property
+    def rule_id_list(self):
+        """Gets the rule_id_list of this UpdateVulWhiteFieldRequest.  # noqa: E501
+
+
+        :return: The rule_id_list of this UpdateVulWhiteFieldRequest.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._rule_id_list
+
+    @rule_id_list.setter
+    def rule_id_list(self, rule_id_list):
+        """Sets the rule_id_list of this UpdateVulWhiteFieldRequest.
+
+
+        :param rule_id_list: The rule_id_list of this UpdateVulWhiteFieldRequest.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._rule_id_list = rule_id_list
 
     @property
     def waf_instance_id(self):

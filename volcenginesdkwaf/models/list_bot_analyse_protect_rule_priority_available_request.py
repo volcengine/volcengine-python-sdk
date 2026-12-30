@@ -36,8 +36,6 @@ class ListBotAnalyseProtectRulePriorityAvailableRequest(object):
         'accurate_group': 'AccurateGroupForListBotAnalyseProtectRulePriorityAvailableInput',
         'bot_space': 'str',
         'host': 'str',
-        'page': 'int',
-        'page_size': 'int',
         'path': 'str',
         'project_name': 'str',
         'waf_instance_id': 'str'
@@ -47,14 +45,12 @@ class ListBotAnalyseProtectRulePriorityAvailableRequest(object):
         'accurate_group': 'AccurateGroup',
         'bot_space': 'BotSpace',
         'host': 'Host',
-        'page': 'Page',
-        'page_size': 'PageSize',
         'path': 'Path',
         'project_name': 'ProjectName',
         'waf_instance_id': 'WAFInstanceID'
     }
 
-    def __init__(self, accurate_group=None, bot_space=None, host=None, page=None, page_size=None, path=None, project_name=None, waf_instance_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, accurate_group=None, bot_space=None, host=None, path=None, project_name=None, waf_instance_id=None, _configuration=None):  # noqa: E501
         """ListBotAnalyseProtectRulePriorityAvailableRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -63,8 +59,6 @@ class ListBotAnalyseProtectRulePriorityAvailableRequest(object):
         self._accurate_group = None
         self._bot_space = None
         self._host = None
-        self._page = None
-        self._page_size = None
         self._path = None
         self._project_name = None
         self._waf_instance_id = None
@@ -74,10 +68,6 @@ class ListBotAnalyseProtectRulePriorityAvailableRequest(object):
             self.accurate_group = accurate_group
         self.bot_space = bot_space
         self.host = host
-        if page is not None:
-            self.page = page
-        if page_size is not None:
-            self.page_size = page_size
         self.path = path
         if project_name is not None:
             self.project_name = project_name
@@ -157,48 +147,6 @@ class ListBotAnalyseProtectRulePriorityAvailableRequest(object):
             raise ValueError("Invalid value for `host`, must not be `None`")  # noqa: E501
 
         self._host = host
-
-    @property
-    def page(self):
-        """Gets the page of this ListBotAnalyseProtectRulePriorityAvailableRequest.  # noqa: E501
-
-
-        :return: The page of this ListBotAnalyseProtectRulePriorityAvailableRequest.  # noqa: E501
-        :rtype: int
-        """
-        return self._page
-
-    @page.setter
-    def page(self, page):
-        """Sets the page of this ListBotAnalyseProtectRulePriorityAvailableRequest.
-
-
-        :param page: The page of this ListBotAnalyseProtectRulePriorityAvailableRequest.  # noqa: E501
-        :type: int
-        """
-
-        self._page = page
-
-    @property
-    def page_size(self):
-        """Gets the page_size of this ListBotAnalyseProtectRulePriorityAvailableRequest.  # noqa: E501
-
-
-        :return: The page_size of this ListBotAnalyseProtectRulePriorityAvailableRequest.  # noqa: E501
-        :rtype: int
-        """
-        return self._page_size
-
-    @page_size.setter
-    def page_size(self, page_size):
-        """Sets the page_size of this ListBotAnalyseProtectRulePriorityAvailableRequest.
-
-
-        :param page_size: The page_size of this ListBotAnalyseProtectRulePriorityAvailableRequest.  # noqa: E501
-        :type: int
-        """
-
-        self._page_size = page_size
 
     @property
     def path(self):

@@ -48,6 +48,7 @@ class UpdateCCRuleRequest(object):
         'id': 'int',
         'name': 'str',
         'path_threshold': 'int',
+        'priority': 'int',
         'project_name': 'str',
         'rule_priority': 'int',
         'rule_tag': 'str',
@@ -77,6 +78,7 @@ class UpdateCCRuleRequest(object):
         'id': 'Id',
         'name': 'Name',
         'path_threshold': 'PathThreshold',
+        'priority': 'Priority',
         'project_name': 'ProjectName',
         'rule_priority': 'RulePriority',
         'rule_tag': 'RuleTag',
@@ -90,7 +92,7 @@ class UpdateCCRuleRequest(object):
         'ws_cdn_unit': 'WSCdnUnit'
     }
 
-    def __init__(self, accurate_group=None, accurate_group_priority=None, cc_type=None, count_time=None, cron_confs=None, cron_enable=None, custom_response_page_id=None, effect_time=None, enable=None, exemption_time=None, field=None, host=None, id=None, name=None, path_threshold=None, project_name=None, rule_priority=None, rule_tag=None, single_threshold=None, update_time=None, url=None, waf_instance_id=None, ws_cdn_byte_threshold=None, ws_cdn_enable=None, ws_cdn_frame_threshold=None, ws_cdn_unit=None, _configuration=None):  # noqa: E501
+    def __init__(self, accurate_group=None, accurate_group_priority=None, cc_type=None, count_time=None, cron_confs=None, cron_enable=None, custom_response_page_id=None, effect_time=None, enable=None, exemption_time=None, field=None, host=None, id=None, name=None, path_threshold=None, priority=None, project_name=None, rule_priority=None, rule_tag=None, single_threshold=None, update_time=None, url=None, waf_instance_id=None, ws_cdn_byte_threshold=None, ws_cdn_enable=None, ws_cdn_frame_threshold=None, ws_cdn_unit=None, _configuration=None):  # noqa: E501
         """UpdateCCRuleRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -111,6 +113,7 @@ class UpdateCCRuleRequest(object):
         self._id = None
         self._name = None
         self._path_threshold = None
+        self._priority = None
         self._project_name = None
         self._rule_priority = None
         self._rule_tag = None
@@ -148,9 +151,12 @@ class UpdateCCRuleRequest(object):
         self.name = name
         if path_threshold is not None:
             self.path_threshold = path_threshold
+        if priority is not None:
+            self.priority = priority
         if project_name is not None:
             self.project_name = project_name
-        self.rule_priority = rule_priority
+        if rule_priority is not None:
+            self.rule_priority = rule_priority
         if rule_tag is not None:
             self.rule_tag = rule_tag
         if single_threshold is not None:
@@ -497,6 +503,27 @@ class UpdateCCRuleRequest(object):
         self._path_threshold = path_threshold
 
     @property
+    def priority(self):
+        """Gets the priority of this UpdateCCRuleRequest.  # noqa: E501
+
+
+        :return: The priority of this UpdateCCRuleRequest.  # noqa: E501
+        :rtype: int
+        """
+        return self._priority
+
+    @priority.setter
+    def priority(self, priority):
+        """Sets the priority of this UpdateCCRuleRequest.
+
+
+        :param priority: The priority of this UpdateCCRuleRequest.  # noqa: E501
+        :type: int
+        """
+
+        self._priority = priority
+
+    @property
     def project_name(self):
         """Gets the project_name of this UpdateCCRuleRequest.  # noqa: E501
 
@@ -535,8 +562,6 @@ class UpdateCCRuleRequest(object):
         :param rule_priority: The rule_priority of this UpdateCCRuleRequest.  # noqa: E501
         :type: int
         """
-        if self._configuration.client_side_validation and rule_priority is None:
-            raise ValueError("Invalid value for `rule_priority`, must not be `None`")  # noqa: E501
 
         self._rule_priority = rule_priority
 

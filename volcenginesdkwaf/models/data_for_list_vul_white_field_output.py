@@ -41,6 +41,7 @@ class DataForListVulWhiteFieldOutput(object):
         'host_list': 'list[str]',
         'id': 'int',
         'name': 'str',
+        'rule_id_list': 'list[str]',
         'rule_tag': 'str',
         'update_time': 'str'
     }
@@ -54,11 +55,12 @@ class DataForListVulWhiteFieldOutput(object):
         'host_list': 'HostList',
         'id': 'ID',
         'name': 'Name',
+        'rule_id_list': 'RuleIDList',
         'rule_tag': 'RuleTag',
         'update_time': 'UpdateTime'
     }
 
-    def __init__(self, enable=None, field_area=None, field_list=None, host=None, host_add_type=None, host_list=None, id=None, name=None, rule_tag=None, update_time=None, _configuration=None):  # noqa: E501
+    def __init__(self, enable=None, field_area=None, field_list=None, host=None, host_add_type=None, host_list=None, id=None, name=None, rule_id_list=None, rule_tag=None, update_time=None, _configuration=None):  # noqa: E501
         """DataForListVulWhiteFieldOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -72,6 +74,7 @@ class DataForListVulWhiteFieldOutput(object):
         self._host_list = None
         self._id = None
         self._name = None
+        self._rule_id_list = None
         self._rule_tag = None
         self._update_time = None
         self.discriminator = None
@@ -92,6 +95,8 @@ class DataForListVulWhiteFieldOutput(object):
             self.id = id
         if name is not None:
             self.name = name
+        if rule_id_list is not None:
+            self.rule_id_list = rule_id_list
         if rule_tag is not None:
             self.rule_tag = rule_tag
         if update_time is not None:
@@ -264,6 +269,27 @@ class DataForListVulWhiteFieldOutput(object):
         """
 
         self._name = name
+
+    @property
+    def rule_id_list(self):
+        """Gets the rule_id_list of this DataForListVulWhiteFieldOutput.  # noqa: E501
+
+
+        :return: The rule_id_list of this DataForListVulWhiteFieldOutput.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._rule_id_list
+
+    @rule_id_list.setter
+    def rule_id_list(self, rule_id_list):
+        """Sets the rule_id_list of this DataForListVulWhiteFieldOutput.
+
+
+        :param rule_id_list: The rule_id_list of this DataForListVulWhiteFieldOutput.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._rule_id_list = rule_id_list
 
     @property
     def rule_tag(self):

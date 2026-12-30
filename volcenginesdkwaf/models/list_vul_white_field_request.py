@@ -39,6 +39,7 @@ class ListVulWhiteFieldRequest(object):
         'page': 'int',
         'page_size': 'int',
         'project_name': 'str',
+        'rule_id_list': 'list[str]',
         'rule_tag': 'str',
         'waf_instance_id': 'str'
     }
@@ -50,11 +51,12 @@ class ListVulWhiteFieldRequest(object):
         'page': 'Page',
         'page_size': 'PageSize',
         'project_name': 'ProjectName',
+        'rule_id_list': 'RuleIDList',
         'rule_tag': 'RuleTag',
         'waf_instance_id': 'WAFInstanceID'
     }
 
-    def __init__(self, host=None, host_add_type=None, host_list=None, page=None, page_size=None, project_name=None, rule_tag=None, waf_instance_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, host=None, host_add_type=None, host_list=None, page=None, page_size=None, project_name=None, rule_id_list=None, rule_tag=None, waf_instance_id=None, _configuration=None):  # noqa: E501
         """ListVulWhiteFieldRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -66,6 +68,7 @@ class ListVulWhiteFieldRequest(object):
         self._page = None
         self._page_size = None
         self._project_name = None
+        self._rule_id_list = None
         self._rule_tag = None
         self._waf_instance_id = None
         self.discriminator = None
@@ -82,6 +85,8 @@ class ListVulWhiteFieldRequest(object):
             self.page_size = page_size
         if project_name is not None:
             self.project_name = project_name
+        if rule_id_list is not None:
+            self.rule_id_list = rule_id_list
         if rule_tag is not None:
             self.rule_tag = rule_tag
         if waf_instance_id is not None:
@@ -212,6 +217,27 @@ class ListVulWhiteFieldRequest(object):
         """
 
         self._project_name = project_name
+
+    @property
+    def rule_id_list(self):
+        """Gets the rule_id_list of this ListVulWhiteFieldRequest.  # noqa: E501
+
+
+        :return: The rule_id_list of this ListVulWhiteFieldRequest.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._rule_id_list
+
+    @rule_id_list.setter
+    def rule_id_list(self, rule_id_list):
+        """Sets the rule_id_list of this ListVulWhiteFieldRequest.
+
+
+        :param rule_id_list: The rule_id_list of this ListVulWhiteFieldRequest.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._rule_id_list = rule_id_list
 
     @property
     def rule_tag(self):

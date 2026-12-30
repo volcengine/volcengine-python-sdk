@@ -41,7 +41,8 @@ class DataForListSystemBotConfigOutput(object):
         'name': 'str',
         'rule_tag': 'str',
         'sub_rules': 'list[SubRuleForListSystemBotConfigOutput]',
-        'verification_exemption_time': 'int'
+        'verification_exemption_time': 'int',
+        'wba_available': 'bool'
     }
 
     attribute_map = {
@@ -53,10 +54,11 @@ class DataForListSystemBotConfigOutput(object):
         'name': 'Name',
         'rule_tag': 'RuleTag',
         'sub_rules': 'SubRules',
-        'verification_exemption_time': 'VerificationExemptionTime'
+        'verification_exemption_time': 'VerificationExemptionTime',
+        'wba_available': 'WBAAvailable'
     }
 
-    def __init__(self, action=None, bot_type=None, description=None, enable=None, ip_match=None, name=None, rule_tag=None, sub_rules=None, verification_exemption_time=None, _configuration=None):  # noqa: E501
+    def __init__(self, action=None, bot_type=None, description=None, enable=None, ip_match=None, name=None, rule_tag=None, sub_rules=None, verification_exemption_time=None, wba_available=None, _configuration=None):  # noqa: E501
         """DataForListSystemBotConfigOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -71,6 +73,7 @@ class DataForListSystemBotConfigOutput(object):
         self._rule_tag = None
         self._sub_rules = None
         self._verification_exemption_time = None
+        self._wba_available = None
         self.discriminator = None
 
         if action is not None:
@@ -91,6 +94,8 @@ class DataForListSystemBotConfigOutput(object):
             self.sub_rules = sub_rules
         if verification_exemption_time is not None:
             self.verification_exemption_time = verification_exemption_time
+        if wba_available is not None:
+            self.wba_available = wba_available
 
     @property
     def action(self):
@@ -280,6 +285,27 @@ class DataForListSystemBotConfigOutput(object):
         """
 
         self._verification_exemption_time = verification_exemption_time
+
+    @property
+    def wba_available(self):
+        """Gets the wba_available of this DataForListSystemBotConfigOutput.  # noqa: E501
+
+
+        :return: The wba_available of this DataForListSystemBotConfigOutput.  # noqa: E501
+        :rtype: bool
+        """
+        return self._wba_available
+
+    @wba_available.setter
+    def wba_available(self, wba_available):
+        """Sets the wba_available of this DataForListSystemBotConfigOutput.
+
+
+        :param wba_available: The wba_available of this DataForListSystemBotConfigOutput.  # noqa: E501
+        :type: bool
+        """
+
+        self._wba_available = wba_available
 
     def to_dict(self):
         """Returns the model properties as a dict"""
