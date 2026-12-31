@@ -84,6 +84,13 @@ class Stream(Generic[_T]):
         yield from self._decoder.iter_bytes(self.response.iter_bytes())
 
     def __stream__(self) -> Iterator[_T]:
+        try:
+            yield from self._iter_chunks()
+        finally:
+            # Parsing an error frame can stop iteration before HTTPX sees EOF.
+            self.close()
+
+    def _iter_chunks(self) -> Iterator[_T]:
         cast_to = cast(Any, self._cast_to)
         response = self.response
         process_data = self._client._process_response_data
@@ -203,6 +210,13 @@ class AsyncStream(Generic[_T]):
             yield sse
 
     async def __stream__(self) -> AsyncIterator[_T]:
+        try:
+            async for item in self._iter_chunks():
+                yield item
+        finally:
+            await self.close()
+
+    async def _iter_chunks(self) -> AsyncIterator[_T]:
         cast_to = cast(Any, self._cast_to)
         response = self.response
         process_data = self._client._process_response_data
