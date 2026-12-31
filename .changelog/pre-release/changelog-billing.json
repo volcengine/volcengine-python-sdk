@@ -1,9 +1,0 @@
-{
-  "actions": [
-    "ListSavingPlanUsageDetails",
-    "ListSavingPlans"
-  ],
-  "description": "BILLING: 新增 ListSavingPlanUsageDetails, ListSavingPlans",
-  "modules": "service/billing",
-  "type": "feature"
-}
