@@ -385,12 +385,11 @@ class SSEDecoder:
 
     def decode(self, line: str) -> ServerSentEvent | None:
         if not line:
-            if (
-                not self._event
-                and not self._data
-                and not self._last_event_id
-                and self._retry is None
-            ):
+            # A heartbeat or control block has no data field. Keep the last
+            # event ID, but don't send an empty payload to the JSON parser.
+            if not self._data:
+                self._event = None
+                self._retry = None
                 return None
 
             sse = ServerSentEvent(
