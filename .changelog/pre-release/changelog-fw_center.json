@@ -1,0 +1,12 @@
+{
+  "actions": [
+    "DownloadAddressBook",
+    "DownloadControlPolicy",
+    "DownloadNatControlPolicy",
+    "DownloadVpcControlPolicy",
+    "ListIpsLog"
+  ],
+  "description": "FW_CENTER: 新增 DownloadVpcControlPolicy, ListIpsLog, DownloadAddressBook, DownloadControlPolicy, DownloadNatControlPolicy",
+  "modules": "service/fw_center",
+  "type": "feature"
+}
