@@ -192,6 +192,7 @@ ServiceInfos = {
     "live": ServiceInfo("live", True),
     "sandbox": ServiceInfo("sandbox", False),
     "audio_drama": ServiceInfo("audio_drama", False),
+    "agentkit": ServiceInfo("agentkit", False),
 }
 
 
