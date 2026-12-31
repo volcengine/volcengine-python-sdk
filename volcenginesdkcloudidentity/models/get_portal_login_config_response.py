@@ -35,16 +35,18 @@ class GetPortalLoginConfigResponse(object):
     swagger_types = {
         'login_type': 'str',
         'portal_url': 'str',
+        'session_duration': 'int',
         'subdomain': 'str'
     }
 
     attribute_map = {
         'login_type': 'LoginType',
         'portal_url': 'PortalURL',
+        'session_duration': 'SessionDuration',
         'subdomain': 'Subdomain'
     }
 
-    def __init__(self, login_type=None, portal_url=None, subdomain=None, _configuration=None):  # noqa: E501
+    def __init__(self, login_type=None, portal_url=None, session_duration=None, subdomain=None, _configuration=None):  # noqa: E501
         """GetPortalLoginConfigResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -52,6 +54,7 @@ class GetPortalLoginConfigResponse(object):
 
         self._login_type = None
         self._portal_url = None
+        self._session_duration = None
         self._subdomain = None
         self.discriminator = None
 
@@ -59,6 +62,8 @@ class GetPortalLoginConfigResponse(object):
             self.login_type = login_type
         if portal_url is not None:
             self.portal_url = portal_url
+        if session_duration is not None:
+            self.session_duration = session_duration
         if subdomain is not None:
             self.subdomain = subdomain
 
@@ -103,6 +108,27 @@ class GetPortalLoginConfigResponse(object):
         """
 
         self._portal_url = portal_url
+
+    @property
+    def session_duration(self):
+        """Gets the session_duration of this GetPortalLoginConfigResponse.  # noqa: E501
+
+
+        :return: The session_duration of this GetPortalLoginConfigResponse.  # noqa: E501
+        :rtype: int
+        """
+        return self._session_duration
+
+    @session_duration.setter
+    def session_duration(self, session_duration):
+        """Sets the session_duration of this GetPortalLoginConfigResponse.
+
+
+        :param session_duration: The session_duration of this GetPortalLoginConfigResponse.  # noqa: E501
+        :type: int
+        """
+
+        self._session_duration = session_duration
 
     @property
     def subdomain(self):

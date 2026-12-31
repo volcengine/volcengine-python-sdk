@@ -35,16 +35,20 @@ class ListUserProvisioningsRequest(object):
     swagger_types = {
         'account_id': 'str',
         'page_number': 'int',
-        'page_size': 'int'
+        'page_size': 'int',
+        'principal_id': 'str',
+        'principal_type': 'str'
     }
 
     attribute_map = {
         'account_id': 'AccountId',
         'page_number': 'PageNumber',
-        'page_size': 'PageSize'
+        'page_size': 'PageSize',
+        'principal_id': 'PrincipalId',
+        'principal_type': 'PrincipalType'
     }
 
-    def __init__(self, account_id=None, page_number=None, page_size=None, _configuration=None):  # noqa: E501
+    def __init__(self, account_id=None, page_number=None, page_size=None, principal_id=None, principal_type=None, _configuration=None):  # noqa: E501
         """ListUserProvisioningsRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -53,6 +57,8 @@ class ListUserProvisioningsRequest(object):
         self._account_id = None
         self._page_number = None
         self._page_size = None
+        self._principal_id = None
+        self._principal_type = None
         self.discriminator = None
 
         if account_id is not None:
@@ -61,6 +67,10 @@ class ListUserProvisioningsRequest(object):
             self.page_number = page_number
         if page_size is not None:
             self.page_size = page_size
+        if principal_id is not None:
+            self.principal_id = principal_id
+        if principal_type is not None:
+            self.principal_type = principal_type
 
     @property
     def account_id(self):
@@ -124,6 +134,48 @@ class ListUserProvisioningsRequest(object):
         """
 
         self._page_size = page_size
+
+    @property
+    def principal_id(self):
+        """Gets the principal_id of this ListUserProvisioningsRequest.  # noqa: E501
+
+
+        :return: The principal_id of this ListUserProvisioningsRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._principal_id
+
+    @principal_id.setter
+    def principal_id(self, principal_id):
+        """Sets the principal_id of this ListUserProvisioningsRequest.
+
+
+        :param principal_id: The principal_id of this ListUserProvisioningsRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._principal_id = principal_id
+
+    @property
+    def principal_type(self):
+        """Gets the principal_type of this ListUserProvisioningsRequest.  # noqa: E501
+
+
+        :return: The principal_type of this ListUserProvisioningsRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._principal_type
+
+    @principal_type.setter
+    def principal_type(self, principal_type):
+        """Sets the principal_type of this ListUserProvisioningsRequest.
+
+
+        :param principal_type: The principal_type of this ListUserProvisioningsRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._principal_type = principal_type
 
     def to_dict(self):
         """Returns the model properties as a dict"""
