@@ -34,29 +34,34 @@ class CreateExecutionPlanResponse(object):
     """
     swagger_types = {
         'execution_plan_id': 'str',
+        'mode': 'str',
         'stack_id': 'str',
         'status': 'str'
     }
 
     attribute_map = {
         'execution_plan_id': 'ExecutionPlanID',
+        'mode': 'Mode',
         'stack_id': 'StackID',
         'status': 'Status'
     }
 
-    def __init__(self, execution_plan_id=None, stack_id=None, status=None, _configuration=None):  # noqa: E501
+    def __init__(self, execution_plan_id=None, mode=None, stack_id=None, status=None, _configuration=None):  # noqa: E501
         """CreateExecutionPlanResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
         self._execution_plan_id = None
+        self._mode = None
         self._stack_id = None
         self._status = None
         self.discriminator = None
 
         if execution_plan_id is not None:
             self.execution_plan_id = execution_plan_id
+        if mode is not None:
+            self.mode = mode
         if stack_id is not None:
             self.stack_id = stack_id
         if status is not None:
@@ -82,6 +87,27 @@ class CreateExecutionPlanResponse(object):
         """
 
         self._execution_plan_id = execution_plan_id
+
+    @property
+    def mode(self):
+        """Gets the mode of this CreateExecutionPlanResponse.  # noqa: E501
+
+
+        :return: The mode of this CreateExecutionPlanResponse.  # noqa: E501
+        :rtype: str
+        """
+        return self._mode
+
+    @mode.setter
+    def mode(self, mode):
+        """Sets the mode of this CreateExecutionPlanResponse.
+
+
+        :param mode: The mode of this CreateExecutionPlanResponse.  # noqa: E501
+        :type: str
+        """
+
+        self._mode = mode
 
     @property
     def stack_id(self):

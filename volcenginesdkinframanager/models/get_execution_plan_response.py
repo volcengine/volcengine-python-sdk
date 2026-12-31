@@ -36,6 +36,7 @@ class GetExecutionPlanResponse(object):
         'changes': 'list[ChangeForGetExecutionPlanOutput]',
         'execution_plan': 'ExecutionPlanForGetExecutionPlanOutput',
         'next_token': 'str',
+        'refresh_changes': 'list[RefreshChangeForGetExecutionPlanOutput]',
         'total_count': 'int'
     }
 
@@ -43,10 +44,11 @@ class GetExecutionPlanResponse(object):
         'changes': 'Changes',
         'execution_plan': 'ExecutionPlan',
         'next_token': 'NextToken',
+        'refresh_changes': 'RefreshChanges',
         'total_count': 'TotalCount'
     }
 
-    def __init__(self, changes=None, execution_plan=None, next_token=None, total_count=None, _configuration=None):  # noqa: E501
+    def __init__(self, changes=None, execution_plan=None, next_token=None, refresh_changes=None, total_count=None, _configuration=None):  # noqa: E501
         """GetExecutionPlanResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -55,6 +57,7 @@ class GetExecutionPlanResponse(object):
         self._changes = None
         self._execution_plan = None
         self._next_token = None
+        self._refresh_changes = None
         self._total_count = None
         self.discriminator = None
 
@@ -64,6 +67,8 @@ class GetExecutionPlanResponse(object):
             self.execution_plan = execution_plan
         if next_token is not None:
             self.next_token = next_token
+        if refresh_changes is not None:
+            self.refresh_changes = refresh_changes
         if total_count is not None:
             self.total_count = total_count
 
@@ -129,6 +134,27 @@ class GetExecutionPlanResponse(object):
         """
 
         self._next_token = next_token
+
+    @property
+    def refresh_changes(self):
+        """Gets the refresh_changes of this GetExecutionPlanResponse.  # noqa: E501
+
+
+        :return: The refresh_changes of this GetExecutionPlanResponse.  # noqa: E501
+        :rtype: list[RefreshChangeForGetExecutionPlanOutput]
+        """
+        return self._refresh_changes
+
+    @refresh_changes.setter
+    def refresh_changes(self, refresh_changes):
+        """Sets the refresh_changes of this GetExecutionPlanResponse.
+
+
+        :param refresh_changes: The refresh_changes of this GetExecutionPlanResponse.  # noqa: E501
+        :type: list[RefreshChangeForGetExecutionPlanOutput]
+        """
+
+        self._refresh_changes = refresh_changes
 
     @property
     def total_count(self):

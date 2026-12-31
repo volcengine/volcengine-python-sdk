@@ -33,6 +33,9 @@ class ResultForListStackSetOperationResultsOutput(object):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'detection_id': 'str',
+        'drift_status': 'str',
+        'drifted_stack_resource_count': 'int',
         'ended_time': 'str',
         'stack_instance_id': 'str',
         'started_time': 'str',
@@ -43,6 +46,9 @@ class ResultForListStackSetOperationResultsOutput(object):
     }
 
     attribute_map = {
+        'detection_id': 'DetectionID',
+        'drift_status': 'DriftStatus',
+        'drifted_stack_resource_count': 'DriftedStackResourceCount',
         'ended_time': 'EndedTime',
         'stack_instance_id': 'StackInstanceID',
         'started_time': 'StartedTime',
@@ -52,12 +58,15 @@ class ResultForListStackSetOperationResultsOutput(object):
         'target_region': 'TargetRegion'
     }
 
-    def __init__(self, ended_time=None, stack_instance_id=None, started_time=None, status=None, status_reason=None, target_account_id=None, target_region=None, _configuration=None):  # noqa: E501
+    def __init__(self, detection_id=None, drift_status=None, drifted_stack_resource_count=None, ended_time=None, stack_instance_id=None, started_time=None, status=None, status_reason=None, target_account_id=None, target_region=None, _configuration=None):  # noqa: E501
         """ResultForListStackSetOperationResultsOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
+        self._detection_id = None
+        self._drift_status = None
+        self._drifted_stack_resource_count = None
         self._ended_time = None
         self._stack_instance_id = None
         self._started_time = None
@@ -67,6 +76,12 @@ class ResultForListStackSetOperationResultsOutput(object):
         self._target_region = None
         self.discriminator = None
 
+        if detection_id is not None:
+            self.detection_id = detection_id
+        if drift_status is not None:
+            self.drift_status = drift_status
+        if drifted_stack_resource_count is not None:
+            self.drifted_stack_resource_count = drifted_stack_resource_count
         if ended_time is not None:
             self.ended_time = ended_time
         if stack_instance_id is not None:
@@ -81,6 +96,69 @@ class ResultForListStackSetOperationResultsOutput(object):
             self.target_account_id = target_account_id
         if target_region is not None:
             self.target_region = target_region
+
+    @property
+    def detection_id(self):
+        """Gets the detection_id of this ResultForListStackSetOperationResultsOutput.  # noqa: E501
+
+
+        :return: The detection_id of this ResultForListStackSetOperationResultsOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._detection_id
+
+    @detection_id.setter
+    def detection_id(self, detection_id):
+        """Sets the detection_id of this ResultForListStackSetOperationResultsOutput.
+
+
+        :param detection_id: The detection_id of this ResultForListStackSetOperationResultsOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._detection_id = detection_id
+
+    @property
+    def drift_status(self):
+        """Gets the drift_status of this ResultForListStackSetOperationResultsOutput.  # noqa: E501
+
+
+        :return: The drift_status of this ResultForListStackSetOperationResultsOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._drift_status
+
+    @drift_status.setter
+    def drift_status(self, drift_status):
+        """Sets the drift_status of this ResultForListStackSetOperationResultsOutput.
+
+
+        :param drift_status: The drift_status of this ResultForListStackSetOperationResultsOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._drift_status = drift_status
+
+    @property
+    def drifted_stack_resource_count(self):
+        """Gets the drifted_stack_resource_count of this ResultForListStackSetOperationResultsOutput.  # noqa: E501
+
+
+        :return: The drifted_stack_resource_count of this ResultForListStackSetOperationResultsOutput.  # noqa: E501
+        :rtype: int
+        """
+        return self._drifted_stack_resource_count
+
+    @drifted_stack_resource_count.setter
+    def drifted_stack_resource_count(self, drifted_stack_resource_count):
+        """Sets the drifted_stack_resource_count of this ResultForListStackSetOperationResultsOutput.
+
+
+        :param drifted_stack_resource_count: The drifted_stack_resource_count of this ResultForListStackSetOperationResultsOutput.  # noqa: E501
+        :type: int
+        """
+
+        self._drifted_stack_resource_count = drifted_stack_resource_count
 
     @property
     def ended_time(self):

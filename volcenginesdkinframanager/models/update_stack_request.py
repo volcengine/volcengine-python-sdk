@@ -47,6 +47,7 @@ class UpdateStackRequest(object):
         'template_url': 'str',
         'template_version': 'int',
         'timeout_in_minutes': 'int',
+        'use_previous_variables': 'bool',
         'variables': 'list[VariableForUpdateStackInput]'
     }
 
@@ -65,10 +66,11 @@ class UpdateStackRequest(object):
         'template_url': 'TemplateURL',
         'template_version': 'TemplateVersion',
         'timeout_in_minutes': 'TimeoutInMinutes',
+        'use_previous_variables': 'UsePreviousVariables',
         'variables': 'Variables'
     }
 
-    def __init__(self, deletion_protection=None, description=None, disable_rollback=None, engine_version=None, module_id=None, module_version=None, parallelism=None, role_name=None, stack_id=None, template_id=None, template_path=None, template_url=None, template_version=None, timeout_in_minutes=None, variables=None, _configuration=None):  # noqa: E501
+    def __init__(self, deletion_protection=None, description=None, disable_rollback=None, engine_version=None, module_id=None, module_version=None, parallelism=None, role_name=None, stack_id=None, template_id=None, template_path=None, template_url=None, template_version=None, timeout_in_minutes=None, use_previous_variables=None, variables=None, _configuration=None):  # noqa: E501
         """UpdateStackRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -88,6 +90,7 @@ class UpdateStackRequest(object):
         self._template_url = None
         self._template_version = None
         self._timeout_in_minutes = None
+        self._use_previous_variables = None
         self._variables = None
         self.discriminator = None
 
@@ -118,6 +121,8 @@ class UpdateStackRequest(object):
             self.template_version = template_version
         if timeout_in_minutes is not None:
             self.timeout_in_minutes = timeout_in_minutes
+        if use_previous_variables is not None:
+            self.use_previous_variables = use_previous_variables
         if variables is not None:
             self.variables = variables
 
@@ -459,6 +464,27 @@ class UpdateStackRequest(object):
             raise ValueError("Invalid value for `timeout_in_minutes`, must be a value greater than or equal to `10`")  # noqa: E501
 
         self._timeout_in_minutes = timeout_in_minutes
+
+    @property
+    def use_previous_variables(self):
+        """Gets the use_previous_variables of this UpdateStackRequest.  # noqa: E501
+
+
+        :return: The use_previous_variables of this UpdateStackRequest.  # noqa: E501
+        :rtype: bool
+        """
+        return self._use_previous_variables
+
+    @use_previous_variables.setter
+    def use_previous_variables(self, use_previous_variables):
+        """Sets the use_previous_variables of this UpdateStackRequest.
+
+
+        :param use_previous_variables: The use_previous_variables of this UpdateStackRequest.  # noqa: E501
+        :type: bool
+        """
+
+        self._use_previous_variables = use_previous_variables
 
     @property
     def variables(self):

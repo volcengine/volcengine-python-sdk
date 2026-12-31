@@ -39,6 +39,7 @@ class ExecutionPlanForGetExecutionPlanOutput(object):
         'executed_time': 'str',
         'execution_plan_id': 'str',
         'execution_plan_name': 'str',
+        'mode': 'str',
         'stack_id': 'str',
         'status': 'str',
         'status_reason': 'str',
@@ -52,13 +53,14 @@ class ExecutionPlanForGetExecutionPlanOutput(object):
         'executed_time': 'ExecutedTime',
         'execution_plan_id': 'ExecutionPlanID',
         'execution_plan_name': 'ExecutionPlanName',
+        'mode': 'Mode',
         'stack_id': 'StackID',
         'status': 'Status',
         'status_reason': 'StatusReason',
         'updated_time': 'UpdatedTime'
     }
 
-    def __init__(self, created_time=None, deployment_id=None, description=None, executed_time=None, execution_plan_id=None, execution_plan_name=None, stack_id=None, status=None, status_reason=None, updated_time=None, _configuration=None):  # noqa: E501
+    def __init__(self, created_time=None, deployment_id=None, description=None, executed_time=None, execution_plan_id=None, execution_plan_name=None, mode=None, stack_id=None, status=None, status_reason=None, updated_time=None, _configuration=None):  # noqa: E501
         """ExecutionPlanForGetExecutionPlanOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -70,6 +72,7 @@ class ExecutionPlanForGetExecutionPlanOutput(object):
         self._executed_time = None
         self._execution_plan_id = None
         self._execution_plan_name = None
+        self._mode = None
         self._stack_id = None
         self._status = None
         self._status_reason = None
@@ -88,6 +91,8 @@ class ExecutionPlanForGetExecutionPlanOutput(object):
             self.execution_plan_id = execution_plan_id
         if execution_plan_name is not None:
             self.execution_plan_name = execution_plan_name
+        if mode is not None:
+            self.mode = mode
         if stack_id is not None:
             self.stack_id = stack_id
         if status is not None:
@@ -222,6 +227,27 @@ class ExecutionPlanForGetExecutionPlanOutput(object):
         """
 
         self._execution_plan_name = execution_plan_name
+
+    @property
+    def mode(self):
+        """Gets the mode of this ExecutionPlanForGetExecutionPlanOutput.  # noqa: E501
+
+
+        :return: The mode of this ExecutionPlanForGetExecutionPlanOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._mode
+
+    @mode.setter
+    def mode(self, mode):
+        """Sets the mode of this ExecutionPlanForGetExecutionPlanOutput.
+
+
+        :param mode: The mode of this ExecutionPlanForGetExecutionPlanOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._mode = mode
 
     @property
     def stack_id(self):

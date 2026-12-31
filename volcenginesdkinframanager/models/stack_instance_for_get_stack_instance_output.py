@@ -34,7 +34,13 @@ class StackInstanceForGetStackInstanceOutput(object):
     """
     swagger_types = {
         'created_time': 'str',
+        'detection_id': 'str',
+        'detection_status': 'str',
+        'detection_status_reason': 'str',
+        'drift_status': 'str',
+        'drifted_stack_resource_count': 'int',
         'last_deployment_id': 'str',
+        'last_drift_check_time': 'str',
         'last_operation_id': 'str',
         'stack_instance_id': 'str',
         'stack_set_id': 'str',
@@ -49,7 +55,13 @@ class StackInstanceForGetStackInstanceOutput(object):
 
     attribute_map = {
         'created_time': 'CreatedTime',
+        'detection_id': 'DetectionID',
+        'detection_status': 'DetectionStatus',
+        'detection_status_reason': 'DetectionStatusReason',
+        'drift_status': 'DriftStatus',
+        'drifted_stack_resource_count': 'DriftedStackResourceCount',
         'last_deployment_id': 'LastDeploymentID',
+        'last_drift_check_time': 'LastDriftCheckTime',
         'last_operation_id': 'LastOperationID',
         'stack_instance_id': 'StackInstanceID',
         'stack_set_id': 'StackSetID',
@@ -62,14 +74,20 @@ class StackInstanceForGetStackInstanceOutput(object):
         'variable_overrides': 'VariableOverrides'
     }
 
-    def __init__(self, created_time=None, last_deployment_id=None, last_operation_id=None, stack_instance_id=None, stack_set_id=None, status=None, status_reason=None, target_account_id=None, target_region=None, target_stack_id=None, updated_time=None, variable_overrides=None, _configuration=None):  # noqa: E501
+    def __init__(self, created_time=None, detection_id=None, detection_status=None, detection_status_reason=None, drift_status=None, drifted_stack_resource_count=None, last_deployment_id=None, last_drift_check_time=None, last_operation_id=None, stack_instance_id=None, stack_set_id=None, status=None, status_reason=None, target_account_id=None, target_region=None, target_stack_id=None, updated_time=None, variable_overrides=None, _configuration=None):  # noqa: E501
         """StackInstanceForGetStackInstanceOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
         self._created_time = None
+        self._detection_id = None
+        self._detection_status = None
+        self._detection_status_reason = None
+        self._drift_status = None
+        self._drifted_stack_resource_count = None
         self._last_deployment_id = None
+        self._last_drift_check_time = None
         self._last_operation_id = None
         self._stack_instance_id = None
         self._stack_set_id = None
@@ -84,8 +102,20 @@ class StackInstanceForGetStackInstanceOutput(object):
 
         if created_time is not None:
             self.created_time = created_time
+        if detection_id is not None:
+            self.detection_id = detection_id
+        if detection_status is not None:
+            self.detection_status = detection_status
+        if detection_status_reason is not None:
+            self.detection_status_reason = detection_status_reason
+        if drift_status is not None:
+            self.drift_status = drift_status
+        if drifted_stack_resource_count is not None:
+            self.drifted_stack_resource_count = drifted_stack_resource_count
         if last_deployment_id is not None:
             self.last_deployment_id = last_deployment_id
+        if last_drift_check_time is not None:
+            self.last_drift_check_time = last_drift_check_time
         if last_operation_id is not None:
             self.last_operation_id = last_operation_id
         if stack_instance_id is not None:
@@ -129,6 +159,111 @@ class StackInstanceForGetStackInstanceOutput(object):
         self._created_time = created_time
 
     @property
+    def detection_id(self):
+        """Gets the detection_id of this StackInstanceForGetStackInstanceOutput.  # noqa: E501
+
+
+        :return: The detection_id of this StackInstanceForGetStackInstanceOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._detection_id
+
+    @detection_id.setter
+    def detection_id(self, detection_id):
+        """Sets the detection_id of this StackInstanceForGetStackInstanceOutput.
+
+
+        :param detection_id: The detection_id of this StackInstanceForGetStackInstanceOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._detection_id = detection_id
+
+    @property
+    def detection_status(self):
+        """Gets the detection_status of this StackInstanceForGetStackInstanceOutput.  # noqa: E501
+
+
+        :return: The detection_status of this StackInstanceForGetStackInstanceOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._detection_status
+
+    @detection_status.setter
+    def detection_status(self, detection_status):
+        """Sets the detection_status of this StackInstanceForGetStackInstanceOutput.
+
+
+        :param detection_status: The detection_status of this StackInstanceForGetStackInstanceOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._detection_status = detection_status
+
+    @property
+    def detection_status_reason(self):
+        """Gets the detection_status_reason of this StackInstanceForGetStackInstanceOutput.  # noqa: E501
+
+
+        :return: The detection_status_reason of this StackInstanceForGetStackInstanceOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._detection_status_reason
+
+    @detection_status_reason.setter
+    def detection_status_reason(self, detection_status_reason):
+        """Sets the detection_status_reason of this StackInstanceForGetStackInstanceOutput.
+
+
+        :param detection_status_reason: The detection_status_reason of this StackInstanceForGetStackInstanceOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._detection_status_reason = detection_status_reason
+
+    @property
+    def drift_status(self):
+        """Gets the drift_status of this StackInstanceForGetStackInstanceOutput.  # noqa: E501
+
+
+        :return: The drift_status of this StackInstanceForGetStackInstanceOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._drift_status
+
+    @drift_status.setter
+    def drift_status(self, drift_status):
+        """Sets the drift_status of this StackInstanceForGetStackInstanceOutput.
+
+
+        :param drift_status: The drift_status of this StackInstanceForGetStackInstanceOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._drift_status = drift_status
+
+    @property
+    def drifted_stack_resource_count(self):
+        """Gets the drifted_stack_resource_count of this StackInstanceForGetStackInstanceOutput.  # noqa: E501
+
+
+        :return: The drifted_stack_resource_count of this StackInstanceForGetStackInstanceOutput.  # noqa: E501
+        :rtype: int
+        """
+        return self._drifted_stack_resource_count
+
+    @drifted_stack_resource_count.setter
+    def drifted_stack_resource_count(self, drifted_stack_resource_count):
+        """Sets the drifted_stack_resource_count of this StackInstanceForGetStackInstanceOutput.
+
+
+        :param drifted_stack_resource_count: The drifted_stack_resource_count of this StackInstanceForGetStackInstanceOutput.  # noqa: E501
+        :type: int
+        """
+
+        self._drifted_stack_resource_count = drifted_stack_resource_count
+
+    @property
     def last_deployment_id(self):
         """Gets the last_deployment_id of this StackInstanceForGetStackInstanceOutput.  # noqa: E501
 
@@ -148,6 +283,27 @@ class StackInstanceForGetStackInstanceOutput(object):
         """
 
         self._last_deployment_id = last_deployment_id
+
+    @property
+    def last_drift_check_time(self):
+        """Gets the last_drift_check_time of this StackInstanceForGetStackInstanceOutput.  # noqa: E501
+
+
+        :return: The last_drift_check_time of this StackInstanceForGetStackInstanceOutput.  # noqa: E501
+        :rtype: str
+        """
+        return self._last_drift_check_time
+
+    @last_drift_check_time.setter
+    def last_drift_check_time(self, last_drift_check_time):
+        """Sets the last_drift_check_time of this StackInstanceForGetStackInstanceOutput.
+
+
+        :param last_drift_check_time: The last_drift_check_time of this StackInstanceForGetStackInstanceOutput.  # noqa: E501
+        :type: str
+        """
+
+        self._last_drift_check_time = last_drift_check_time
 
     @property
     def last_operation_id(self):
