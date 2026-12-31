@@ -40,6 +40,7 @@ class UpdateTriggerRequest(object):
         'parameters': 'list[ParameterForUpdateTriggerInput]',
         'pipeline_id': 'str',
         'resources': 'list[ResourceForUpdateTriggerInput]',
+        'sources': 'list[SourceForUpdateTriggerInput]',
         'workspace_id': 'str'
     }
 
@@ -51,10 +52,11 @@ class UpdateTriggerRequest(object):
         'parameters': 'Parameters',
         'pipeline_id': 'PipelineId',
         'resources': 'Resources',
+        'sources': 'Sources',
         'workspace_id': 'WorkspaceId'
     }
 
-    def __init__(self, configuration=None, description=None, id=None, name=None, parameters=None, pipeline_id=None, resources=None, workspace_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, configuration=None, description=None, id=None, name=None, parameters=None, pipeline_id=None, resources=None, sources=None, workspace_id=None, _configuration=None):  # noqa: E501
         """UpdateTriggerRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -67,6 +69,7 @@ class UpdateTriggerRequest(object):
         self._parameters = None
         self._pipeline_id = None
         self._resources = None
+        self._sources = None
         self._workspace_id = None
         self.discriminator = None
 
@@ -82,6 +85,8 @@ class UpdateTriggerRequest(object):
         self.pipeline_id = pipeline_id
         if resources is not None:
             self.resources = resources
+        if sources is not None:
+            self.sources = sources
         self.workspace_id = workspace_id
 
     @property
@@ -234,6 +239,27 @@ class UpdateTriggerRequest(object):
         """
 
         self._resources = resources
+
+    @property
+    def sources(self):
+        """Gets the sources of this UpdateTriggerRequest.  # noqa: E501
+
+
+        :return: The sources of this UpdateTriggerRequest.  # noqa: E501
+        :rtype: list[SourceForUpdateTriggerInput]
+        """
+        return self._sources
+
+    @sources.setter
+    def sources(self, sources):
+        """Sets the sources of this UpdateTriggerRequest.
+
+
+        :param sources: The sources of this UpdateTriggerRequest.  # noqa: E501
+        :type: list[SourceForUpdateTriggerInput]
+        """
+
+        self._sources = sources
 
     @property
     def workspace_id(self):

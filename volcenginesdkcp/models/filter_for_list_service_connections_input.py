@@ -33,7 +33,7 @@ class FilterForListServiceConnectionsInput(object):
                             and the value is json key in definition.
     """
     swagger_types = {
-        'ids': 'str',
+        'ids': 'list[str]',
         'name': 'str',
         'type_info': 'TypeInfoForListServiceConnectionsInput',
         'workspace_id': 'str'
@@ -73,7 +73,7 @@ class FilterForListServiceConnectionsInput(object):
 
 
         :return: The ids of this FilterForListServiceConnectionsInput.  # noqa: E501
-        :rtype: str
+        :rtype: list[str]
         """
         return self._ids
 
@@ -83,7 +83,7 @@ class FilterForListServiceConnectionsInput(object):
 
 
         :param ids: The ids of this FilterForListServiceConnectionsInput.  # noqa: E501
-        :type: str
+        :type: list[str]
         """
 
         self._ids = ids
