@@ -33,64 +33,80 @@ class ListCCRuleResponse(object):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'can_create_rule_count': 'int',
         'count': 'int',
+        'current_domain_rule_count': 'int',
         'current_page': 'int',
         'data': 'list[DataForListCCRuleOutput]',
-        'enable_count': 'int',
-        'insert_time': 'str',
         'page_size': 'int',
-        'rule_group': 'list[ConvertRuleGroupForListCCRuleOutput]',
-        'total_count': 'int',
-        'url': 'str'
+        'priority_rules': 'list[PriorityRuleForListCCRuleOutput]',
+        'total_count': 'int'
     }
 
     attribute_map = {
+        'can_create_rule_count': 'CanCreateRuleCount',
         'count': 'Count',
+        'current_domain_rule_count': 'CurrentDomainRuleCount',
         'current_page': 'CurrentPage',
         'data': 'Data',
-        'enable_count': 'EnableCount',
-        'insert_time': 'InsertTime',
         'page_size': 'PageSize',
-        'rule_group': 'RuleGroup',
-        'total_count': 'TotalCount',
-        'url': 'Url'
+        'priority_rules': 'PriorityRules',
+        'total_count': 'TotalCount'
     }
 
-    def __init__(self, count=None, current_page=None, data=None, enable_count=None, insert_time=None, page_size=None, rule_group=None, total_count=None, url=None, _configuration=None):  # noqa: E501
+    def __init__(self, can_create_rule_count=None, count=None, current_domain_rule_count=None, current_page=None, data=None, page_size=None, priority_rules=None, total_count=None, _configuration=None):  # noqa: E501
         """ListCCRuleResponse - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
+        self._can_create_rule_count = None
         self._count = None
+        self._current_domain_rule_count = None
         self._current_page = None
         self._data = None
-        self._enable_count = None
-        self._insert_time = None
         self._page_size = None
-        self._rule_group = None
+        self._priority_rules = None
         self._total_count = None
-        self._url = None
         self.discriminator = None
 
+        if can_create_rule_count is not None:
+            self.can_create_rule_count = can_create_rule_count
         if count is not None:
             self.count = count
+        if current_domain_rule_count is not None:
+            self.current_domain_rule_count = current_domain_rule_count
         if current_page is not None:
             self.current_page = current_page
         if data is not None:
             self.data = data
-        if enable_count is not None:
-            self.enable_count = enable_count
-        if insert_time is not None:
-            self.insert_time = insert_time
         if page_size is not None:
             self.page_size = page_size
-        if rule_group is not None:
-            self.rule_group = rule_group
+        if priority_rules is not None:
+            self.priority_rules = priority_rules
         if total_count is not None:
             self.total_count = total_count
-        if url is not None:
-            self.url = url
+
+    @property
+    def can_create_rule_count(self):
+        """Gets the can_create_rule_count of this ListCCRuleResponse.  # noqa: E501
+
+
+        :return: The can_create_rule_count of this ListCCRuleResponse.  # noqa: E501
+        :rtype: int
+        """
+        return self._can_create_rule_count
+
+    @can_create_rule_count.setter
+    def can_create_rule_count(self, can_create_rule_count):
+        """Sets the can_create_rule_count of this ListCCRuleResponse.
+
+
+        :param can_create_rule_count: The can_create_rule_count of this ListCCRuleResponse.  # noqa: E501
+        :type: int
+        """
+
+        self._can_create_rule_count = can_create_rule_count
 
     @property
     def count(self):
@@ -112,6 +128,27 @@ class ListCCRuleResponse(object):
         """
 
         self._count = count
+
+    @property
+    def current_domain_rule_count(self):
+        """Gets the current_domain_rule_count of this ListCCRuleResponse.  # noqa: E501
+
+
+        :return: The current_domain_rule_count of this ListCCRuleResponse.  # noqa: E501
+        :rtype: int
+        """
+        return self._current_domain_rule_count
+
+    @current_domain_rule_count.setter
+    def current_domain_rule_count(self, current_domain_rule_count):
+        """Sets the current_domain_rule_count of this ListCCRuleResponse.
+
+
+        :param current_domain_rule_count: The current_domain_rule_count of this ListCCRuleResponse.  # noqa: E501
+        :type: int
+        """
+
+        self._current_domain_rule_count = current_domain_rule_count
 
     @property
     def current_page(self):
@@ -156,48 +193,6 @@ class ListCCRuleResponse(object):
         self._data = data
 
     @property
-    def enable_count(self):
-        """Gets the enable_count of this ListCCRuleResponse.  # noqa: E501
-
-
-        :return: The enable_count of this ListCCRuleResponse.  # noqa: E501
-        :rtype: int
-        """
-        return self._enable_count
-
-    @enable_count.setter
-    def enable_count(self, enable_count):
-        """Sets the enable_count of this ListCCRuleResponse.
-
-
-        :param enable_count: The enable_count of this ListCCRuleResponse.  # noqa: E501
-        :type: int
-        """
-
-        self._enable_count = enable_count
-
-    @property
-    def insert_time(self):
-        """Gets the insert_time of this ListCCRuleResponse.  # noqa: E501
-
-
-        :return: The insert_time of this ListCCRuleResponse.  # noqa: E501
-        :rtype: str
-        """
-        return self._insert_time
-
-    @insert_time.setter
-    def insert_time(self, insert_time):
-        """Sets the insert_time of this ListCCRuleResponse.
-
-
-        :param insert_time: The insert_time of this ListCCRuleResponse.  # noqa: E501
-        :type: str
-        """
-
-        self._insert_time = insert_time
-
-    @property
     def page_size(self):
         """Gets the page_size of this ListCCRuleResponse.  # noqa: E501
 
@@ -219,25 +214,25 @@ class ListCCRuleResponse(object):
         self._page_size = page_size
 
     @property
-    def rule_group(self):
-        """Gets the rule_group of this ListCCRuleResponse.  # noqa: E501
+    def priority_rules(self):
+        """Gets the priority_rules of this ListCCRuleResponse.  # noqa: E501
 
 
-        :return: The rule_group of this ListCCRuleResponse.  # noqa: E501
-        :rtype: list[ConvertRuleGroupForListCCRuleOutput]
+        :return: The priority_rules of this ListCCRuleResponse.  # noqa: E501
+        :rtype: list[PriorityRuleForListCCRuleOutput]
         """
-        return self._rule_group
+        return self._priority_rules
 
-    @rule_group.setter
-    def rule_group(self, rule_group):
-        """Sets the rule_group of this ListCCRuleResponse.
+    @priority_rules.setter
+    def priority_rules(self, priority_rules):
+        """Sets the priority_rules of this ListCCRuleResponse.
 
 
-        :param rule_group: The rule_group of this ListCCRuleResponse.  # noqa: E501
-        :type: list[ConvertRuleGroupForListCCRuleOutput]
+        :param priority_rules: The priority_rules of this ListCCRuleResponse.  # noqa: E501
+        :type: list[PriorityRuleForListCCRuleOutput]
         """
 
-        self._rule_group = rule_group
+        self._priority_rules = priority_rules
 
     @property
     def total_count(self):
@@ -259,27 +254,6 @@ class ListCCRuleResponse(object):
         """
 
         self._total_count = total_count
-
-    @property
-    def url(self):
-        """Gets the url of this ListCCRuleResponse.  # noqa: E501
-
-
-        :return: The url of this ListCCRuleResponse.  # noqa: E501
-        :rtype: str
-        """
-        return self._url
-
-    @url.setter
-    def url(self, url):
-        """Sets the url of this ListCCRuleResponse.
-
-
-        :param url: The url of this ListCCRuleResponse.  # noqa: E501
-        :type: str
-        """
-
-        self._url = url
 
     def to_dict(self):
         """Returns the model properties as a dict"""

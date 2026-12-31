@@ -37,6 +37,7 @@ class UpdateAclRuleRequest(object):
         'acl_type': 'str',
         'action': 'str',
         'advanced': 'int',
+        'custom_response_page_id': 'str',
         'description': 'str',
         'enable': 'int',
         'host_add_type': 'int',
@@ -50,6 +51,7 @@ class UpdateAclRuleRequest(object):
         'ip_location_subregion': 'list[str]',
         'name': 'str',
         'permit_feature': 'list[str]',
+        'priority': 'int',
         'project_name': 'str',
         'url': 'str',
         'waf_instance_id': 'str'
@@ -60,6 +62,7 @@ class UpdateAclRuleRequest(object):
         'acl_type': 'AclType',
         'action': 'Action',
         'advanced': 'Advanced',
+        'custom_response_page_id': 'CustomResponsePageID',
         'description': 'Description',
         'enable': 'Enable',
         'host_add_type': 'HostAddType',
@@ -73,12 +76,13 @@ class UpdateAclRuleRequest(object):
         'ip_location_subregion': 'IpLocationSubregion',
         'name': 'Name',
         'permit_feature': 'PermitFeature',
+        'priority': 'Priority',
         'project_name': 'ProjectName',
         'url': 'Url',
         'waf_instance_id': 'WAFInstanceID'
     }
 
-    def __init__(self, accurate_group=None, acl_type=None, action=None, advanced=None, description=None, enable=None, host_add_type=None, host_group_id=None, host_list=None, id=None, ip_add_type=None, ip_group_id=None, ip_list=None, ip_location_country=None, ip_location_subregion=None, name=None, permit_feature=None, project_name=None, url=None, waf_instance_id=None, _configuration=None):  # noqa: E501
+    def __init__(self, accurate_group=None, acl_type=None, action=None, advanced=None, custom_response_page_id=None, description=None, enable=None, host_add_type=None, host_group_id=None, host_list=None, id=None, ip_add_type=None, ip_group_id=None, ip_list=None, ip_location_country=None, ip_location_subregion=None, name=None, permit_feature=None, priority=None, project_name=None, url=None, waf_instance_id=None, _configuration=None):  # noqa: E501
         """UpdateAclRuleRequest - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -88,6 +92,7 @@ class UpdateAclRuleRequest(object):
         self._acl_type = None
         self._action = None
         self._advanced = None
+        self._custom_response_page_id = None
         self._description = None
         self._enable = None
         self._host_add_type = None
@@ -101,6 +106,7 @@ class UpdateAclRuleRequest(object):
         self._ip_location_subregion = None
         self._name = None
         self._permit_feature = None
+        self._priority = None
         self._project_name = None
         self._url = None
         self._waf_instance_id = None
@@ -113,6 +119,8 @@ class UpdateAclRuleRequest(object):
             self.action = action
         if advanced is not None:
             self.advanced = advanced
+        if custom_response_page_id is not None:
+            self.custom_response_page_id = custom_response_page_id
         if description is not None:
             self.description = description
         self.enable = enable
@@ -134,6 +142,8 @@ class UpdateAclRuleRequest(object):
         self.name = name
         if permit_feature is not None:
             self.permit_feature = permit_feature
+        if priority is not None:
+            self.priority = priority
         if project_name is not None:
             self.project_name = project_name
         self.url = url
@@ -239,6 +249,27 @@ class UpdateAclRuleRequest(object):
         """
 
         self._advanced = advanced
+
+    @property
+    def custom_response_page_id(self):
+        """Gets the custom_response_page_id of this UpdateAclRuleRequest.  # noqa: E501
+
+
+        :return: The custom_response_page_id of this UpdateAclRuleRequest.  # noqa: E501
+        :rtype: str
+        """
+        return self._custom_response_page_id
+
+    @custom_response_page_id.setter
+    def custom_response_page_id(self, custom_response_page_id):
+        """Sets the custom_response_page_id of this UpdateAclRuleRequest.
+
+
+        :param custom_response_page_id: The custom_response_page_id of this UpdateAclRuleRequest.  # noqa: E501
+        :type: str
+        """
+
+        self._custom_response_page_id = custom_response_page_id
 
     @property
     def description(self):
@@ -530,6 +561,33 @@ class UpdateAclRuleRequest(object):
             )
 
         self._permit_feature = permit_feature
+
+    @property
+    def priority(self):
+        """Gets the priority of this UpdateAclRuleRequest.  # noqa: E501
+
+
+        :return: The priority of this UpdateAclRuleRequest.  # noqa: E501
+        :rtype: int
+        """
+        return self._priority
+
+    @priority.setter
+    def priority(self, priority):
+        """Sets the priority of this UpdateAclRuleRequest.
+
+
+        :param priority: The priority of this UpdateAclRuleRequest.  # noqa: E501
+        :type: int
+        """
+        if (self._configuration.client_side_validation and
+                priority is not None and priority > 99):  # noqa: E501
+            raise ValueError("Invalid value for `priority`, must be a value less than or equal to `99`")  # noqa: E501
+        if (self._configuration.client_side_validation and
+                priority is not None and priority < 1):  # noqa: E501
+            raise ValueError("Invalid value for `priority`, must be a value greater than or equal to `1`")  # noqa: E501
+
+        self._priority = priority
 
     @property
     def project_name(self):

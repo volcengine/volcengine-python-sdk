@@ -34,6 +34,7 @@ class AccurateRuleForUpdateAllowRuleInput(object):
     """
     swagger_types = {
         'http_obj': 'str',
+        'id': 'int',
         'obj_type': 'int',
         'opretar': 'int',
         '_property': 'int',
@@ -42,19 +43,21 @@ class AccurateRuleForUpdateAllowRuleInput(object):
 
     attribute_map = {
         'http_obj': 'HttpObj',
+        'id': 'Id',
         'obj_type': 'ObjType',
         'opretar': 'Opretar',
         '_property': 'Property',
         'value_string': 'ValueString'
     }
 
-    def __init__(self, http_obj=None, obj_type=None, opretar=None, _property=None, value_string=None, _configuration=None):  # noqa: E501
+    def __init__(self, http_obj=None, id=None, obj_type=None, opretar=None, _property=None, value_string=None, _configuration=None):  # noqa: E501
         """AccurateRuleForUpdateAllowRuleInput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
         self._configuration = _configuration
 
         self._http_obj = None
+        self._id = None
         self._obj_type = None
         self._opretar = None
         self.__property = None
@@ -63,6 +66,8 @@ class AccurateRuleForUpdateAllowRuleInput(object):
 
         if http_obj is not None:
             self.http_obj = http_obj
+        if id is not None:
+            self.id = id
         if obj_type is not None:
             self.obj_type = obj_type
         if opretar is not None:
@@ -92,6 +97,27 @@ class AccurateRuleForUpdateAllowRuleInput(object):
         """
 
         self._http_obj = http_obj
+
+    @property
+    def id(self):
+        """Gets the id of this AccurateRuleForUpdateAllowRuleInput.  # noqa: E501
+
+
+        :return: The id of this AccurateRuleForUpdateAllowRuleInput.  # noqa: E501
+        :rtype: int
+        """
+        return self._id
+
+    @id.setter
+    def id(self, id):
+        """Sets the id of this AccurateRuleForUpdateAllowRuleInput.
+
+
+        :param id: The id of this AccurateRuleForUpdateAllowRuleInput.  # noqa: E501
+        :type: int
+        """
+
+        self._id = id
 
     @property
     def obj_type(self):

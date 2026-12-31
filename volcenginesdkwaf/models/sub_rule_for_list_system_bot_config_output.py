@@ -40,7 +40,8 @@ class SubRuleForListSystemBotConfigOutput(object):
         'ip_match': 'bool',
         'name': 'str',
         'rule_tag': 'str',
-        'verification_exemption_time': 'int'
+        'verification_exemption_time': 'int',
+        'wba_available': 'bool'
     }
 
     attribute_map = {
@@ -51,10 +52,11 @@ class SubRuleForListSystemBotConfigOutput(object):
         'ip_match': 'IPMatch',
         'name': 'Name',
         'rule_tag': 'RuleTag',
-        'verification_exemption_time': 'VerificationExemptionTime'
+        'verification_exemption_time': 'VerificationExemptionTime',
+        'wba_available': 'WBAAvailable'
     }
 
-    def __init__(self, action=None, bot_type=None, description=None, enable=None, ip_match=None, name=None, rule_tag=None, verification_exemption_time=None, _configuration=None):  # noqa: E501
+    def __init__(self, action=None, bot_type=None, description=None, enable=None, ip_match=None, name=None, rule_tag=None, verification_exemption_time=None, wba_available=None, _configuration=None):  # noqa: E501
         """SubRuleForListSystemBotConfigOutput - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -68,6 +70,7 @@ class SubRuleForListSystemBotConfigOutput(object):
         self._name = None
         self._rule_tag = None
         self._verification_exemption_time = None
+        self._wba_available = None
         self.discriminator = None
 
         if action is not None:
@@ -86,6 +89,8 @@ class SubRuleForListSystemBotConfigOutput(object):
             self.rule_tag = rule_tag
         if verification_exemption_time is not None:
             self.verification_exemption_time = verification_exemption_time
+        if wba_available is not None:
+            self.wba_available = wba_available
 
     @property
     def action(self):
@@ -254,6 +259,27 @@ class SubRuleForListSystemBotConfigOutput(object):
         """
 
         self._verification_exemption_time = verification_exemption_time
+
+    @property
+    def wba_available(self):
+        """Gets the wba_available of this SubRuleForListSystemBotConfigOutput.  # noqa: E501
+
+
+        :return: The wba_available of this SubRuleForListSystemBotConfigOutput.  # noqa: E501
+        :rtype: bool
+        """
+        return self._wba_available
+
+    @wba_available.setter
+    def wba_available(self, wba_available):
+        """Sets the wba_available of this SubRuleForListSystemBotConfigOutput.
+
+
+        :param wba_available: The wba_available of this SubRuleForListSystemBotConfigOutput.  # noqa: E501
+        :type: bool
+        """
+
+        self._wba_available = wba_available
 
     def to_dict(self):
         """Returns the model properties as a dict"""
